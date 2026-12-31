@@ -1,0 +1,8 @@
+INPUTS_OK
+/usr/bin/git
+/opt/ros/noetic/bin/catkin_make
+/usr/bin/cmake
+/usr/bin/g++
+/opt/ros/noetic/bin/rospack
+System Python and ROS imports OK
+ROS_PROBE_OK

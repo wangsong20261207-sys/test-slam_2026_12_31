@@ -1,0 +1,51 @@
+{
+  "seed": 301,
+  "stride": 4,
+  "nominal_points": 300,
+  "tau_m": 0.0,
+  "independent_sigma_m": 0.03162277660168379,
+  "frames_sent": 48,
+  "frames_paired": 45,
+  "previous_permuted_equal": 44,
+  "mismatch_with_current_permuted": 44,
+  "first_odom_zero": true,
+  "max_diff_vs_previous_permuted": 0.0,
+  "last_30_rmse_m": 0.014390807195034928,
+  "last_30_rms_sigma_m": 0.003982478356158435,
+  "binary_sha256": "c318cabed090c574f6b4f9f15349c94ae2d1053deb9fb67335ae268bdd266852",
+  "params": {
+    "point_filter_num": 4,
+    "filter_size_map": 0.16,
+    "filter_size_surf": 0.075,
+    "max_iteration": 4,
+    "preprocess/lidar_type": 1,
+    "preprocess/scan_line": 6,
+    "preprocess/blind": 0.2,
+    "preprocess/scan_rate": 10,
+    "mapping/det_range": 20.0,
+    "mapping/extrinsic_est_en": false,
+    "mapping/extrinsic_T": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mapping/extrinsic_R": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "publish/path_en": false,
+    "publish/scan_publish_en": false,
+    "publish/scan_bodyframe_pub_en": false,
+    "pcd_save/pcd_save_en": false,
+    "runtime_pos_log_enable": false,
+    "feature_extract_enable": false
+  },
+  "exit_code": 0
+}

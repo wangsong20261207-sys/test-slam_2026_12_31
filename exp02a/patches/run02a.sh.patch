@@ -1,0 +1,22 @@
+--- run02a.sh	2026-12-31 19:27:42.000000000 +0000
++++ run02a_patched.sh	2026-12-31 13:18:14.936878765 +0000
+@@ -30,6 +30,19 @@
+   cp -- "$file" "$stage/$file"
+ done <SHA256SUMS
+ (cd "$stage" && sha256sum --check --quiet SHA256SUMS)
++# Apply minimal 1-line MasterProxy.getPid() fix ONLY inside the staged copy.
++patch_rs="$PWD/patches/ros_static.py.patch"
++test -f "$patch_rs"
++old_rs_hash="$(sha256sum "$stage/06_experiments/ros_static.py" | awk '{print $1}')"
++(
++  cd "$stage"
++  git apply --check "$patch_rs"
++  git apply "$patch_rs"
++)
++new_rs_hash="$(sha256sum "$stage/06_experiments/ros_static.py" | awk '{print $1}')"
++echo "STAGED_PATCH_APPLIED 06_experiments/ros_static.py old=$old_rs_hash new=$new_rs_hash"
++sed -i "s|^${old_rs_hash}  06_experiments/ros_static.py$|${new_rs_hash}  06_experiments/ros_static.py|" "$stage/SHA256SUMS"
++(cd "$stage" && sha256sum --check --quiet SHA256SUMS)
+ # A Docker daemon may be on a different filesystem; docker cp works in that case too.
+ cid="$(docker create --network none --workdir /exp02 --entrypoint /bin/bash "$image_id" -ec '
+   mkdir -p 07_results

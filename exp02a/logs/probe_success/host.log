@@ -1,0 +1,14 @@
+server=29.10.0
+sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af ["slam-exp02a@sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af"] linux/amd64
+Container: 1f953a885fb0992d6afafe9c1a12af3a659bad6f255512b623acaafcb1875126
+INPUTS_OK
+/usr/bin/git
+/opt/ros/noetic/bin/catkin_make
+/usr/bin/cmake
+/usr/bin/g++
+/opt/ros/noetic/bin/rospack
+System Python and ROS imports OK
+ROS_PROBE_OK
+BASIS_CHECK_OK {'converter_sha256': '35243146607920feefc96e76aeded7021d043089c2b3f43e013c5d0fb39d078e', 'numpy': '1.17.4', 'scope': 'pure covariance conversion, synthetic IMU orientation; no ROS or replay', 'max_error': 4.336808689942018e-19, 'cross_terms_checked': True, 'inverse_checked': True, 'identity_checked': True}
+ExitCode=0 OOMKilled=false
+EXP02A_OK probe

@@ -1,0 +1,166 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 545B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/osrf/ros:noetic-desktop-full-focal
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 resolve docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de 0.0s done
+#4 DONE 0.7s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:13b7e930469f6d3575a320709035c6acf6f5485a76abcf03d1b92a64c09c2476
+#4 extracting sha256:13b7e930469f6d3575a320709035c6acf6f5485a76abcf03d1b92a64c09c2476 1.7s done
+#4 DONE 2.5s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:0da4792f7f416db06c00bc26bb845d00bd1c6f16f3e10a4c7d0031c91656aa3e
+#4 extracting sha256:0da4792f7f416db06c00bc26bb845d00bd1c6f16f3e10a4c7d0031c91656aa3e 0.3s done
+#4 DONE 2.8s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:d20358ca2eb5aafdeb52607c52f0c03ee909a919235fc1041db00d58da1c59b6
+#4 extracting sha256:d20358ca2eb5aafdeb52607c52f0c03ee909a919235fc1041db00d58da1c59b6 0.6s done
+#4 DONE 3.4s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:5dce350d6ea44ccf7fac3a7bdda0989aca3a6b72ffbfc14104e3b18810c2de33 0.0s done
+#4 extracting sha256:60ca0507171d76ea79443c6b48e8e4038c3555f8ca12aef4cd82ca0ca7a43786 0.0s done
+#4 extracting sha256:59cc10980325859d6423bbc515001cb577760dc73999bb2e18e811a24877c5cb
+#4 extracting sha256:59cc10980325859d6423bbc515001cb577760dc73999bb2e18e811a24877c5cb 39.5s done
+#4 DONE 42.9s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:6932d16c264574201be5a55ba79dd248dab8a2a0a32b8cdf30af3e1c5e86f806 0.0s done
+#4 extracting sha256:342ecf093a9124f383e5acc3a78d21be9e4f20515e24b2e0c8169a199d845c1c
+#4 extracting sha256:342ecf093a9124f383e5acc3a78d21be9e4f20515e24b2e0c8169a199d845c1c 2.7s done
+#4 DONE 45.7s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:6c240714a1b7806b225c5f9dde0ab272ceaa47a40ac7b752cbe0370bbaf3976e 0.1s done
+#4 extracting sha256:ff0451913b17a56844e9c92165120da313434cba935ddb3353799081a241b27c
+#4 extracting sha256:ff0451913b17a56844e9c92165120da313434cba935ddb3353799081a241b27c 0.3s done
+#4 DONE 46.1s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:3d5c979472dedcc14f42e4c345a68bbccd5ee6689cdbea9aea3388abac746eae
+#4 extracting sha256:3d5c979472dedcc14f42e4c345a68bbccd5ee6689cdbea9aea3388abac746eae 1.3s done
+#4 DONE 47.4s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:1b468568b3aeb46b8caf9b006b4a0d9406d5aacae49247f63c51efe60ff3427e
+#4 extracting sha256:1b468568b3aeb46b8caf9b006b4a0d9406d5aacae49247f63c51efe60ff3427e 25.9s done
+#4 DONE 73.3s
+
+#4 [1/2] FROM docker.io/osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+#4 extracting sha256:4f15d50362061b8a6d8c598ad482a43778901483ed809fd3090acbe39122a1a8
+#4 extracting sha256:4f15d50362061b8a6d8c598ad482a43778901483ed809fd3090acbe39122a1a8 24.3s done
+#4 DONE 97.6s
+
+#5 [2/2] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     build-essential cmake git python3-dev python3-numpy     libeigen3-dev libpcl-dev ros-noetic-catkin ros-noetic-eigen-conversions     ros-noetic-pcl-ros ros-noetic-pcl-conversions ros-noetic-rosbag ros-noetic-tf     ros-noetic-message-generation ros-noetic-message-runtime
+#5 0.924 Get:1 http://security.ubuntu.com/ubuntu focal-security InRelease [128 kB]
+#5 0.924 Get:2 http://archive.ubuntu.com/ubuntu focal InRelease [265 kB]
+#5 0.981 Get:3 http://archive.ubuntu.com/ubuntu focal-updates InRelease [128 kB]
+#5 0.992 Get:4 http://snapshots.ros.org/noetic/final/ubuntu focal InRelease [13.8 kB]
+#5 1.005 Get:5 http://archive.ubuntu.com/ubuntu focal-backports InRelease [128 kB]
+#5 1.139 Get:6 http://security.ubuntu.com/ubuntu focal-security/universe amd64 Packages [1300 kB]
+#5 1.214 Get:7 http://security.ubuntu.com/ubuntu focal-security/multiverse amd64 Packages [32.5 kB]
+#5 1.226 Get:8 http://security.ubuntu.com/ubuntu focal-security/restricted amd64 Packages [4710 kB]
+#5 1.298 Get:9 http://archive.ubuntu.com/ubuntu focal/universe amd64 Packages [11.3 MB]
+#5 1.318 Get:10 http://security.ubuntu.com/ubuntu focal-security/main amd64 Packages [4368 kB]
+#5 1.527 Get:11 http://snapshots.ros.org/noetic/final/ubuntu focal/main amd64 Packages [1054 kB]
+#5 1.537 Get:12 http://archive.ubuntu.com/ubuntu focal/multiverse amd64 Packages [177 kB]
+#5 1.549 Get:13 http://archive.ubuntu.com/ubuntu focal/restricted amd64 Packages [33.4 kB]
+#5 1.562 Get:14 http://archive.ubuntu.com/ubuntu focal/main amd64 Packages [1275 kB]
+#5 1.580 Get:15 http://archive.ubuntu.com/ubuntu focal-updates/multiverse amd64 Packages [36.2 kB]
+#5 1.581 Get:16 http://archive.ubuntu.com/ubuntu focal-updates/restricted amd64 Packages [4904 kB]
+#5 1.650 Get:17 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 Packages [4850 kB]
+#5 1.963 Get:18 http://archive.ubuntu.com/ubuntu focal-updates/universe amd64 Packages [1588 kB]
+#5 1.987 Get:19 http://archive.ubuntu.com/ubuntu focal-backports/universe amd64 Packages [28.4 kB]
+#5 1.994 Get:20 http://archive.ubuntu.com/ubuntu focal-backports/main amd64 Packages [54.7 kB]
+#5 3.972 Fetched 36.4 MB in 3s (11.7 MB/s)
+#5 3.972 Reading package lists...
+#5 6.062 Reading package lists...
+#5 8.325 Building dependency tree...
+#5 8.679 Reading state information...
+#5 9.052 python3-dev is already the newest version (3.8.2-0ubuntu2).
+#5 9.052 python3-dev set to manually installed.
+#5 9.052 libeigen3-dev is already the newest version (3.3.7-2).
+#5 9.052 libeigen3-dev set to manually installed.
+#5 9.052 libpcl-dev is already the newest version (1.10.0+dfsg-5ubuntu1).
+#5 9.052 libpcl-dev set to manually installed.
+#5 9.052 build-essential is already the newest version (12.8ubuntu1.1).
+#5 9.052 cmake is already the newest version (3.16.3-1ubuntu1.20.04.1).
+#5 9.052 cmake set to manually installed.
+#5 9.052 python3-numpy is already the newest version (1:1.17.4-5ubuntu3.1).
+#5 9.052 python3-numpy set to manually installed.
+#5 9.052 ros-noetic-catkin is already the newest version (0.8.12-1focal.20250426.001935).
+#5 9.052 ros-noetic-catkin set to manually installed.
+#5 9.052 ros-noetic-eigen-conversions is already the newest version (1.13.4-1focal.20250426.012425).
+#5 9.052 ros-noetic-eigen-conversions set to manually installed.
+#5 9.052 ros-noetic-message-generation is already the newest version (0.4.1-1focal.20250426.010337).
+#5 9.052 ros-noetic-message-generation set to manually installed.
+#5 9.052 ros-noetic-message-runtime is already the newest version (0.4.13-1focal.20250426.011132).
+#5 9.052 ros-noetic-message-runtime set to manually installed.
+#5 9.052 ros-noetic-pcl-conversions is already the newest version (1.7.4-1focal.20250520.005606).
+#5 9.052 ros-noetic-pcl-conversions set to manually installed.
+#5 9.052 ros-noetic-pcl-ros is already the newest version (1.7.4-1focal.20250521.004323).
+#5 9.052 ros-noetic-pcl-ros set to manually installed.
+#5 9.052 ros-noetic-rosbag is already the newest version (1.17.4-1focal.20250519.234429).
+#5 9.052 ros-noetic-rosbag set to manually installed.
+#5 9.052 ros-noetic-tf is already the newest version (1.13.4-1focal.20250520.001125).
+#5 9.052 ros-noetic-tf set to manually installed.
+#5 9.052 The following additional packages will be installed:
+#5 9.053   git-man liberror-perl
+#5 9.055 Suggested packages:
+#5 9.055   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-el git-email
+#5 9.055   git-gui gitk gitweb git-cvs git-mediawiki git-svn
+#5 9.055 Recommended packages:
+#5 9.055   less
+#5 9.113 The following NEW packages will be installed:
+#5 9.115   git git-man liberror-perl
+#5 9.175 0 upgraded, 3 newly installed, 0 to remove and 16 not upgraded.
+#5 9.175 Need to get 5526 kB of archives.
+#5 9.175 After this operation, 38.8 MB of additional disk space will be used.
+#5 9.175 Get:1 http://archive.ubuntu.com/ubuntu focal/main amd64 liberror-perl all 0.17029-1 [26.5 kB]
+#5 9.198 Get:2 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 git-man all 1:2.25.1-1ubuntu3.14 [887 kB]
+#5 9.244 Get:3 http://archive.ubuntu.com/ubuntu focal-updates/main amd64 git amd64 1:2.25.1-1ubuntu3.14 [4613 kB]
+#5 9.819 debconf: delaying package configuration, since apt-utils is not installed
+#5 9.945 Fetched 5526 kB in 0s (31.9 MB/s)
+#5 10.05 Selecting previously unselected package liberror-perl.
+#5 10.05 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 112404 files and directories currently installed.)
+#5 10.16 Preparing to unpack .../liberror-perl_0.17029-1_all.deb ...
+#5 10.17 Unpacking liberror-perl (0.17029-1) ...
+#5 10.26 Selecting previously unselected package git-man.
+#5 10.27 Preparing to unpack .../git-man_1%3a2.25.1-1ubuntu3.14_all.deb ...
+#5 10.29 Unpacking git-man (1:2.25.1-1ubuntu3.14) ...
+#5 10.51 Selecting previously unselected package git.
+#5 10.52 Preparing to unpack .../git_1%3a2.25.1-1ubuntu3.14_amd64.deb ...
+#5 10.57 Unpacking git (1:2.25.1-1ubuntu3.14) ...
+#5 11.40 Setting up liberror-perl (0.17029-1) ...
+#5 11.44 Setting up git-man (1:2.25.1-1ubuntu3.14) ...
+#5 11.48 Setting up git (1:2.25.1-1ubuntu3.14) ...
+#5 DONE 12.8s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 6.6s done
+#6 exporting manifest sha256:bbe9e0fffb940259c9ee77f4c5f4e3c833a56f3fa783a6497ab6bdd81433316e 0.1s done
+#6 exporting config sha256:362e4d4eed451c7e4e8b02dadf5054a01f625c72e7aaac0ed375f8b0a0d3bb20 0.0s done
+#6 exporting attestation manifest sha256:4d22e6419befef13b99bad4141d3bb4ee692f68da659a0421a474d9cc57f0bbf
+#6 exporting attestation manifest sha256:4d22e6419befef13b99bad4141d3bb4ee692f68da659a0421a474d9cc57f0bbf 0.1s done
+#6 exporting manifest list sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af 0.1s done
+#6 naming to docker.io/library/slam-exp02a:local
+#6 naming to docker.io/library/slam-exp02a:local done
+#6 unpacking to docker.io/library/slam-exp02a:local
+#6 unpacking to docker.io/library/slam-exp02a:local 1.9s done
+#6 DONE 8.9s
+EXIT_CODE=0

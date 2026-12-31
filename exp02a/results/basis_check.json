@@ -1,0 +1,9 @@
+{
+  "converter_sha256": "35243146607920feefc96e76aeded7021d043089c2b3f43e013c5d0fb39d078e",
+  "numpy": "1.17.4",
+  "scope": "pure covariance conversion, synthetic IMU orientation; no ROS or replay",
+  "max_error": 4.336808689942018e-19,
+  "cross_terms_checked": true,
+  "inverse_checked": true,
+  "identity_checked": true
+}

@@ -1,0 +1,54 @@
+# exp02a 实际执行命令、镜像与退出状态记录（工作目录：/home/antigravity/exp02a_work）
+
+1. 解压与完整性校验
+   unzip -q /home/antigravity/upload/1f62435c-b0fb-4163-a242-3feff9c41e47/Gemini_Ubuntu_02A_Docker.zip -d /home/antigravity/exp02a_work
+   sha256sum -c --quiet SHA256SUMS
+   -> Exit code: 0 (ALL_SHA256_OK, count=64)
+
+2. 宿主机环境审计与 check_basis.py 预检
+   /home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/.venv/bin/python -B check_basis.py | tee audit_out/host_check_basis.log
+   -> Exit code: 0 (BASIS_CHECK_OK, numpy=2.6.0, max_error=4.336808689942018e-19)
+   (环境快照：audit_out/environment_audit.json, audit_out/environment_audit.log)
+
+3. 首次 Docker probe（使用默认镜像 osrf/ros:noetic-desktop-full-focal）
+   bash run02a.sh probe
+   -> Pulled: osrf/ros@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
+   -> Exit code: 21 (OOMKilled=false)
+   -> Failure: MISSING_TOOL git (preserved in results_docker/probe.VboQBe/ and repo exp02a/logs/probe_first_failure/)
+
+4. 按 TASK_02A.md 空上下文构建隔离镜像（保留完整 TLS/GPG 签名校验）
+   docker build -t slam-exp02a:local - < Dockerfile.more > audit_out/docker_build_attempt1.log 2>&1
+   -> Exit code: 0 (only installed git, git-man, liberror-perl; all ros-noetic-* already newest)
+   -> Built image ID: sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af
+
+5. 二次 Docker probe（使用 slam-exp02a:local）
+   EXP02_IMAGE=slam-exp02a:local bash run02a.sh probe
+   -> Exit code: 0 (ROS_PROBE_OK, BASIS_CHECK_OK numpy=1.17.4, EXP02A_OK probe, OOMKilled=false)
+   -> Evidence: results_docker/probe.xVZu8d/ and repo exp02a/logs/probe_success/
+
+6. 首次 Docker smoke（未改测试脚本）
+   EXP02_IMAGE=slam-exp02a:local bash run02a.sh smoke
+   -> Build step: REPLAY_BUILD_OK, replay_ldd.txt zero 'not found'
+   -> fastlio_mapping sha256: c318cabed090c574f6b4f9f15349c94ae2d1053deb9fb67335ae268bdd266852
+   -> Exit code: 1 (OOMKilled=false)
+   -> Failure: 06_experiments/ros_static.py line 54 AssertionError (preserved in results_docker/smoke.fQsQVD/ and repo exp02a/logs/smoke_first_failure/)
+   -> Diagnosis (container --network none read-only probe):
+      rospy.get_master().getPid(rospy.get_name()) returned [-1, 'Error: bad call arity', -1]
+      because MasterProxy prepends caller_id automatically; getPid() returned [1, '', os.getpid()].
+
+7. 生成最小补丁（不修改任何原始校验文件，不削弱断言）
+   patches/ros_static.py.patch  (1-line fix: getPid(rospy.get_name()) -> getPid())
+   run02a_patched.sh            (applies patch strictly inside $stage, updates only ros_static.py line in $stage/SHA256SUMS, re-verifies 64/64)
+   patches/run02a.sh.patch      (diff -u run02a.sh run02a_patched.sh)
+   Original SHA256SUMS re-check -> Exit code: 0 (ORIGINALS_64_OK)
+
+8. 二次 Docker smoke（使用暂存补丁运行器 run02a_patched.sh）
+   EXP02_IMAGE=slam-exp02a:local bash run02a_patched.sh smoke
+   -> Staged patch hash: old=caf4396ea49dd3d6b909737027137d3c186e18cebb7aeec02b80dbcc5d6c34bc new=c94bc584f226bfaafb3325b7fbb1a1564a28aa2002080894bfd55b1526e894f4
+   -> Exit code: 0 (ROS_PROBE_OK, BASIS_CHECK_OK, REPLAY_BUILD_OK, 02_SYNTHETIC_SMOKE_OK, EXP02A_OK smoke, OOMKilled=false)
+   -> Output: s301_stride4_common0 45 frames, lag check OK. RMS error and predicted RMS [mm] 14.391 3.982
+   -> Evidence: results_docker/smoke.4EbHJV/ and repo exp02a/logs/smoke_success/
+
+9. 独立事后审计脚本
+   /home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/.venv/bin/python -B audit_exp02a_outputs.py results_docker/smoke.4EbHJV audit_out/exp02a_audit_summary.json
+   -> Exit code: 0 (AUDIT_EXP02A_OK)

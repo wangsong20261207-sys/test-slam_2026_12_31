@@ -1,0 +1,11 @@
+--- a/06_experiments/ros_static.py
++++ b/06_experiments/ros_static.py
+@@ -50,7 +50,7 @@
+ 
+     rospy.init_node("static_fixture", disable_signals=True, disable_rosout=True)
+     # The in-process master and the test harness must have the same PID.
+-    code, _, pid = rospy.get_master().getPid(rospy.get_name())
++    code, _, pid = rospy.get_master().getPid()
+     assert code == 1 and pid == os.getpid()
+     params = {"point_filter_num": stride, "filter_size_map": .16, "filter_size_surf": .075,
+               "max_iteration": 4, "preprocess/lidar_type": 1, "preprocess/scan_line": 6,

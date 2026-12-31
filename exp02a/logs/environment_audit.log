@@ -1,0 +1,11 @@
+=== EXP02A HOST ENVIRONMENT AUDIT ===
+OS: Ubuntu 24.04.5 LTS | kernel=6.18.65 | arch=x86_64
+CPU visible: 4 | Disk free: 84.43 GiB / 97.87 GiB
+total        used        free      shared  buff/cache   available
+Mem:            15Gi       629Mi        15Gi        14Mi       101Mi        15Gi
+Swap:          8.0Gi          0B       8.0Gi
+ROS on host: /opt/ros=False, noetic_setup=False
+Docker CLI: Docker version 29.10.0, build fdd4b8e
+Docker daemon reachable: True | server=29.10.0 | storage=overlayfs | cgroup=systemd v2
+Docker local images: []
+SHA256SUMS verified: 64/64 OK
