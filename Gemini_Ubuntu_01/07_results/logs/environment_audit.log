@@ -1,0 +1,35 @@
+=== STAGE 01 CLOUD ENVIRONMENT AUDIT ===
+OS: Ubuntu 24.04.5 LTS | kernel=6.18.65 | arch=x86_64
+CPU: Intel(R) Xeon(R) CPU @ 2.30GHz | nproc=4 | AVX2=True | cpu.max=None
+Disk (/ and CWD): total=97.87 GiB, used=8.02 GiB, free=84.84 GiB
+Memory cgroup memory.max=None
+total        used        free      shared  buff/cache   available
+Mem:            15Gi       574Mi        15Gi        14Mi        63Mi        15Gi
+Swap:          8.0Gi          0B       8.0Gi
+GPU/GUI: nvidia-smi=False, DISPLAY_set=True, WAYLAND_set=False
+Python (default): /opt/pyenv/versions/3.12.16/bin/python3 (3.12.16) pkgs={'numpy': None, 'scipy': None, 'matplotlib': None, 'pandas': None, 'yaml': None, 'pytest': None}
+Python (system): Python 3.12.3 pkgs={'numpy': None, 'scipy': None, 'matplotlib': None}
+pip3: pip 26.3 from /opt/pyenv/versions/3.12.16/lib/python3.12/site-packages/pip (python 3.12)
+Build tools: gcc=gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, g++=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, cmake=cmake version 3.28.3, make=GNU Make 4.3, git=git version 2.56.1, pkg-config=1.8.1
+ROS: /opt/ros=[], noetic_setup=False, cmds={'roscore': None, 'rostopic': None, 'rosbag': None, 'catkin_make': None, 'catkin': None, 'colcon': None}
+Docker: Docker version 29.10.0, build fdd4b8e, daemon_reachable=True, server="29.10.0", buildx=github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f, compose=Docker Compose version v5.8.0, local_images=[]
+Other containers: podman=None, singularity=None, apptainer=None
+sudo passwordless: True
+Export tools: {'zip': True, 'unzip': True, 'tar': True, 'curl': True, 'git': True, 'gh': True, 'pip': True, 'pip3': True}
+HTTP HEAD checks:
+  https://pypi.org/simple/ -> HTTP 200 (rc=0)
+  https://github.com -> HTTP 200 (rc=0)
+  https://registry-1.docker.io/v2/ -> HTTP 401 (rc=0)
+  https://packages.ros.org/ros/ubuntu/ -> HTTP None (rc=60)
+  https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/ -> HTTP 200 (rc=0)
+  http://packages.ros.org/ros/ubuntu/ -> HTTP 200 (rc=0)
+  https://packages.ros.org/ros/ubuntu/ stderr: curl: (60) SSL: no alternative certificate subject name matches target host name 'packages.ros.org'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+cgroup_fs_info:
+/sys/fs/cgroup
+cgroup2fs
+default_python3_shim: /opt/pyenv/versions/3.12.16/bin/python3

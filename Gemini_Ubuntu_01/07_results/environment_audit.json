@@ -1,0 +1,187 @@
+{
+  "os": {
+    "system": "Linux",
+    "kernel_release": "6.18.65",
+    "machine": "x86_64",
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian"
+    }
+  },
+  "cpu": {
+    "model_name": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "nproc_visible": 4,
+    "has_avx2": true,
+    "cgroup_cpu_max": null
+  },
+  "memory_and_disk": {
+    "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi       574Mi        15Gi        14Mi        63Mi        15Gi\nSwap:          8.0Gi          0B       8.0Gi",
+    "cgroup_memory_max": null,
+    "disk_root_total_gb": 97.87,
+    "disk_root_used_gb": 8.02,
+    "disk_root_free_gb": 84.84,
+    "df_h": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          98G  8.1G   85G   9% /\noverlay          98G  8.1G   85G   9% /",
+    "cgroup_fs_info": "/sys/fs/cgroup\ncgroup2fs"
+  },
+  "gpu_and_gui": {
+    "nvidia_smi_in_path": false,
+    "display_env_set": true,
+    "wayland_display_set": false
+  },
+  "python_before_venv": {
+    "default_python3_path": "/opt/pyenv/versions/3.12.16/bin/python3",
+    "default_python3_version": "3.12.16",
+    "default_python3_packages": {
+      "numpy": null,
+      "scipy": null,
+      "matplotlib": null,
+      "pandas": null,
+      "yaml": null,
+      "pytest": null
+    },
+    "system_python3_path": "/usr/bin/python3",
+    "system_python3_version": "Python 3.12.3",
+    "system_python3_packages": {
+      "numpy": null,
+      "scipy": null,
+      "matplotlib": null
+    },
+    "pip3_version": "pip 26.3 from /opt/pyenv/versions/3.12.16/lib/python3.12/site-packages/pip (python 3.12)",
+    "default_python3_shim": "/opt/pyenv/versions/3.12.16/bin/python3"
+  },
+  "build_tools": {
+    "gcc": {
+      "path": "/usr/bin/gcc",
+      "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "g++": {
+      "path": "/usr/bin/g++",
+      "version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "version": "cmake version 3.28.3"
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "version": "GNU Make 4.3"
+    },
+    "git": {
+      "path": "/usr/bin/git",
+      "version": "git version 2.56.1"
+    },
+    "pkg-config": {
+      "path": "/usr/bin/pkg-config",
+      "version": "1.8.1"
+    }
+  },
+  "ros": {
+    "opt_ros_entries": [],
+    "ros_noetic_setup_exists": false,
+    "commands_in_path": {
+      "roscore": null,
+      "rostopic": null,
+      "rosbag": null,
+      "catkin_make": null,
+      "catkin": null,
+      "colcon": null
+    }
+  },
+  "containers": {
+    "tools": {
+      "docker": {
+        "path": "/usr/bin/docker",
+        "version": "Docker version 29.10.0, build fdd4b8e"
+      },
+      "podman": {
+        "path": null,
+        "version": null
+      },
+      "singularity": {
+        "path": null,
+        "version": null
+      },
+      "apptainer": {
+        "path": null,
+        "version": null
+      }
+    },
+    "docker_daemon_reachable": true,
+    "docker_server_version": "\"29.10.0\"",
+    "docker_info_stderr": "",
+    "docker_buildx": "github.com/docker/buildx v0.39.0 360040a78d6113dc84e5d4dcdf0f438e1be7a41f",
+    "docker_compose": "Docker Compose version v5.8.0",
+    "docker_local_images": []
+  },
+  "network_and_export": {
+    "http_head_checks": [
+      {
+        "url": "https://pypi.org/simple/",
+        "http_status": "200",
+        "returncode": 0
+      },
+      {
+        "url": "https://github.com",
+        "http_status": "200",
+        "returncode": 0
+      },
+      {
+        "url": "https://registry-1.docker.io/v2/",
+        "http_status": "401",
+        "returncode": 0
+      },
+      {
+        "url": "https://packages.ros.org/ros/ubuntu/",
+        "http_status": null,
+        "returncode": 60
+      },
+      {
+        "url": "https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/",
+        "http_status": "200",
+        "returncode": 0
+      },
+      {
+        "url": "http://packages.ros.org/ros/ubuntu/",
+        "http_status": "200",
+        "returncode": 0
+      }
+    ],
+    "tools_in_path": {
+      "zip": true,
+      "unzip": true,
+      "tar": true,
+      "curl": true,
+      "git": true,
+      "gh": true,
+      "pip": true,
+      "pip3": true
+    },
+    "sudo_passwordless": true,
+    "packages_ros_https_stderr": "curl: (60) SSL: no alternative certificate subject name matches target host name 'packages.ros.org'\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the web page mentioned above."
+  },
+  "confirmed_capabilities": [
+    "Ubuntu 24.04 (Ubuntu 24.04.5 LTS), kernel 6.18.65, arch x86_64",
+    "CPU: Intel(R) Xeon(R) CPU @ 2.30GHz, 4 vCPUs, AVX2=True",
+    "Memory: 15 GiB RAM (8 GiB swap); Disk free: 84.84 GiB / 97.87 GiB",
+    "C/C++ build toolchain present: gcc/g++ 13.3.0, cmake 3.28.3, make 4.3, git 2.56.1, pkg-config 1.8.1",
+    "Python before venv: default 3.12.16 (shim /opt/pyenv/versions/3.12.16/bin/python3), system Python 3.12.3; numpy/scipy/matplotlib absent",
+    "Docker CLI/Server \"29.10.0\" reachable (buildx & compose installed); local image list empty; podman/singularity/apptainer absent",
+    "No local ROS 1 / ROS Noetic / catkin / colcon installation (/opt/ros absent)",
+    "No nvidia-smi GPU tool found; DISPLAY env var is set (actual X11/RViz forwarding to user browser not verified)",
+    "Passwordless sudo available; zip/unzip/tar/curl/git/gh present for packaging and GitHub export",
+    "HTTP HEAD checks: pypi.org=200, github.com=200, registry-1.docker.io/v2=401 (reachable), oxford-spires=200, http://packages.ros.org=200, https://packages.ros.org rc=60"
+  ],
+  "unconfirmed_capabilities": [
+    "Pulling ros:noetic Docker images and building/running FAST-LIO2 (C++14/17, Eigen, PCL, Livox SDK, catkin) inside a container has NOT been tested",
+    "https://packages.ros.org/ros/ubuntu/ failed TLS verification (curl exit 60) while http://packages.ros.org/ros/ubuntu/ returned 200; apt/ROS HTTPS mirror configuration inside Docker needs verification",
+    "Downloading large multi-GB Oxford Spires or NTU VIRAL rosbag files (bandwidth, timeout, stability, storage quota) has NOT been tested",
+    "Whether sustained CPU/memory throttling applies under heavy compilation or SLAM replay has NOT been stress-tested (cgroup v2 memory.max/cpu.max absent at checked paths)",
+    "Actual X11/GUI/RViz rendering capability has NOT been verified (DISPLAY is set in container env, but remote user has no interactive GUI takeover)",
+    "Real 2D mobile robot sensor drivers, localization backend, covariance exporter, and ground-truth setup remain unverified"
+  ]
+}

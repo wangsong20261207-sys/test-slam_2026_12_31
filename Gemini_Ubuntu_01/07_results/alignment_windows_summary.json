@@ -1,0 +1,705 @@
+{
+  "scope": "Offline alignment-window sensitivity analysis on saved FAST-LIO2 outputs (Oxford Spires 2024-03-18-christ-church-03 excerpt). Not a sensor replay or filter modification.",
+  "selection_policy": "Pre-specified windows W50, W100, W150 evaluated on identical valid frames 151..N. No window is selected based on evaluation score.",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "data_integrity": {
+    "sha256sum_files_verified": 10,
+    "total_estimate_rows": 310,
+    "total_reference_rows": 839,
+    "max_gap_ms": 10.0,
+    "n_valid_matched": 309,
+    "dropped_over_10ms": [
+      {
+        "row_1based": 4,
+        "timestamp_s": 1710755138.6552863,
+        "gap_ms": 16.904115676879883
+      }
+    ],
+    "unified_eval_frame_range_1based": [
+      151,
+      309
+    ],
+    "unified_eval_count": 159,
+    "unified_eval_timestamps_identical": true,
+    "chi2_3_median_ref": 2.3659738843753377,
+    "chi2_3_90pct_ref": 6.251388631170325
+  },
+  "window_geometry": {
+    "w50": {
+      "fit_count": 50,
+      "frame_range_1based": [
+        1,
+        50
+      ],
+      "start_timestamp_s": 1710755138.3556314,
+      "end_timestamp_s": 1710755143.3508272,
+      "time_span_s": 4.9951958656311035,
+      "path_length_m": 5.100007641263578,
+      "net_displacement_m": 4.977750342328526,
+      "straightness_ratio": 0.9760280165178808,
+      "est_lidar_span_xyz_m": [
+        1.5126158566153147,
+        4.640856451062351,
+        0.9759319348707828
+      ],
+      "est_bbox_diag_m": 4.977750342328526,
+      "ref_span_xyz_m": [
+        1.9342317948889303,
+        4.578107576254769,
+        0.03686751869356719
+      ],
+      "ref_bbox_diag_m": 4.970078553710715,
+      "singular_values_est_m": [
+        10.209473411003108,
+        0.7531022121555893,
+        0.07593502669832769
+      ],
+      "singular_values_ref_m": [
+        10.202455442134319,
+        0.7486544064663054,
+        0.07119041999589126
+      ],
+      "rms_spread_principal_m": [
+        1.44383757625281,
+        0.10650473622836143,
+        0.010738834461593808
+      ],
+      "s2_over_s1": 0.07376503976629632,
+      "s3_over_s1": 0.007437702576950722,
+      "s3_over_s2": 0.10082964234161575,
+      "rot_hessian_eigs_m2": {
+        "v1_primary_axis": 0.5729290702333178,
+        "v2_lateral_axis": 104.23911345825911,
+        "v3_normal_axis": 104.80051027193308
+      },
+      "rot_hessian_cond_eigs": 182.92056681511107,
+      "rot_cond_number_sqrt": 13.524813004811234,
+      "principal_axes_rows_est": [
+        [
+          -0.3111991482988618,
+          -0.9310728585134516,
+          0.19041644424170162
+        ],
+        [
+          0.950058607298471,
+          -0.29988034755581466,
+          0.08637372197545465
+        ],
+        [
+          0.023318078740588808,
+          -0.20778621053716223,
+          -0.9778962920036326
+        ]
+      ]
+    },
+    "w100": {
+      "fit_count": 100,
+      "frame_range_1based": [
+        1,
+        100
+      ],
+      "start_timestamp_s": 1710755138.3556314,
+      "end_timestamp_s": 1710755148.3466516,
+      "time_span_s": 9.991020202636719,
+      "path_length_m": 10.380990756825215,
+      "net_displacement_m": 10.164649503861593,
+      "straightness_ratio": 0.9791598645994957,
+      "est_lidar_span_xyz_m": [
+        2.281576788997337,
+        9.68308924516414,
+        2.0862141698418464
+      ],
+      "est_bbox_diag_m": 10.164649503861593,
+      "ref_span_xyz_m": [
+        4.7046586056622886,
+        8.9896815937883,
+        0.07923590331997588
+      ],
+      "ref_bbox_diag_m": 10.146648021977667,
+      "singular_values_est_m": [
+        29.55933329692096,
+        1.52511839954993,
+        0.12916351703066217
+      ],
+      "singular_values_ref_m": [
+        29.521363675935056,
+        1.517668684418326,
+        0.12202566835239123
+      ],
+      "rms_spread_principal_m": [
+        2.955933329692096,
+        0.152511839954993,
+        0.012916351703066218
+      ],
+      "s2_over_s1": 0.051595155554770025,
+      "s3_over_s1": 0.004369635665771814,
+      "s3_over_s2": 0.08469081290264348,
+      "rot_hessian_eigs_m2": {
+        "v1_primary_axis": 2.34266934677747,
+        "v2_lateral_axis": 873.7708681725919,
+        "v3_normal_axis": 876.080171091106
+      },
+      "rot_hessian_cond_eigs": 373.966634384927,
+      "rot_cond_number_sqrt": 19.338216939131875,
+      "principal_axes_rows_est": [
+        [
+          -0.20007248209088113,
+          -0.9577572575600963,
+          0.2065721121084786
+        ],
+        [
+          0.9765731666336108,
+          -0.17788777105172174,
+          0.12108175387502478
+        ],
+        [
+          0.07922027594748667,
+          -0.22595790869366353,
+          -0.970910485769718
+        ]
+      ]
+    },
+    "w150": {
+      "fit_count": 150,
+      "frame_range_1based": [
+        1,
+        150
+      ],
+      "start_timestamp_s": 1710755138.3556314,
+      "end_timestamp_s": 1710755153.3428392,
+      "time_span_s": 14.987207889556885,
+      "path_length_m": 15.734445681142939,
+      "net_displacement_m": 15.446451061219094,
+      "straightness_ratio": 0.9816965512633855,
+      "est_lidar_span_xyz_m": [
+        3.1439565310013027,
+        14.779800688167539,
+        3.2040410945949342
+      ],
+      "est_bbox_diag_m": 15.446451061219094,
+      "ref_span_xyz_m": [
+        7.44907269560942,
+        13.511748865820142,
+        0.08687437169064438
+      ],
+      "ref_bbox_diag_m": 15.429309401069197,
+      "singular_values_est_m": [
+        54.95933173016827,
+        1.8275924404958699,
+        0.1601943427714761
+      ],
+      "singular_values_ref_m": [
+        54.89698965540125,
+        1.8199779039589568,
+        0.15609452800796272
+      ],
+      "rms_spread_principal_m": [
+        4.487410644775508,
+        0.14922229789942365,
+        0.013079813315687442
+      ],
+      "s2_over_s1": 0.03325354190019505,
+      "s3_over_s1": 0.002914779669410395,
+      "s3_over_s2": 0.0876532093380795,
+      "rot_hessian_eigs_m2": {
+        "v1_primary_axis": 3.3657563560136348,
+        "v2_lateral_axis": 3020.553806454137,
+        "v3_normal_axis": 3023.8682383552386
+      },
+      "rot_hessian_cond_eigs": 898.4216082523202,
+      "rot_cond_number_sqrt": 29.973681926855768,
+      "principal_axes_rows_est": [
+        [
+          -0.17297963187412055,
+          -0.9623365428865216,
+          0.2097294094349001
+        ],
+        [
+          0.9819547426323261,
+          -0.1519766423804934,
+          0.11255213721930829
+        ],
+        [
+          0.07643906317175865,
+          -0.2254140155269186,
+          -0.9712597959482593
+        ]
+      ]
+    }
+  },
+  "pairwise_transform_differences": [
+    {
+      "pair": "w50_vs_w100",
+      "total_rot_diff_deg": 0.0361978905563227,
+      "axis_components_in_wa_frame_deg": {
+        "v1_primary": -0.029482312849735615,
+        "v2_lateral": 0.003464278755794326,
+        "v3_normal": 0.020714228985409575
+      },
+      "v1_rot_energy_fraction": 0.66337114291995,
+      "translation_diff_norm_m": 0.004165995458042626,
+      "eval_centroid_disp_diff_m": 0.008323349197767912,
+      "eval_mean_point_disp_diff_m": 0.008357051624583892,
+      "eval_max_point_disp_diff_m": 0.010790991805663688
+    },
+    {
+      "pair": "w50_vs_w150",
+      "total_rot_diff_deg": 0.23708543937796372,
+      "axis_components_in_wa_frame_deg": {
+        "v1_primary": -0.23562985759725122,
+        "v2_lateral": -0.0014272262040707548,
+        "v3_normal": 0.02619234237527496
+      },
+      "v1_rot_energy_fraction": 0.9877587292963282,
+      "translation_diff_norm_m": 0.007433756912451012,
+      "eval_centroid_disp_diff_m": 0.011146777713500372,
+      "eval_mean_point_disp_diff_m": 0.01163337768375339,
+      "eval_max_point_disp_diff_m": 0.014475463117329265
+    },
+    {
+      "pair": "w100_vs_w150",
+      "total_rot_diff_deg": 0.20627832243092428,
+      "axis_components_in_wa_frame_deg": {
+        "v1_primary": -0.2053818818095987,
+        "v2_lateral": 0.018545661835077748,
+        "v3_normal": 0.00500872801850326
+      },
+      "v1_rot_energy_fraction": 0.9913273218142887,
+      "translation_diff_norm_m": 0.003545301715022644,
+      "eval_centroid_disp_diff_m": 0.003318094428175529,
+      "eval_mean_point_disp_diff_m": 0.004208984688292697,
+      "eval_max_point_disp_diff_m": 0.006090230865041285
+    }
+  ],
+  "evaluation_cov_x1": {
+    "w50": {
+      "n_fit": 50,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 1.0,
+      "rmse_m": 0.04473699736704833,
+      "median_error_m": 0.03857254290182593,
+      "mean_error_m": 0.041044317136251236,
+      "p95_error_m": 0.07207347948199154,
+      "max_error_m": 0.09037153472286734,
+      "predicted_rms_m": 0.0015212750357157725,
+      "predicted_scale_median_m": 0.0015061902496388937,
+      "nees_mean": 1843.2561733830828,
+      "nees_median": 1440.7429272769905,
+      "nees_p95": 4999.648132641986,
+      "k": 608.9428699071943,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 903.1018920992951,
+      "median_LogS_nats": 702.2933596915285,
+      "fit_in_sample_rmse_m": 0.0037484850577568793,
+      "fit_in_sample_median_error_m": 0.0033013522573666068,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.7584795743552328,
+          -0.6297385037632418,
+          0.16774430590615777
+        ],
+        [
+          0.6505802997980199,
+          0.746728173346935,
+          -0.13835573224362105
+        ],
+        [
+          -0.038131467328489016,
+          0.21407113772758712,
+          0.9760735316518898
+        ]
+      ],
+      "t_m": [
+        -27.903897532645423,
+        24.98245148558518,
+        5.632119120383837
+      ]
+    },
+    "w100": {
+      "n_fit": 100,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 1.0,
+      "rmse_m": 0.04584021415818893,
+      "median_error_m": 0.04035410943748407,
+      "mean_error_m": 0.041972712512045006,
+      "p95_error_m": 0.07472683742966829,
+      "max_error_m": 0.0936387729982144,
+      "predicted_rms_m": 0.0015212750357157725,
+      "predicted_scale_median_m": 0.0015061902496388937,
+      "nees_mean": 1875.015937364947,
+      "nees_median": 1497.8081675091616,
+      "nees_p95": 4788.631347130489,
+      "k": 633.0620035159905,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 918.9817740902271,
+      "median_LogS_nats": 730.5511068966816,
+      "fit_in_sample_rmse_m": 0.005197479839051831,
+      "fit_in_sample_median_error_m": 0.004342986513276465,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.7586957352525833,
+          -0.6293619863953824,
+          0.16817928347451053
+        ],
+        [
+          0.6503003455287637,
+          0.746987204516164,
+          -0.1382735581891811
+        ],
+        [
+          -0.03860365157225564,
+          0.21427460505058576,
+          0.9760103235702496
+        ]
+      ],
+      "t_m": [
+        -27.903309581289605,
+        24.986530852759874,
+        5.632726240482054
+      ]
+    },
+    "w150": {
+      "n_fit": 150,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 1.0,
+      "rmse_m": 0.04564759581824271,
+      "median_error_m": 0.0404451071335821,
+      "mean_error_m": 0.04169613511645305,
+      "p95_error_m": 0.07345165761848094,
+      "max_error_m": 0.09169511433690165,
+      "predicted_rms_m": 0.0015212750357157725,
+      "predicted_scale_median_m": 0.0015061902496388937,
+      "nees_mean": 1828.3003711808926,
+      "nees_median": 1542.9707627913212,
+      "nees_p95": 4273.975136047782,
+      "k": 652.1503778976389,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 895.6239909981999,
+      "median_LogS_nats": 753.0435241437289,
+      "fit_in_sample_rmse_m": 0.006579668529221435,
+      "fit_in_sample_median_error_m": 0.00611541344447564,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.758620458989979,
+          -0.6285889538015893,
+          0.17137948057003705
+        ],
+        [
+          0.6501746151517682,
+          0.7473552937486817,
+          -0.1368686769062647
+        ],
+        [
+          -0.04204722361919993,
+          0.21525796632051553,
+          0.9756515970988172
+        ]
+      ],
+      "t_m": [
+        -27.903969741196168,
+        24.989448113409487,
+        5.634629643605547
+      ]
+    }
+  },
+  "evaluation_cov_x4": {
+    "w50": {
+      "n_fit": 50,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 4.0,
+      "rmse_m": 0.04473699736704833,
+      "median_error_m": 0.03857254290182593,
+      "mean_error_m": 0.041044317136251236,
+      "p95_error_m": 0.07207347948199154,
+      "max_error_m": 0.09037153472286734,
+      "predicted_rms_m": 0.003042550071431545,
+      "predicted_scale_median_m": 0.0030123804992777873,
+      "nees_mean": 460.8140433457707,
+      "nees_median": 360.1857318192476,
+      "nees_p95": 1249.9120331604965,
+      "k": 152.23571747679858,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 213.9602686223189,
+      "median_LogS_nats": 164.09420350433695,
+      "fit_in_sample_rmse_m": 0.0037484850577568793,
+      "fit_in_sample_median_error_m": 0.0033013522573666068,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.7584795743552328,
+          -0.6297385037632418,
+          0.16774430590615777
+        ],
+        [
+          0.6505802997980199,
+          0.746728173346935,
+          -0.13835573224362105
+        ],
+        [
+          -0.038131467328489016,
+          0.21407113772758712,
+          0.9760735316518898
+        ]
+      ],
+      "t_m": [
+        -27.903897532645423,
+        24.98245148558518,
+        5.632119120383837
+      ]
+    },
+    "w100": {
+      "n_fit": 100,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 4.0,
+      "rmse_m": 0.04584021415818893,
+      "median_error_m": 0.04035410943748407,
+      "mean_error_m": 0.041972712512045006,
+      "p95_error_m": 0.07472683742966829,
+      "max_error_m": 0.0936387729982144,
+      "predicted_rms_m": 0.003042550071431545,
+      "predicted_scale_median_m": 0.0030123804992777873,
+      "nees_mean": 468.75398434123673,
+      "nees_median": 374.4520418772904,
+      "nees_p95": 1197.1578367826223,
+      "k": 158.2655008789976,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 217.93023912005185,
+      "median_LogS_nats": 170.95248562242583,
+      "fit_in_sample_rmse_m": 0.005197479839051831,
+      "fit_in_sample_median_error_m": 0.004342986513276465,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.7586957352525833,
+          -0.6293619863953824,
+          0.16817928347451053
+        ],
+        [
+          0.6503003455287637,
+          0.746987204516164,
+          -0.1382735581891811
+        ],
+        [
+          -0.03860365157225564,
+          0.21427460505058576,
+          0.9760103235702496
+        ]
+      ],
+      "t_m": [
+        -27.903309581289605,
+        24.986530852759874,
+        5.632726240482054
+      ]
+    },
+    "w150": {
+      "n_fit": 150,
+      "n_eval": 159,
+      "eval_start_frame_1based": 151,
+      "eval_end_frame_1based": 309,
+      "eval_start_timestamp_s": 1710755153.4429076,
+      "eval_end_timestamp_s": 1710755169.2286673,
+      "cov_factor": 4.0,
+      "rmse_m": 0.04564759581824271,
+      "median_error_m": 0.0404451071335821,
+      "mean_error_m": 0.04169613511645305,
+      "p95_error_m": 0.07345165761848094,
+      "max_error_m": 0.09169511433690165,
+      "predicted_rms_m": 0.003042550071431545,
+      "predicted_scale_median_m": 0.0030123804992777873,
+      "nees_mean": 457.07509279522316,
+      "nees_median": 385.7426906978303,
+      "nees_p95": 1068.4937840119455,
+      "k": 163.03759447440973,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 212.09079334704512,
+      "median_LogS_nats": 176.50892963866323,
+      "fit_in_sample_rmse_m": 0.006579668529221435,
+      "fit_in_sample_median_error_m": 0.00611541344447564,
+      "gap_median_ms": 2.387523651123047,
+      "gap_p95_ms": 8.204293251037598,
+      "gap_max_ms": 9.149551391601562,
+      "R": [
+        [
+          0.758620458989979,
+          -0.6285889538015893,
+          0.17137948057003705
+        ],
+        [
+          0.6501746151517682,
+          0.7473552937486817,
+          -0.1368686769062647
+        ],
+        [
+          -0.04204722361919993,
+          0.21525796632051553,
+          0.9756515970988172
+        ]
+      ],
+      "t_m": [
+        -27.903969741196168,
+        24.989448113409487,
+        5.634629643605547
+      ]
+    }
+  },
+  "extra_checks": {
+    "cov_x4_verification": {
+      "w50": {
+        "rmse_abs_diff_m": 0.0,
+        "predicted_rms_ratio": 2.0,
+        "nees_max_abs_diff_vs_quarter": 0.0,
+        "nees_median_ratio": 0.25,
+        "k_ratio": 0.25,
+        "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+      },
+      "w100": {
+        "rmse_abs_diff_m": 0.0,
+        "predicted_rms_ratio": 2.0,
+        "nees_max_abs_diff_vs_quarter": 0.0,
+        "nees_median_ratio": 0.25,
+        "k_ratio": 0.25,
+        "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+      },
+      "w150": {
+        "rmse_abs_diff_m": 0.0,
+        "predicted_rms_ratio": 2.0,
+        "nees_max_abs_diff_vs_quarter": 0.0,
+        "nees_median_ratio": 0.25,
+        "k_ratio": 0.25,
+        "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+      }
+    },
+    "paired_json_prefix100_cross_validation": {
+      "passed": true,
+      "eval_frame_range_1based": [
+        101,
+        309
+      ],
+      "n_eval": 209,
+      "scalar_max_abs_diffs": {
+        "rmse_m": 0.0,
+        "predicted_rms_m": 0.0,
+        "nees_median": 0.0,
+        "k": 0.0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 0.0,
+        "R_max_abs": 0.0,
+        "t_m_max_abs": 0.0
+      },
+      "csv_array_max_abs_diffs": {
+        "stamp_s_max_abs": 0.0,
+        "sqrt_trace_P_m_max_abs": 0.0,
+        "err_m_max_abs": 0.0,
+        "nees_max_abs": 0.0,
+        "logS_nats_max_abs": 0.0
+      },
+      "summary": {
+        "n_fit": 100,
+        "n_eval": 209,
+        "eval_start_frame_1based": 101,
+        "eval_end_frame_1based": 309,
+        "eval_start_timestamp_s": 1710755148.4466662,
+        "eval_end_timestamp_s": 1710755169.2286673,
+        "cov_factor": 1.0,
+        "rmse_m": 0.04033769238154252,
+        "median_error_m": 0.03263414989430651,
+        "mean_error_m": 0.03445880137119908,
+        "p95_error_m": 0.0702520256203413,
+        "max_error_m": 0.0936387729982144,
+        "predicted_rms_m": 0.001461604555239583,
+        "predicted_scale_median_m": 0.0014135036537711524,
+        "nees_mean": 1485.3191752320554,
+        "nees_median": 1107.1576316132587,
+        "nees_p95": 4484.0657338049705,
+        "k": 467.95006442159837,
+        "hits90": 0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 724.0217724381281,
+        "median_LogS_nats": 535.1403329279073,
+        "fit_in_sample_rmse_m": 0.005197479839051831,
+        "fit_in_sample_median_error_m": 0.004342986513276465,
+        "gap_median_ms": 0.04291534423828125,
+        "gap_p95_ms": 8.13608169555664,
+        "gap_max_ms": 9.149551391601562,
+        "R": [
+          [
+            0.7586957352525833,
+            -0.6293619863953824,
+            0.16817928347451053
+          ],
+          [
+            0.6503003455287637,
+            0.746987204516164,
+            -0.1382735581891811
+          ],
+          [
+            -0.03860365157225564,
+            0.21427460505058576,
+            0.9760103235702496
+          ]
+        ],
+        "t_m": [
+          -27.903309581289605,
+          24.986530852759874,
+          5.632726240482054
+        ]
+      }
+    }
+  },
+  "input_sha256": {
+    "03_baselines/DATA_LICENSE.md": "4a965d8a409bb683972165d4efd4cfa0619948dcc8a06d531b7447deb0d96c92",
+    "03_baselines/real_fast_lio2/PROVENANCE": "0d259eb29a1fa86906cbbe29a48f6e130fd39f4e7939817047616382ae4acd77",
+    "03_baselines/real_fast_lio2/args.json": "19de63e56bdc6fcdc64d58e081214ef24310d1aca000f5bd2ba129edd7fbc56d",
+    "03_baselines/real_fast_lio2/est.smfeval": "9cdf323a88d79358c1ac12da6cb047c783d67237cc689d6c9aad8720e8aad7d3",
+    "03_baselines/real_fast_lio2/expected_report.json": "c37b20e8dda1bd5db2b45e1057dd48297e518ab07fea81794e7f09b761c2559a",
+    "03_baselines/real_fast_lio2/imu_to_lidar.json": "d96484f655d21ebcb80781820dea721e2934153c9af6a7c80040d0b393965814",
+    "03_baselines/real_fast_lio2/ref.tum": "abd75bd5f158d6ec8151b28e3184fd75a89bf395b1e0505cea805020a40c8183",
+    "06_experiments/score_fixture.py": "c675209c17740213b137ae612f76132257f02b6619ec99603ba561fb57cf5351",
+    "TASK_01.md": "59a6fe5b81cfb722e5d9199d62c4d1305b2400803963d5396cb2832139417efb",
+    "run01.py": "8973869cc4ab290d74fba7a030831aa2a76c432f481d37a83ef11bd900c451c8"
+  }
+}

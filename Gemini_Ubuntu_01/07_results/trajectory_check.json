@@ -1,0 +1,102 @@
+{
+  "smfeval_revision": "d9b3e037c18a2dc98e9bf934cb24f3f1f672249a",
+  "source_estimate_rows": 310,
+  "source_reference_rows": 839,
+  "python": "3.12.16",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "comparison_to_expected_max_abs": {
+    "timestamp": 0.0049822330474853516,
+    "position_error_m": 5.448766438043151e-14,
+    "nees": 5.510173650691286e-09,
+    "log_score_translation": 3.134573489660397e-09
+  },
+  "cases": {
+    "official_settings": {
+      "n": 309,
+      "rmse_m": 0.015162820240424639,
+      "median_error_m": 0.012631547620421025,
+      "nees_mean": 371.7808424921628,
+      "nees_median": 248.81599579437247,
+      "k": 105.16430356122238,
+      "hits90": 2,
+      "coverage90": 0.006472491909385114,
+      "nll_mean_nats": 167.18769965666087,
+      "n_aligned": 309,
+      "gap_p95_ms": 7.568168640136716
+    },
+    "covariance_x4": {
+      "n": 309,
+      "rmse_m": 0.015162820240424639,
+      "median_error_m": 0.012631547620421025,
+      "nees_mean": 92.9452106230407,
+      "nees_median": 62.20399894859312,
+      "k": 26.291075890305596,
+      "hits90": 15,
+      "coverage90": 0.04854368932038835,
+      "nll_mean_nats": 29.84932526377966,
+      "n_aligned": 309,
+      "gap_p95_ms": 7.568168640136716
+    },
+    "direct_position": {
+      "n": 309,
+      "rmse_m": 0.015162820240424639,
+      "median_error_m": 0.012631547620421025,
+      "nees_mean": 371.1692213659038,
+      "nees_median": 248.6042752073932,
+      "k": 105.07481796360972,
+      "hits90": 2,
+      "coverage90": 0.006472491909385114,
+      "nll_mean_nats": 166.8818890935314,
+      "n_aligned": 309,
+      "gap_p95_ms": 7.568168640136716
+    },
+    "linear_same_pairs": {
+      "n": 309,
+      "rmse_m": 0.014670443325126768,
+      "median_error_m": 0.012204433510463304,
+      "nees_mean": 342.5163958671209,
+      "nees_median": 238.24466479655914,
+      "k": 100.69623607001913,
+      "hits90": 4,
+      "coverage90": 0.012944983818770227,
+      "nll_mean_nats": 152.55547634413992,
+      "n_aligned": 309,
+      "gap_p95_ms": 7.568168640136716
+    },
+    "inverse_extrinsic_sensitivity": {
+      "n": 309,
+      "rmse_m": 0.015006148978680392,
+      "median_error_m": 0.012673562184358658,
+      "nees_mean": 781.8468017099476,
+      "nees_median": 437.2635932176479,
+      "k": 184.81336421559607,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "nll_mean_nats": 372.19405457469463,
+      "n_aligned": 309,
+      "gap_p95_ms": 7.568168640136716
+    },
+    "fit_first_100_test_rest": {
+      "n": 209,
+      "rmse_m": 0.04033769238154252,
+      "median_error_m": 0.03263414989430651,
+      "nees_mean": 1488.9344703318236,
+      "nees_median": 1108.777100459068,
+      "k": 468.63454739772254,
+      "hits90": 0,
+      "coverage90": 0.0,
+      "nll_mean_nats": 725.8294199880121,
+      "n_aligned": 100,
+      "gap_p95_ms": 8.13608169555664
+    }
+  },
+  "sha256": {
+    "PROVENANCE": "0d259eb29a1fa86906cbbe29a48f6e130fd39f4e7939817047616382ae4acd77",
+    "args.json": "19de63e56bdc6fcdc64d58e081214ef24310d1aca000f5bd2ba129edd7fbc56d",
+    "est.smfeval": "9cdf323a88d79358c1ac12da6cb047c783d67237cc689d6c9aad8720e8aad7d3",
+    "expected_report.json": "c37b20e8dda1bd5db2b45e1057dd48297e518ab07fea81794e7f09b761c2559a",
+    "imu_to_lidar.json": "d96484f655d21ebcb80781820dea721e2934153c9af6a7c80040d0b393965814",
+    "ref.tum": "abd75bd5f158d6ec8151b28e3184fd75a89bf395b1e0505cea805020a40c8183"
+  }
+}

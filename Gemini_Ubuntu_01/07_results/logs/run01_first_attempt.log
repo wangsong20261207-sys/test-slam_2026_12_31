@@ -1,0 +1,30 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "cpu_visible": 4,
+  "free_bytes": 91094540288,
+  "ros_noetic_setup": false,
+  "in_path": {
+    "bash": true,
+    "git": true,
+    "cmake": true,
+    "g++": true,
+    "catkin_make": false,
+    "rosbag": false,
+    "docker": true,
+    "podman": false
+  },
+  "/etc/os-release": [
+    "VERSION_ID=\"24.04\"",
+    "ID=ubuntu"
+  ],
+  "numpy": null,
+  "numpy_import_error": "ModuleNotFoundError",
+  "scipy": null,
+  "scipy_import_error": "ModuleNotFoundError",
+  "matplotlib": null,
+  "matplotlib_import_error": "ModuleNotFoundError"
+}
+Need NumPy and SciPy. See TASK_01.md. No scores computed.
+EXIT_CODE=1

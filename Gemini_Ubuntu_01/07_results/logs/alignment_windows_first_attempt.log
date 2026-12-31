@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/alignment_windows.py", line 841, in <module>
+    main()
+  File "/home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/alignment_windows.py", line 566, in main
+    summary, pf, q, b = evaluate_frozen_window(
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/alignment_windows.py", line 142, in evaluate_frozen_window
+    np.testing.assert_allclose(d_body, d_world, rtol=1e-10, atol=1e-10)
+  File "/home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1793, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/home/antigravity/wangsong20261207-sys/test-slam_2026_12_31/Gemini_Ubuntu_01/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1001, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-10, atol=1e-10
+
+Mismatched elements: 12 / 159 (7.55%)
+First 5 mismatches are at indices:
+ [53]: 571.4425324780776 (ACTUAL), 571.4425325355911 (DESIRED)
+ [54]: 487.93351559834645 (ACTUAL), 487.93351565245473 (DESIRED)
+ [55]: 393.1947087879965 (ACTUAL), 393.1947088341866 (DESIRED)
+ [56]: 477.79242953987057 (ACTUAL), 477.79242960146314 (DESIRED)
+ [57]: 497.4259053149769 (ACTUAL), 497.4259053695323 (DESIRED)
+Max absolute difference among violations: 5.8704245e-07
+Max relative difference among violations: 1.28910734e-10
+ ACTUAL: array([ 486.370908,  508.317294,  647.99132 ,  729.956448,  821.424103,
+        758.972759,  681.125981,  566.372864,  635.485272,  785.453246,
+        851.419211, 1003.954368, 1008.329142, 1154.842512, 1222.957048,...
+ DESIRED: array([ 486.370908,  508.317294,  647.99132 ,  729.956448,  821.424103,
+        758.972759,  681.125981,  566.372864,  635.485272,  785.453246,
+        851.419211, 1003.954368, 1008.329142, 1154.842512, 1222.957048,...
+EXIT_CODE=1

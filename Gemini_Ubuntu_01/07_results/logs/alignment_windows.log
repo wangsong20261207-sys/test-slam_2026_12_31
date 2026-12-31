@@ -1,0 +1,108 @@
+=== ALIGNMENT_WINDOWS_OK ===
+Matched valid frames: 309 / 310 (dropped: [{'row_1based': 4, 'timestamp_s': 1710755138.6552863, 'gap_ms': 16.904115676879883}])
+Unified evaluation segment: valid frames 151..309 (n=159)
+
+--- Window Geometry ---
+W 50: dt=4.995s, path=5.100m, net=4.978m, straight=0.9760, sv=[10.209, 0.753, 0.076], s2/s1=0.0738, s3/s1=0.0074, rot_cond=13.52
+W100: dt=9.991s, path=10.381m, net=10.165m, straight=0.9792, sv=[29.559, 1.525, 0.129], s2/s1=0.0516, s3/s1=0.0044, rot_cond=19.34
+W150: dt=14.987s, path=15.734m, net=15.446m, straight=0.9817, sv=[54.959, 1.828, 0.160], s2/s1=0.0333, s3/s1=0.0029, rot_cond=29.97
+
+--- Evaluation (Frames 151..309, Pure 3D LiDAR-origin position) ---
+[Cov x1]
+  W 50: n=159, RMSE=4.474cm, pred_RMS=0.152cm, med_NEES=1440.743, k=608.943, hits90=0/159 (0.00%), mean_LogS=903.102 nats
+  W100: n=159, RMSE=4.584cm, pred_RMS=0.152cm, med_NEES=1497.808, k=633.062, hits90=0/159 (0.00%), mean_LogS=918.982 nats
+  W150: n=159, RMSE=4.565cm, pred_RMS=0.152cm, med_NEES=1542.971, k=652.150, hits90=0/159 (0.00%), mean_LogS=895.624 nats
+[Cov x4]
+  W 50: n=159, RMSE=4.474cm, pred_RMS=0.304cm, med_NEES=360.186, k=152.236, hits90=0/159 (0.00%), mean_LogS=213.960 nats
+  W100: n=159, RMSE=4.584cm, pred_RMS=0.304cm, med_NEES=374.452, k=158.266, hits90=0/159 (0.00%), mean_LogS=217.930 nats
+  W150: n=159, RMSE=4.565cm, pred_RMS=0.304cm, med_NEES=385.743, k=163.038, hits90=0/159 (0.00%), mean_LogS=212.091 nats
+
+--- Extra Verification ---
+Cov x4 checks: {
+  "w50": {
+    "rmse_abs_diff_m": 0.0,
+    "predicted_rms_ratio": 2.0,
+    "nees_max_abs_diff_vs_quarter": 0.0,
+    "nees_median_ratio": 0.25,
+    "k_ratio": 0.25,
+    "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+  },
+  "w100": {
+    "rmse_abs_diff_m": 0.0,
+    "predicted_rms_ratio": 2.0,
+    "nees_max_abs_diff_vs_quarter": 0.0,
+    "nees_median_ratio": 0.25,
+    "k_ratio": 0.25,
+    "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+  },
+  "w150": {
+    "rmse_abs_diff_m": 0.0,
+    "predicted_rms_ratio": 2.0,
+    "nees_max_abs_diff_vs_quarter": 0.0,
+    "nees_median_ratio": 0.25,
+    "k_ratio": 0.25,
+    "logS_identity_max_abs_diff_nats": 4.547473508864641e-13
+  }
+}
+paired.json prefix100 cross-val scalars: {
+  "rmse_m": 0.0,
+  "predicted_rms_m": 0.0,
+  "nees_median": 0.0,
+  "k": 0.0,
+  "coverage90": 0.0,
+  "mean_LogS_nats": 0.0,
+  "R_max_abs": 0.0,
+  "t_m_max_abs": 0.0
+}
+paired.csv prefix100 cross-val arrays: {
+  "stamp_s_max_abs": 0.0,
+  "sqrt_trace_P_m_max_abs": 0.0,
+  "err_m_max_abs": 0.0,
+  "nees_max_abs": 0.0,
+  "logS_nats_max_abs": 0.0
+}
+Pairwise transform diffs: [
+  {
+    "pair": "w50_vs_w100",
+    "total_rot_diff_deg": 0.0361978905563227,
+    "axis_components_in_wa_frame_deg": {
+      "v1_primary": -0.029482312849735615,
+      "v2_lateral": 0.003464278755794326,
+      "v3_normal": 0.020714228985409575
+    },
+    "v1_rot_energy_fraction": 0.66337114291995,
+    "translation_diff_norm_m": 0.004165995458042626,
+    "eval_centroid_disp_diff_m": 0.008323349197767912,
+    "eval_mean_point_disp_diff_m": 0.008357051624583892,
+    "eval_max_point_disp_diff_m": 0.010790991805663688
+  },
+  {
+    "pair": "w50_vs_w150",
+    "total_rot_diff_deg": 0.23708543937796372,
+    "axis_components_in_wa_frame_deg": {
+      "v1_primary": -0.23562985759725122,
+      "v2_lateral": -0.0014272262040707548,
+      "v3_normal": 0.02619234237527496
+    },
+    "v1_rot_energy_fraction": 0.9877587292963282,
+    "translation_diff_norm_m": 0.007433756912451012,
+    "eval_centroid_disp_diff_m": 0.011146777713500372,
+    "eval_mean_point_disp_diff_m": 0.01163337768375339,
+    "eval_max_point_disp_diff_m": 0.014475463117329265
+  },
+  {
+    "pair": "w100_vs_w150",
+    "total_rot_diff_deg": 0.20627832243092428,
+    "axis_components_in_wa_frame_deg": {
+      "v1_primary": -0.2053818818095987,
+      "v2_lateral": 0.018545661835077748,
+      "v3_normal": 0.00500872801850326
+    },
+    "v1_rot_energy_fraction": 0.9913273218142887,
+    "translation_diff_norm_m": 0.003545301715022644,
+    "eval_centroid_disp_diff_m": 0.003318094428175529,
+    "eval_mean_point_disp_diff_m": 0.004208984688292697,
+    "eval_max_point_disp_diff_m": 0.006090230865041285
+  }
+]
+EXIT_CODE=0

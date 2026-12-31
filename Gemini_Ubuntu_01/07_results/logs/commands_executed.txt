@@ -1,0 +1,44 @@
+# 第一阶段实际执行命令、版本与退出状态记录（相对于解压根目录 Gemini_Ubuntu_01/）
+
+Runtime versions (venv):
+- OS: Ubuntu 24.04.5 LTS (x86_64, Linux kernel 6.18.65)
+- Bare Python (default): Python 3.12.16 (/opt/pyenv/versions/3.12.16/bin/python3)
+- System Python: Python 3.12.3 (/usr/bin/python3)
+- Isolated virtualenv: .venv/bin/python (Python 3.12.16)
+- Frozen packages (see 07_results/requirements_frozen.txt):
+  numpy==2.6.0, scipy==1.18.1, matplotlib==3.11.2, pillow==13.0.0,
+  fonttools==4.69.1, contourpy==1.4.0, cycler==0.12.1, kiwisolver==1.5.1,
+  packaging==26.4, pyparsing==3.3.4, python-dateutil==4.0.0, tzdata==2026.6
+
+Commands executed (Cwd: Gemini_Ubuntu_01/):
+1. sha256sum -c SHA256SUMS
+   -> Exit code: 0 (10/10 files OK)
+   (Note: first invoked from parent repo root with path arg, yielding relative-path warnings; immediately verified 10/10 OK from inside Gemini_Ubuntu_01/.)
+
+2. Environment audit script -> 07_results/environment_audit.json, 07_results/logs/environment_audit.log
+   -> Exit code: 0
+
+3. python3 -B run01.py > 07_results/logs/run01_first_attempt.log 2>&1
+   -> Exit code: 1 (preserved initial failure: ModuleNotFoundError for numpy/scipy/matplotlib; "Need NumPy and SciPy. See TASK_01.md. No scores computed.")
+   -> Saved bare-Python snapshot: 07_results/logs/environment_bare_python.json
+
+4. python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install numpy scipy matplotlib
+   -> Exit code: 0 (log: 07_results/logs/pip_install.log; freeze: 07_results/requirements_frozen.txt)
+
+5. .venv/bin/python -B run01.py > 07_results/logs/run01_success.log 2>&1
+   -> Exit code: 0 (tail: "01_BASELINE_OK 309 matched; 209 paired")
+
+6. .venv/bin/python -B alignment_windows.py > 07_results/logs/alignment_windows.log 2>&1  [first attempt]
+   -> Exit code: 1 (saved to 07_results/logs/alignment_windows_first_attempt.log)
+   -> Failure: AssertionError in world-vs-body NEES invariance check (max relative diff 1.289e-10 > 1e-10).
+   -> Root cause: imu_to_lidar.json stores R rounded to 10 decimals (max |R R^T - I| = 8.198e-11). Fixed by re-orthonormalizing rot_val @ r via Rotation.from_matrix(...).as_matrix() to match score_fixture.py.
+
+7. .venv/bin/python -B alignment_windows.py > 07_results/logs/alignment_windows.log 2>&1  [second attempt]
+   -> Exit code: 0 (tail: "ALIGNMENT_WINDOWS_OK", minor Matplotlib UserWarning: Glyph 8323 missing from Noto Sans CJK SC)
+
+8. .venv/bin/python -B alignment_windows.py > 07_results/logs/alignment_windows.log 2>&1  [final attempt after figure polish]
+   -> Exit code: 0 (zero warnings; regenerated PNG/PDF figures, JSON, CSV; visually inspected all 3 PNGs)
+   -> Fix applied: replaced Unicode subscript 3 with mathtext $\chi_3^2$, moved legends away from bars/curves in Fig 1(c), Fig 2(b), Fig 3(b), adjusted Fig 1(a) v1 label offset, Fig 3(a) 3-decimal labels, Fig 3(c) bar width.
+
+9. sha256sum -c SHA256SUMS  [post-experiment re-verification]
+   -> Recorded in final packaging step (must remain 10/10 OK).
