@@ -1,0 +1,37 @@
+# exp02b 实际执行命令、版本与退出状态记录（工作目录：.）
+
+Runtime:
+- OS: Ubuntu 24.04.5 LTS (Linux kernel 6.18.65, x86_64), 4 vCPU, 74.08 GiB free disk
+- Bare Python: 3.12.16 (numpy=False, scipy=False, __debug__=True)
+- Venv Python: <venv>/bin/python
+  (Python 3.12.16, numpy 2.6.0, scipy 1.18.1, __debug__=True)
+- curl 8.5.0, sha256sum (GNU coreutils) 9.4
+
+Commands executed (Cwd: .):
+1. unzip -q input/Gemini_Ubuntu_02B0_frames.zip -d .
+   -> Exit code: 0
+
+2. sha256sum -c SHA256SUMS | tee logs/cmd00_sha256sums.log
+   -> Exit code: 0 (7/7 OK)
+
+3. python3 -B check_spires_frames.py fixture --out results/sensitivity_bare.json > logs/cmd01_bare_python_attempt.log 2>&1
+   -> Exit code: 1 (preserved failure: ModuleNotFoundError: No module named 'numpy')
+
+4. $PY -B check_spires_frames.py fixture --out results/sensitivity.json > logs/cmd02_sensitivity.log 2>&1
+   -> Exit code: 0 (results/sensitivity.json)
+
+5. Download official public text files (HTTP 200 verified):
+   - curl -fsSL "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/main/sequences/2024-03-18-christ-church-03/processed/trajectory/gt-tum.txt" -o downloads/gt-tum.txt
+   - curl -fsSL "https://raw.githubusercontent.com/ori-drs/oxford_spires_dataset/main/configs/sensor.yaml" -o downloads/sensor.yaml
+   - curl -fsSL "https://raw.githubusercontent.com/hku-mars/FAST_LIO/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/laserMapping.cpp" -o downloads/fast_lio_laserMapping_full.cpp
+   - Fetched HF API revision/tree, GitHub commit metadata, and Wiki pages (Ground-Truth, Sensors)
+   -> Exit code: 0 (metadata recorded in results/official_sources.json)
+
+6. $PY -B check_spires_frames.py fixture --gt downloads/gt-tum.txt --out results/comparison.json > logs/cmd03_comparison.log 2>&1
+   -> Exit code: 0 (official_gt_comparison: 839/839 within 1 us, max_pos=0.0 m, max_rot=0.0 deg)
+
+7. $PY -B verify_spires_frames.py > logs/cmd04_verify.log 2>&1
+   -> Exit code: 0 (VERIFY_SPIRES_FRAMES_OK; wrote results/exp02b_verification.json, results/origin_tables.csv)
+
+8. Post-run SHA-256 verification & git repository non-modification check
+   -> Recorded in final output step (sha256sum -c SHA256SUMS 7/7 OK; test-slam_2026_12_31 untouched, no git push).

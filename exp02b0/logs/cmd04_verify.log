@@ -1,0 +1,131 @@
+=== VERIFY_SPIRES_FRAMES_OK ===
+Part A contiguous exact slice: {
+  "gt_start_row_0based": 147,
+  "gt_end_row_0based_exclusive": 986,
+  "gt_start_row_1based": 148,
+  "gt_end_row_1based_inclusive": 986,
+  "byte_identical_slice": true
+}
+Part A matched_counts: {"within_1us": 839, "within_10us": 839, "within_1ms": 839, "within_10ms": 839}
+Part A max pos diff (m): 0.0
+Part A max rot diff (deg): 0.0
+Part A dot_neg / dot_nonneg: 0 / 839
+Part A T_rel candidates: {
+  "identity_I4": {
+    "max_pos_diff_m": 0.0,
+    "median_pos_diff_m": 0.0,
+    "max_rot_diff_deg": 0.0,
+    "median_rot_diff_deg": 0.0
+  },
+  "T_BL": {
+    "max_pos_diff_m": 0.124,
+    "median_pos_diff_m": 0.124,
+    "max_rot_diff_deg": 180.0,
+    "median_rot_diff_deg": 180.0
+  },
+  "inv_T_BL": {
+    "max_pos_diff_m": 0.124,
+    "median_pos_diff_m": 0.124,
+    "max_rot_diff_deg": 180.0,
+    "median_rot_diff_deg": 180.0
+  }
+}
+Part B point checks: {
+  "nonzero_point": {
+    "p_L": [
+      1.23,
+      -4.56,
+      0.78
+    ],
+    "p_C_via_T_CI_T_IL": [
+      -4.544623405492817,
+      -0.8659242874299938,
+      -1.3343589659210378
+    ],
+    "p_C_via_T_CL": [
+      -4.544623405492816,
+      -0.8659242874299936,
+      -1.3343589659210378
+    ],
+    "max_abs_err_cam_m": 8.881784197001252e-16,
+    "p_B_via_inv_T_IB_T_IL": [
+      -1.23,
+      4.5600000000000005,
+      0.9040000000000001
+    ],
+    "p_B_via_T_BL": [
+      -1.23,
+      4.56,
+      0.904
+    ],
+    "max_abs_err_base_m": 8.881784197001252e-16
+  },
+  "lidar_origin": {
+    "p_L": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "p_C_via_T_CI_T_IL": [
+      0.0003506088403344785,
+      -0.07957405385181801,
+      -0.053826061545697405
+    ],
+    "p_C_via_T_CL": [
+      0.00035060884033447846,
+      -0.079574053851818,
+      -0.053826061545697405
+    ],
+    "max_abs_err_cam_m": 1.3877787807814457e-17,
+    "p_B_via_inv_T_IB_T_IL": [
+      -8.673617379884035e-19,
+      0.0,
+      0.12400000000000003
+    ],
+    "p_B_via_T_BL": [
+      0.0,
+      0.0,
+      0.124
+    ],
+    "max_abs_err_base_m": 2.7755575615628914e-17
+  }
+}
+Part B old_file_comparison: {
+  "max_abs_T_IL_times_old_minus_I4": 4.795724091941076e-11,
+  "max_abs_inv_T_IL_minus_old": 4.8656075696262846e-11,
+  "max_abs_T_IL_minus_old": 1.99971536293635,
+  "rot_angle_between_R_IL_and_R_old_deg": 178.09323708065324,
+  "rot_angle_between_R_LI_and_R_old_deg": 2.476139909137195e-09,
+  "conclusion": "fixture/imu_to_lidar.json equals inv(T_IL) = T_LI (up to 10-digit JSON rounding of R), NOT T_IL."
+}
+
+Part C summary (base vs consistent LiDAR vs legacy, 6 windows):
+  [legacy_exp01_file_vs_ref_tum]
+    fit=309, start=  1, n=309: RMSE=15.163mm, pred=1.420mm, k=105.07, hits90=2/309, LogS=166.88, att=2.122deg
+    fit=309, start=101, n=209: RMSE=16.548mm, pred=1.462mm, k=119.96, hits90=0/209, LogS=203.99, att=2.128deg
+    fit=100, start=101, n=209: RMSE=40.338mm, pred=1.462mm, k=467.95, hits90=0/209, LogS=724.02, att=2.247deg
+    fit=100, start=151, n=159: RMSE=45.840mm, pred=1.521mm, k=633.06, hits90=0/159, LogS=918.98, att=2.249deg
+    fit= 50, start=151, n=159: RMSE=44.737mm, pred=1.521mm, k=608.94, hits90=0/159, LogS=903.10, att=2.234deg
+    fit=150, start=151, n=159: RMSE=45.648mm, pred=1.521mm, k=652.15, hits90=0/159, LogS=895.62, att=2.238deg
+  [base_origin_vs_official_gt]
+    fit=309, start=  1, n=309: RMSE=12.554mm, pred=1.418mm, k=77.19, hits90=0/309, LogS=97.88, att=0.525deg
+    fit=309, start=101, n=209: RMSE=13.119mm, pred=1.460mm, k=95.52, hits90=0/209, LogS=106.86, att=0.541deg
+    fit=100, start=101, n=209: RMSE=41.330mm, pred=1.460mm, k=608.87, hits90=0/209, LogS=751.45, att=0.704deg
+    fit=100, start=151, n=159: RMSE=46.960mm, pred=1.520mm, k=767.71, hits90=0/159, LogS=953.58, att=0.707deg
+    fit= 50, start=151, n=159: RMSE=55.888mm, pred=1.520mm, k=1371.49, hits90=0/159, LogS=1592.33, att=0.718deg
+    fit=150, start=151, n=159: RMSE=43.556mm, pred=1.520mm, k=636.82, hits90=0/159, LogS=775.67, att=0.672deg
+  [lidar_origin_consistent_vs_official_gt_shifted]
+    fit=309, start=  1, n=309: RMSE=12.553mm, pred=1.410mm, k=79.38, hits90=0/309, LogS=99.27, att=0.525deg
+    fit=309, start=101, n=209: RMSE=13.116mm, pred=1.452mm, k=97.57, hits90=0/209, LogS=108.11, att=0.541deg
+    fit=100, start=101, n=209: RMSE=41.182mm, pred=1.452mm, k=620.28, hits90=0/209, LogS=753.54, att=0.704deg
+    fit=100, start=151, n=159: RMSE=46.798mm, pred=1.511mm, k=762.06, hits90=0/159, LogS=956.62, att=0.707deg
+    fit= 50, start=151, n=159: RMSE=54.921mm, pred=1.511mm, k=1332.81, hits90=0/159, LogS=1547.84, att=0.716deg
+    fit=150, start=151, n=159: RMSE=43.548mm, pred=1.511mm, k=649.47, hits90=0/159, LogS=783.62, att=0.672deg
+  [lidar_origin_unshifted_vs_ref_tum]
+    fit=309, start=  1, n=309: RMSE=15.006mm, pred=1.410mm, k=104.39, hits90=0/309, LogS=170.49, att=179.838deg
+    fit=309, start=101, n=209: RMSE=16.449mm, pred=1.452mm, k=138.77, hits90=0/209, LogS=210.68, att=179.830deg
+    fit=100, start=101, n=209: RMSE=43.552mm, pred=1.452mm, k=720.45, hits90=0/209, LogS=980.35, att=179.743deg
+    fit=100, start=151, n=159: RMSE=49.449mm, pred=1.511mm, k=995.98, hits90=0/159, LogS=1244.68, att=179.739deg
+    fit= 50, start=151, n=159: RMSE=73.514mm, pred=1.511mm, k=2863.07, hits90=0/159, LogS=3543.97, att=179.650deg
+    fit=150, start=151, n=159: RMSE=43.711mm, pred=1.511mm, k=706.11, hits90=0/159, LogS=901.15, att=179.747deg
+EXIT_CODE=0

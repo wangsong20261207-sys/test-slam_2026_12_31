@@ -1,0 +1,84 @@
+{
+  "hf_dataset_repo": "ori-drs/oxford_spires_dataset",
+  "hf_main_sha": "6dd5b6ec224e098b1dc1a795668392fc3d3e8d81",
+  "hf_last_modified": "2026-12-02T19:26:13.000Z",
+  "github_repo": "ori-drs/oxford_spires_dataset",
+  "github_main_sha": "b456e1e2f263a79c19b6ed4052390eba609011d4",
+  "github_main_date": "2026-06-19T15:40:11Z",
+  "files": {
+    "gt-tum.txt": {
+      "url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/main/sequences/2024-03-18-christ-church-03/processed/trajectory/gt-tum.txt",
+      "local_path": "downloads/gt-tum.txt",
+      "bytes": 1236394,
+      "lines": 7969,
+      "sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+      "browse_url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/tree/main/sequences/2024-03-18-christ-church-03/processed/trajectory",
+      "hf_git_oid": "5f909822c3aec0957e22db21ae2a09f4fd31fdb9",
+      "hf_size_bytes": 1236394,
+      "first_line": "1710755132.888474597 -27.94489277440694 25.09545278340352 5.542310490653155 -0.02274851586387655 0.07522018923464989 -0.433868628982231 0.8975424452038877",
+      "last_line": "1710755444.982858155 -9.580083657093693 -3.268038390231226 5.652558978885835 -0.09025960190588089 -0.02673482223062165 0.9361592347068173 -0.3387393405219346"
+    },
+    "sensor.yaml": {
+      "url": "https://raw.githubusercontent.com/ori-drs/oxford_spires_dataset/main/configs/sensor.yaml",
+      "local_path": "downloads/sensor.yaml",
+      "bytes": 2028,
+      "lines": 37,
+      "sha256": "1aaa15c46d4171558e2632eaac399ce75e610787f9d65e895cbed071bea3048f",
+      "browse_url": "https://github.com/ori-drs/oxford_spires_dataset/blob/main/configs/sensor.yaml"
+    },
+    "fast_lio_laserMapping_full.cpp": {
+      "url": "https://raw.githubusercontent.com/hku-mars/FAST_LIO/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/laserMapping.cpp",
+      "local_path": "downloads/fast_lio_laserMapping_full.cpp",
+      "bytes": 43217,
+      "lines": 1055,
+      "sha256": "edba2d22e98507c86c61126dcca6c2c3ad369e418d0b82f2be9e19f3ee757ac8",
+      "browse_url": "https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/laserMapping.cpp#L207-L217",
+      "commit": "7cc4175de6f8ba2edf34bab02a42195b141027e9"
+    },
+    "fast_lio_laserMapping_excerpt.cpp": {
+      "url": "https://github.com/hku-mars/FAST_LIO/blob/7cc4175de6f8ba2edf34bab02a42195b141027e9/src/laserMapping.cpp#L207-L217",
+      "local_path": "downloads/fast_lio_laserMapping_excerpt.cpp",
+      "bytes": 1586,
+      "lines": 38,
+      "sha256": "95396a7feb6fa28d784d9a53fa93151c235698fd119e0a7700f8781f19a90889"
+    }
+  },
+  "wikis": {
+    "wiki_ground_truth.txt": {
+      "url": "https://github.com/ori-drs/oxford_spires_dataset/wiki/Ground-Truth",
+      "bytes": 4588,
+      "sha256": "9b63f3a416a1cc61d3a700d3f2978dd0e390eae39f3161ff66a0ae4d3e7ea35b"
+    },
+    "wiki_sensors.txt": {
+      "url": "https://github.com/ori-drs/oxford_spires_dataset/wiki/Sensors",
+      "bytes": 3266,
+      "sha256": "f5c8226a8acdcfce4685fe311ea8972b4da76a4d78cf0441e412ca46d1f1e344"
+    }
+  },
+  "hf_trajectory_folder_entries": [
+    {
+      "type": "file",
+      "oid": "1a5a7bfb9c6059889136c0cb36b51fc6691e792e",
+      "size": 46739,
+      "path": "sequences/2024-03-18-christ-church-03/processed/trajectory/colmap-tum.txt"
+    },
+    {
+      "type": "file",
+      "oid": "5f909822c3aec0957e22db21ae2a09f4fd31fdb9",
+      "size": 1236394,
+      "path": "sequences/2024-03-18-christ-church-03/processed/trajectory/gt-tum.txt"
+    },
+    {
+      "type": "file",
+      "oid": "f66232551f967eae07ea50f0441a70fa95046aba",
+      "size": 37230,
+      "path": "sequences/2024-03-18-christ-church-03/processed/trajectory/hba-tum.txt"
+    },
+    {
+      "type": "file",
+      "oid": "7cfaa442a84c8e27e9f7735aee4481514b11c312",
+      "size": 37298,
+      "path": "sequences/2024-03-18-christ-church-03/processed/trajectory/vilens-slam-tum.txt"
+    }
+  ]
+}

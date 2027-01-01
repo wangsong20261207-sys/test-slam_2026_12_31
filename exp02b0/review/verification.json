@@ -1,0 +1,236 @@
+{
+  "package_sha256": "483bdb68376f8f8a3fe974c9ff870fff18bae9999b08f325750e543257394793",
+  "source_sha256": "7665e7ec9ada49bfd02641b0000b9ffa758745a20c1b4815b27e52bae3762f86",
+  "input_files": 7,
+  "output_files": 24,
+  "source_ref_rows": 13258,
+  "source_range_1based": [
+    1958,
+    9926
+  ],
+  "recovered_gt_sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+  "git_blob_id": "5f909822c3aec0957e22db21ae2a09f4fd31fdb9",
+  "recovered_gt_rows": 7969,
+  "direct_match_range_1based": [
+    148,
+    986
+  ],
+  "direct_match_bytes": 130585,
+  "fixture_ref_sha256": "abd75bd5f158d6ec8151b28e3184fd75a89bf395b1e0505cea805020a40c8183",
+  "full_est_sha256": "ffc7de6f92d450797c406f8959ee37ab505a70571f6c1f181ab1c3658bdfe85c",
+  "scope": "Recovered from pinned smfeval notebook archive. Identity checked against returned manifest.",
+  "checked_rows": 36,
+  "max_abs_deltas": {
+    "scored_n": 0.0,
+    "rmse_mm": 1.1672796063066926e-10,
+    "median_err_mm": 1.5013057463875157e-10,
+    "pred_rms_mm": 8.37241387330323e-12,
+    "nees_median": 1.228222572535742e-07,
+    "k": 5.1911911214119755e-08,
+    "hits90": 0.0,
+    "coverage90": 0.0,
+    "mean_LogS_nats": 9.749328455654904e-09,
+    "median_attitude_diff_deg": 1.3028467193976212e-12,
+    "n_matched": 0.0
+  },
+  "T_IL": [
+    [
+      -0.016638045748656103,
+      -0.9998601056363499,
+      0.001715980924334803,
+      -0.0006517086833720872
+    ],
+    [
+      0.9998552572581155,
+      -0.016631813594098228,
+      0.003584314422412181,
+      -0.015510342560109075
+    ],
+    [
+      -0.0035552731221624102,
+      0.0017753685358884407,
+      0.999992104018621,
+      0.08463265780318902
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_IB": [
+    [
+      0.016638045748656103,
+      0.9998601056363499,
+      0.001715980924334803,
+      -0.0008644903179896027
+    ],
+    [
+      -0.9998552572581155,
+      0.016631813594098228,
+      0.003584314422412181,
+      -0.015954797548488185
+    ],
+    [
+      0.0035552731221624102,
+      -0.0017753685358884407,
+      0.999992104018621,
+      -0.03936636309511999
+    ],
+    [
+      -0.0,
+      -0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_BL": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.124
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "max_abs_IL_old_minus_I": 4.795723887451864e-11,
+  "translation_old_vs_IB_mm": 50.43162943370604,
+  "slice_1based_in_estimates": [
+    51,
+    360
+  ],
+  "slice": {
+    "estimate_count": 310,
+    "span_s": 30.873035908,
+    "kept_10ms": 309,
+    "excluded_10ms": 1,
+    "kept_5ms": 264,
+    "longest_run_excluded_10ms": 1,
+    "max_step_kept_s": 0.199334621,
+    "longer_than_60ms_reference_brackets": 5,
+    "max_reference_bracket_ms": 99.9984,
+    "comparison": "Fixed transform fitted on all 10 ms pairs. Exploratory, not held-out.",
+    "diagnostics": {
+      "nearest_10ms": {
+        "scored_n": 309,
+        "rmse_mm": 12.553920239755815,
+        "median_err_mm": 11.142994099002426,
+        "pred_rms_mm": 1.4178526792060293,
+        "nees_median": 182.63120238906265,
+        "k": 77.19070932910182,
+        "hits90": 0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 97.87517590980882
+      },
+      "linear_same_times": {
+        "scored_n": 309,
+        "rmse_mm": 12.705741055866755,
+        "median_err_mm": 11.13421753287796,
+        "pred_rms_mm": 1.4178526792060293,
+        "nees_median": 186.09500665077118,
+        "k": 78.65471714617163,
+        "hits90": 0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 98.35635074630827
+      },
+      "linear_bracket_le_60ms": {
+        "scored_n": 305,
+        "rmse_mm": 12.707284962535963,
+        "median_err_mm": 11.13421753287796,
+        "pred_rms_mm": 1.415315415190622,
+        "nees_median": 186.09500665077118,
+        "k": 78.65471714617163,
+        "hits90": 0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 98.43827809881732
+      },
+      "linear_all_bracketed": {
+        "scored_n": 310,
+        "rmse_mm": 12.73420751467492,
+        "median_err_mm": 11.136415904495752,
+        "pred_rms_mm": 1.4174534338157994,
+        "nees_median": 186.12833818228995,
+        "k": 78.66880501575417,
+        "hits90": 0,
+        "coverage90": 0.0,
+        "mean_LogS_nats": 98.94583982750127
+      }
+    }
+  },
+  "long": {
+    "estimate_count": 3120,
+    "span_s": 311.608670235,
+    "kept_10ms": 2393,
+    "excluded_10ms": 727,
+    "kept_5ms": 2071,
+    "longest_run_excluded_10ms": 30,
+    "max_step_kept_s": 3.097266197,
+    "longer_than_60ms_reference_brackets": 19,
+    "max_reference_bracket_ms": 144.141195,
+    "comparison": "Fixed transform fitted on all 10 ms pairs. Exploratory, not held-out.",
+    "diagnostics": {
+      "nearest_10ms": {
+        "scored_n": 2393,
+        "rmse_mm": 22.748024399089864,
+        "median_err_mm": 17.95891865784659,
+        "pred_rms_mm": 1.6205114208269285,
+        "nees_median": 377.65256098178327,
+        "k": 159.61822887216303,
+        "hits90": 7,
+        "coverage90": 0.0029251984956122023,
+        "mean_LogS_nats": 290.52095149953476
+      },
+      "linear_same_times": {
+        "scored_n": 2393,
+        "rmse_mm": 23.044850938392372,
+        "median_err_mm": 18.366751651049576,
+        "pred_rms_mm": 1.6205114208269285,
+        "nees_median": 396.15154760792086,
+        "k": 167.4369908408826,
+        "hits90": 6,
+        "coverage90": 0.0025073129962390303,
+        "mean_LogS_nats": 299.0255843368434
+      },
+      "linear_bracket_le_60ms": {
+        "scored_n": 3101,
+        "rmse_mm": 23.016723638651396,
+        "median_err_mm": 18.69050750197564,
+        "pred_rms_mm": 1.6346507932261292,
+        "nees_median": 398.45796704976516,
+        "k": 168.4118196236835,
+        "hits90": 6,
+        "coverage90": 0.0019348597226701064,
+        "mean_LogS_nats": 283.6007831750391
+      },
+      "linear_all_bracketed": {
+        "scored_n": 3120,
+        "rmse_mm": 23.04200724896362,
+        "median_err_mm": 18.699644685693233,
+        "pred_rms_mm": 1.6345017049546149,
+        "nees_median": 401.03971154270357,
+        "k": 169.5030169991017,
+        "hits90": 6,
+        "coverage90": 0.0019230769230769232,
+        "mean_LogS_nats": 284.0002501676679
+      }
+    }
+  }
+}

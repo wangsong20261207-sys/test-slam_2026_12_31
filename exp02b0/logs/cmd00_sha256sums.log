@@ -1,0 +1,7 @@
+DATA_LICENSE.md: OK
+TASK_02B0.md: OK
+check_spires_frames.py: OK
+fixture/PROVENANCE: OK
+fixture/est.smfeval: OK
+fixture/imu_to_lidar.json: OK
+fixture/ref.tum: OK

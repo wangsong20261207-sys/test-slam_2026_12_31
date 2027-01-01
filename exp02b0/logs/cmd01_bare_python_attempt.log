@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "./check_spires_frames.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+EXIT_CODE=1

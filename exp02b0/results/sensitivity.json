@@ -1,0 +1,176 @@
+{
+  "scope": "Conditional diagnostics, not an identification of ref.tum or corrected benchmark",
+  "calibration_source": "https://github.com/ori-drs/oxford_spires_dataset/blob/main/configs/sensor.yaml",
+  "frame_convention": "T_AB maps coordinates from B to A",
+  "T_IL": {
+    "R": [
+      -0.016638045748656103,
+      -0.9998601056363499,
+      0.0017159809243348027,
+      0.9998552572581156,
+      -0.016631813594098228,
+      0.0035843144224121807,
+      -0.00355527312216241,
+      0.0017753685358884413,
+      0.9999921040186212
+    ],
+    "t": [
+      -0.0006517086833720872,
+      -0.015510342560109067,
+      0.08463265780318904
+    ]
+  },
+  "T_IB": {
+    "R": [
+      0.016638045748656103,
+      0.9998601056363499,
+      0.0017159809243348027,
+      -0.9998552572581156,
+      0.016631813594098228,
+      0.0035843144224121807,
+      0.00355527312216241,
+      -0.0017753685358884413,
+      0.9999921040186212
+    ],
+    "t": [
+      -0.0008644903179896027,
+      -0.015954797548488178,
+      -0.03936636309511998
+    ]
+  },
+  "input_sha256_lf": {
+    "est.smfeval": "9cdf323a88d79358c1ac12da6cb047c783d67237cc689d6c9aad8720e8aad7d3",
+    "ref.tum": "abd75bd5f158d6ec8151b28e3184fd75a89bf395b1e0505cea805020a40c8183",
+    "imu_to_lidar.json": "d96484f655d21ebcb80781820dea721e2934153c9af6a7c80040d0b393965814"
+  },
+  "max_abs_T_IL_times_file_minus_identity": 4.795724091941076e-11,
+  "official_gt_comparison": null,
+  "scores": {
+    "exp01_file": [
+      {
+        "fit_n": 309,
+        "first_1based": 1,
+        "scored_n": 309,
+        "rmse_mm": 15.162820240424637,
+        "pred_mm": 1.42005839467651,
+        "k": 105.07481797024884,
+        "hits90": 2,
+        "median_attitude_difference_deg": 2.1218865178316433
+      },
+      {
+        "fit_n": 309,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 16.547793992358567,
+        "pred_mm": 1.461604555246338,
+        "k": 119.96041984996904,
+        "hits90": 0,
+        "median_attitude_difference_deg": 2.12784282666145
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 40.33769238154292,
+        "pred_mm": 1.461604555246338,
+        "k": 467.95006444755734,
+        "hits90": 0,
+        "median_attitude_difference_deg": 2.2466181249651873
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 151,
+        "scored_n": 159,
+        "rmse_mm": 45.84021415818945,
+        "pred_mm": 1.521275035721568,
+        "k": 633.0620035222953,
+        "hits90": 0,
+        "median_attitude_difference_deg": 2.248795229119944
+      }
+    ],
+    "if_ref_is_lidar": [
+      {
+        "fit_n": 309,
+        "first_1based": 1,
+        "scored_n": 309,
+        "rmse_mm": 15.0061489754545,
+        "pred_mm": 1.4100001018899124,
+        "k": 104.39129022704536,
+        "hits90": 0,
+        "median_attitude_difference_deg": 179.83819329475378
+      },
+      {
+        "fit_n": 309,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 16.449465331349845,
+        "pred_mm": 1.4515919317744417,
+        "k": 138.76717474976383,
+        "hits90": 0,
+        "median_attitude_difference_deg": 179.8296113691921
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 43.55224472803986,
+        "pred_mm": 1.4515919317744417,
+        "k": 720.4493136499168,
+        "hits90": 0,
+        "median_attitude_difference_deg": 179.74298953225477
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 151,
+        "scored_n": 159,
+        "rmse_mm": 49.44875876672689,
+        "pred_mm": 1.5113495448528647,
+        "k": 995.9769386151221,
+        "hits90": 0,
+        "median_attitude_difference_deg": 179.73857192908648
+      }
+    ],
+    "if_ref_is_base": [
+      {
+        "fit_n": 309,
+        "first_1based": 1,
+        "scored_n": 309,
+        "rmse_mm": 12.553920239755643,
+        "pred_mm": 1.4178526792060289,
+        "k": 77.19070932905962,
+        "hits90": 0,
+        "median_attitude_difference_deg": 0.5249372542439933
+      },
+      {
+        "fit_n": 309,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 13.118872643291025,
+        "pred_mm": 1.459657341620914,
+        "k": 95.51743019630692,
+        "hits90": 0,
+        "median_attitude_difference_deg": 0.5414153833285515
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 101,
+        "scored_n": 209,
+        "rmse_mm": 41.330150934396755,
+        "pred_mm": 1.4596573416209149,
+        "k": 608.8745779734568,
+        "hits90": 0,
+        "median_attitude_difference_deg": 0.7044344161122856
+      },
+      {
+        "fit_n": 100,
+        "first_1based": 151,
+        "scored_n": 159,
+        "rmse_mm": 46.96017877016915,
+        "pred_mm": 1.519501943547025,
+        "k": 767.7089348587151,
+        "hits90": 0,
+        "median_attitude_difference_deg": 0.7066551869335104
+      }
+    ]
+  }
+}
