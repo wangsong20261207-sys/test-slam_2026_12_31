@@ -1,0 +1,13 @@
+=== EVAL COMPLETE ===
+nn_10ms                    run1 al= 475 sc=1872 rmse= 20.93mm pred= 2.46mm nees50= 189.56 k= 80.12 cov90=   7/1872 (0.004) LogS=  93.32
+nn_10ms                    run2 al= 475 sc=1872 rmse= 20.93mm pred= 2.46mm nees50= 189.56 k= 80.12 cov90=   7/1872 (0.004) LogS=  93.32
+interp_same_10ms           run1 al= 475 sc=1872 rmse= 20.73mm pred= 2.46mm nees50= 185.15 k= 78.25 cov90=   3/1872 (0.002) LogS=  89.41
+interp_same_10ms           run2 al= 475 sc=1872 rmse= 20.73mm pred= 2.46mm nees50= 185.15 k= 78.25 cov90=   3/1872 (0.002) LogS=  89.41
+interp_reliable_60ms       run1 al= 593 sc=2461 rmse= 22.23mm pred= 2.47mm nees50= 192.56 k= 81.39 cov90=   6/2461 (0.002) LogS= 100.64
+interp_reliable_60ms       run2 al= 593 sc=2461 rmse= 22.23mm pred= 2.47mm nees50= 192.56 k= 81.39 cov90=   6/2461 (0.002) LogS= 100.64
+interp_reliable_105ms_sens run1 al= 600 sc=2472 rmse= 22.19mm pred= 2.47mm nees50= 193.40 k= 81.74 cov90=   6/2472 (0.002) LogS= 100.34
+interp_reliable_105ms_sens run2 al= 600 sc=2472 rmse= 22.19mm pred= 2.47mm nees50= 193.40 k= 81.74 cov90=   6/2472 (0.002) LogS= 100.34
+
+Restart raw pos diff (mm): {'n': 3120, 'min': 0.0, 'p5': 0.0, 'p50': 0.0, 'p95': 0.0, 'p99': 0.0, 'max': 0.0}
+Restart exact bitwise pose/cov: True True
+nn_10ms frames in bracket >60ms: 17

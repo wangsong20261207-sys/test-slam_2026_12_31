@@ -1,0 +1,17 @@
+[run1] sent_scans=500 ack=497 belief=494 imu=19944 elapsed=20.4s
+[run1] sent_scans=1000 ack=997 belief=994 imu=39907 elapsed=37.8s
+[run1] sent_scans=1500 ack=1497 belief=1494 imu=59865 elapsed=54.7s
+[run1] sent_scans=2000 ack=1997 belief=1994 imu=79824 elapsed=70.7s
+[run1] sent_scans=2500 ack=2497 belief=2494 imu=99777 elapsed=83.6s
+[run1] sent_scans=3000 ack=2997 belief=2994 imu=119731 elapsed=97.6s
+[run1] finished streaming bag: sent_scans=3123 imu=124651; draining...
+[run1] node exited rc=0 wall_replay_s=104.18 state={'belief': 3120, 'odom': 3120, 'ack': 3123, 'last_ack_seq': 3122, 'last_ack_wall': 15468.369046193}
+WARNING: cannot create log directory [/tmp/.ros/log]. Please set ROS_LOG_DIR to a writable location.
+Traceback (most recent call last):
+  File "/replay_fastlio.py", line 299, in <module>
+    main()
+  File "/replay_fastlio.py", line 264, in main
+    n_paired_csv = dump_belief_odom_csv(out_bag_path, belief_odom_csv)
+  File "/replay_fastlio.py", line 90, in dump_belief_odom_csv
+    op = o.pose.position
+AttributeError: '_geometry_msgs__PoseWithCovariance' object has no attribute 'position'

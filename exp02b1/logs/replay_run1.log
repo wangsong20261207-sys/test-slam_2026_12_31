@@ -1,0 +1,9 @@
+[run1] sent_scans=500 ack=497 belief=494 imu=19944 elapsed=20.0s
+[run1] sent_scans=1000 ack=997 belief=994 imu=39907 elapsed=37.1s
+[run1] sent_scans=1500 ack=1497 belief=1494 imu=59865 elapsed=55.2s
+[run1] sent_scans=2000 ack=1997 belief=1994 imu=79824 elapsed=70.5s
+[run1] sent_scans=2500 ack=2497 belief=2494 imu=99777 elapsed=81.9s
+[run1] sent_scans=3000 ack=2997 belief=2994 imu=119731 elapsed=95.3s
+[run1] finished streaming bag: sent_scans=3123 imu=124651; draining...
+[run1] node exited rc=0 wall_replay_s=101.81 state={'belief': 3120, 'odom': 3120, 'ack': 3123, 'last_ack_seq': 3122, 'last_ack_wall': 15611.916447624}
+[run1] DONE paired=3120 square=3120 wall=101.81s

@@ -1,0 +1,12 @@
+[rospack] Warning: cannot create rospack cache directory /.ros: boost::filesystem::create_directory: Permission denied: "/.ros"
+[rospack] Warning: cannot create rospack cache directory /.ros: boost::filesystem::create_directory: Permission denied: "/.ros"
+[rospack] Unable to create temporary cache file /.ros/.rospack_cache.VTOeuT: No such file or directory
+[extract] lidar=500 imu=19944 elapsed_s=126.4
+[extract] lidar=1000 imu=39907 elapsed_s=252.7
+[extract] lidar=1500 imu=59865 elapsed_s=372.6
+[extract] lidar=2000 imu=79824 elapsed_s=487.3
+[extract] lidar=2500 imu=99777 elapsed_s=632.8
+[extract] lidar=3000 imu=119731 elapsed_s=768.7
+DONE elapsed_s=800.02797691800003577
+n_imu=124651 imu_first_hdr=1710755132.98949956893920898 imu_last_hdr=1710755444.99217295646667480 imu_first_recv=1710755133.00284814834594727 imu_last_recv=1710755444.99588346481323242
+n_lidar=3123 lid_first_hdr=1710755132.96019697189331055 lid_last_hdr=1710755444.86862206459045410 lid_first_recv=1710755133.06618404388427734 lid_last_recv=1710755444.97578620910644531

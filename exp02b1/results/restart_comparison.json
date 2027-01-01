@@ -1,0 +1,115 @@
+{
+  "common_published_n": 3120,
+  "run1_only_n": 0,
+  "run2_only_n": 0,
+  "raw_pos_diff_mm": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "raw_att_diff_deg": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "sqrt_tr_Ppos_diff_mm": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "sqrt_tr_Ppos_rel_pct": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "cov_6x6_fro_diff": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "final_eff_pts_abs_diff": {
+    "n": 3120,
+    "min": 0.0,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "exact_bitwise_equal_pose": true,
+  "exact_bitwise_equal_cov": true,
+  "primary_base_frozen_metric_deltas_r2_minus_r1": {
+    "nn_10ms": {
+      "rmse_mm": 0.0,
+      "median_err_mm": 0.0,
+      "pred_rms_mm": 0.0,
+      "nees_median": 0.0,
+      "k": 0.0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 0.0,
+      "median_att_diff_deg": 0.0
+    },
+    "interp_same_10ms": {
+      "rmse_mm": 0.0,
+      "median_err_mm": 0.0,
+      "pred_rms_mm": 0.0,
+      "nees_median": 0.0,
+      "k": 0.0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 0.0,
+      "median_att_diff_deg": 0.0
+    },
+    "interp_reliable_60ms": {
+      "rmse_mm": 0.0,
+      "median_err_mm": 0.0,
+      "pred_rms_mm": 0.0,
+      "nees_median": 0.0,
+      "k": 0.0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 0.0,
+      "median_att_diff_deg": 0.0
+    },
+    "interp_reliable_105ms_sens": {
+      "rmse_mm": 0.0,
+      "median_err_mm": 0.0,
+      "pred_rms_mm": 0.0,
+      "nees_median": 0.0,
+      "k": 0.0,
+      "coverage90": 0.0,
+      "mean_LogS_nats": 0.0,
+      "median_att_diff_deg": 0.0
+    }
+  },
+  "wall_replay_s": {
+    "run1": 101.81168061599965,
+    "run2": 102.1217191429987
+  },
+  "node_latency_p50_ms": {
+    "run1": 27.487865500006592,
+    "run2": 27.909645499676117
+  },
+  "node_latency_p95_ms": {
+    "run1": 40.39052064990754,
+    "run2": 37.8697550515426
+  }
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/replay_fastlio.py", line 299, in <module>
+    main()
+  File "/replay_fastlio.py", line 126, in main
+    assert get_bind_address() == "127.0.0.1"
+AssertionError

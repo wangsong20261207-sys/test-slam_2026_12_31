@@ -1,0 +1,9 @@
+run_id,raw_bag_scans,skip_first_scan,skip_imu_init,skip_map_init,skip_empty,skip_few_down,update_failed,updated_ok,window,published,outside_gt,in_gt,nn_10ms_matched,nn_10ms_unmatched,nn_10ms_in_bracket_gt_60ms,reliable_60ms_matched,reliable_60ms_unmatched_gap_gt_60ms,reliable_105ms_matched,reliable_105ms_unmatched_gap_gt_105ms
+run1,3123,1,1,1,0,0,0,3120,warmup,47,0,47,46,1,0,47,0,47,0
+run1,3123,1,1,1,0,0,0,3120,align_window,600,0,600,475,125,7,593,7,600,0
+run1,3123,1,1,1,0,0,0,3120,eval_window,2473,0,2473,1872,601,10,2461,12,2472,1
+run1,3123,1,1,1,0,0,0,3120,all_published,3120,0,3120,2393,727,17,3101,19,3119,1
+run2,3123,1,1,1,0,0,0,3120,warmup,47,0,47,46,1,0,47,0,47,0
+run2,3123,1,1,1,0,0,0,3120,align_window,600,0,600,475,125,7,593,7,600,0
+run2,3123,1,1,1,0,0,0,3120,eval_window,2473,0,2473,1872,601,10,2461,12,2472,1
+run2,3123,1,1,1,0,0,0,3120,all_published,3120,0,3120,2393,727,17,3101,19,3119,1

@@ -1,0 +1,98 @@
+[
+  {
+    "step": "verify_task_zip_sums",
+    "cmd": "(cd <WORK_DIR> && sha256sum -c --quiet SHA256SUMS)",
+    "exit_code": 0,
+    "note": "36/36 OK"
+  },
+  {
+    "step": "backfill_exp02b0_push_verify",
+    "cmd": "git push origin HEAD:refs/heads/exp02b0 && git ls-remote --exit-code --heads origin refs/heads/exp02b0",
+    "exit_code": 0,
+    "note": "VERIFIED exp02b0 7ec7ac7b383832b06e8b1d515058a25ee635db00"
+  },
+  {
+    "step": "download_raw_bag",
+    "cmd": "curl -L <public_hf_resolve_url> -o <RAW_DATA_DIR>/1710755015_2024-03-18-09-43-36_0.bag",
+    "exit_code": 0,
+    "note": "5,541,766,461 B, SHA-256 verified, 223 s"
+  },
+  {
+    "step": "inspect_bag_readonly",
+    "cmd": "docker run --rm --network none -v <RAW_DATA_DIR>:/bag:ro slam-exp02a:local python3 -B inspect_bag.py",
+    "exit_code": 0,
+    "note": "823.82 s single-pass Python BZ2; client wrapper timed out at 600 s, re-attached via docker wait"
+  },
+  {
+    "step": "extract_bag_attempt1",
+    "cmd": "g++ -O3 extract_bag.cpp ... (missing -lconsole_bridge)",
+    "exit_code": 1,
+    "note": "DSO missing libconsole_bridge.so.0.4; saved extract_bag_first_attempt.log"
+  },
+  {
+    "step": "extract_bag_success",
+    "cmd": "docker run --network none -v <RAW_DATA_DIR>:/data:ro -v <DERIVED_DATA_DIR>:/out:rw slam-exp02a:local ... -lconsole_bridge && extract_bag ...",
+    "exit_code": 0,
+    "note": "800.03 s BZ2->LZ4, 3.7 GB, n_imu=124651, n_lidar=3123"
+  },
+  {
+    "step": "build_patched_fastlio",
+    "cmd": "docker run --rm --network none -v <BUILD_DIR>/catkin_ws:/ws:rw slam-exp02a:local catkin_make -j2 && ldd fastlio_mapping",
+    "exit_code": 0,
+    "note": "ldd_missing_count=0"
+  },
+  {
+    "step": "make_preregistration",
+    "cmd": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python -B make_preregistration.py",
+    "exit_code": 0,
+    "note": "Locked BEFORE replays"
+  },
+  {
+    "step": "replay_run1_attempt1",
+    "cmd": "docker run --name exp02b1_run1 --network none ... (missing ROS_IP)",
+    "exit_code": 1,
+    "note": "get_bind_address() AssertionError; saved replay_run1_first_attempt.log"
+  },
+  {
+    "step": "replay_run1_attempt2",
+    "cmd": "docker run --name exp02b1_run1 --network none -e ROS_IP=127.0.0.1 ... (swapped Python rosbag.write args)",
+    "exit_code": 1,
+    "note": "All 3123 scans streamed in <115 s; fixed out_bag.write(topic, msg, t=stamp); saved replay_run1_second_attempt.log"
+  },
+  {
+    "step": "replay_run1_attempt3",
+    "cmd": "docker run --name exp02b1_run1 --network none ... (o.pose.position instead of o.pose.pose.position)",
+    "exit_code": 1,
+    "note": "FAST-LIO2 rc=0 in 104.18 s; fixed o.pose.pose in dump_belief_odom_csv; saved replay_run1_third_attempt.log"
+  },
+  {
+    "step": "replay_run1_clean",
+    "cmd": "docker run --name exp02b1_run1 --network none -e ROS_IP=127.0.0.1 -e ROS_HOSTNAME=localhost -e ROS_LOG_DIR=/tmp/ros_log ... replay_fastlio.py --run-id run1 --max-in-flight 3",
+    "exit_code": 0,
+    "note": "OOMKilled=false, fastlio_rc=0, 101.81 s, paired=3120, square=3120"
+  },
+  {
+    "step": "replay_run2_clean",
+    "cmd": "docker run --name exp02b1_run2 --network none -e ROS_IP=127.0.0.1 -e ROS_HOSTNAME=localhost -e ROS_LOG_DIR=/tmp/ros_log ... replay_fastlio.py --run-id run2 --max-in-flight 3",
+    "exit_code": 0,
+    "note": "OOMKilled=false, fastlio_rc=0, 102.12 s, paired=3120, square=3120"
+  },
+  {
+    "step": "evaluate_attempt1",
+    "cmd": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python -B evaluate_exp02b1.py",
+    "exit_code": 1,
+    "note": "max_ts_diff=2.384e-7 s (1 IEEE-754 float64 ULP at 1.71e9 s); tightened to <=5e-7 s with comment"
+  },
+  {
+    "step": "evaluate_success",
+    "cmd": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python -B evaluate_exp02b1.py",
+    "exit_code": 0,
+    "note": "All assertions passed"
+  },
+  {
+    "step": "plot_figures",
+    "cmd": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python -B plot_exp02b1.py",
+    "exit_code": 0,
+    "note": "Generated 4 PNG+PDF figures"
+  }
+]

@@ -1,0 +1,152 @@
+{
+  "run1": {
+    "run_id": "run1",
+    "n_frames": 3120,
+    "belief_odom_pose_max_abs_diff": 0.0,
+    "belief_vs_square_max_ts_diff_s": 2.384185791015625e-07,
+    "belief_vs_square_max_pos_diff_m": 0.0,
+    "belief_vs_square_max_quat_diff": 0.0,
+    "odom_first_frame_max_abs": 0.0,
+    "odom_lag1_permuted_max_abs_diff": 0.0,
+    "odom_curr_permuted_min_max_abs_diff": 9.579501989273099e-09,
+    "sym_max_abs_belief": 9.395262345890387e-15,
+    "sym_max_abs_square": 0.0,
+    "min_eig_belief_6x6": 6.844424316369441e-09,
+    "min_eig_belief_pos_3x3": 8.421979758348333e-07,
+    "min_eig_square_6x6": 6.844424316383624e-09,
+    "min_eig_square_pos_3x3": 8.42197975834833e-07,
+    "single_J_recompute_max_abs_diff": 9.426522652674179e-15,
+    "skip_J_max_abs_diff": 2.8050259585860127e-06,
+    "double_J_max_abs_diff": 2.667229119989738e-06,
+    "jacobian_checks": {
+      "base_T_IB": {
+        "max_abs_adjoint_vs_world_jac_sq": 4.235164736271502e-21,
+        "max_abs_adjoint_vs_native_jac_belief": 6.641039995786725e-16,
+        "min_eig_6x6": 6.846365664382525e-09,
+        "median_pos_rot_cross_fro": 2.785027236055002e-07
+      },
+      "lidar_T_IL": {
+        "max_abs_adjoint_vs_world_jac_sq": 3.3881317890172014e-21,
+        "max_abs_adjoint_vs_native_jac_belief": 7.386191919406952e-16,
+        "min_eig_6x6": 6.869105353368367e-09,
+        "median_pos_rot_cross_fro": 2.785027236055002e-07
+      }
+    },
+    "spot_checks": {
+      "first": {
+        "frame_idx": 0,
+        "stamp_s": 1710755133.3599842,
+        "belief_pos_min_eig": 1.734411243254967e-06,
+        "belief_6x6_min_eig": 3.4735972368917046e-08,
+        "square_6x6_min_eig": 3.473597223673364e-08,
+        "belief_pos_sqrt_tr_mm": 2.569732679176135,
+        "square_pos_sqrt_tr_mm": 2.569732679176135,
+        "odom_matches_prev_permuted": false,
+        "odom_is_zero": true,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 9.426522652674179e-15
+      },
+      "mid": {
+        "frame_idx": 1560,
+        "stamp_s": 1710755289.2239878,
+        "belief_pos_min_eig": 1.1965136806340126e-06,
+        "belief_6x6_min_eig": 1.4736173647949982e-08,
+        "square_6x6_min_eig": 1.4736173647953043e-08,
+        "belief_pos_sqrt_tr_mm": 2.2498575453341267,
+        "square_pos_sqrt_tr_mm": 2.2498575453341267,
+        "odom_matches_prev_permuted": true,
+        "odom_is_zero": false,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 7.866818497624314e-20
+      },
+      "last": {
+        "frame_idx": 3119,
+        "stamp_s": 1710755444.9686491,
+        "belief_pos_min_eig": 1.2576493735839726e-06,
+        "belief_6x6_min_eig": 1.3290678919649389e-08,
+        "square_6x6_min_eig": 1.3290678919654756e-08,
+        "belief_pos_sqrt_tr_mm": 2.5787647495936667,
+        "square_pos_sqrt_tr_mm": 2.5787647495936667,
+        "odom_matches_prev_permuted": true,
+        "odom_is_zero": false,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 1.9359996800681102e-19
+      }
+    }
+  },
+  "run2": {
+    "run_id": "run2",
+    "n_frames": 3120,
+    "belief_odom_pose_max_abs_diff": 0.0,
+    "belief_vs_square_max_ts_diff_s": 2.384185791015625e-07,
+    "belief_vs_square_max_pos_diff_m": 0.0,
+    "belief_vs_square_max_quat_diff": 0.0,
+    "odom_first_frame_max_abs": 0.0,
+    "odom_lag1_permuted_max_abs_diff": 0.0,
+    "odom_curr_permuted_min_max_abs_diff": 9.579501989273099e-09,
+    "sym_max_abs_belief": 9.395262345890387e-15,
+    "sym_max_abs_square": 0.0,
+    "min_eig_belief_6x6": 6.844424316369441e-09,
+    "min_eig_belief_pos_3x3": 8.421979758348333e-07,
+    "min_eig_square_6x6": 6.844424316383624e-09,
+    "min_eig_square_pos_3x3": 8.42197975834833e-07,
+    "single_J_recompute_max_abs_diff": 9.426522652674179e-15,
+    "skip_J_max_abs_diff": 2.8050259585860127e-06,
+    "double_J_max_abs_diff": 2.667229119989738e-06,
+    "jacobian_checks": {
+      "base_T_IB": {
+        "max_abs_adjoint_vs_world_jac_sq": 4.235164736271502e-21,
+        "max_abs_adjoint_vs_native_jac_belief": 6.641039995786725e-16,
+        "min_eig_6x6": 6.846365664382525e-09,
+        "median_pos_rot_cross_fro": 2.785027236055002e-07
+      },
+      "lidar_T_IL": {
+        "max_abs_adjoint_vs_world_jac_sq": 3.3881317890172014e-21,
+        "max_abs_adjoint_vs_native_jac_belief": 7.386191919406952e-16,
+        "min_eig_6x6": 6.869105353368367e-09,
+        "median_pos_rot_cross_fro": 2.785027236055002e-07
+      }
+    },
+    "spot_checks": {
+      "first": {
+        "frame_idx": 0,
+        "stamp_s": 1710755133.3599842,
+        "belief_pos_min_eig": 1.734411243254967e-06,
+        "belief_6x6_min_eig": 3.4735972368917046e-08,
+        "square_6x6_min_eig": 3.473597223673364e-08,
+        "belief_pos_sqrt_tr_mm": 2.569732679176135,
+        "square_pos_sqrt_tr_mm": 2.569732679176135,
+        "odom_matches_prev_permuted": false,
+        "odom_is_zero": true,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 9.426522652674179e-15
+      },
+      "mid": {
+        "frame_idx": 1560,
+        "stamp_s": 1710755289.2239878,
+        "belief_pos_min_eig": 1.1965136806340126e-06,
+        "belief_6x6_min_eig": 1.4736173647949982e-08,
+        "square_6x6_min_eig": 1.4736173647953043e-08,
+        "belief_pos_sqrt_tr_mm": 2.2498575453341267,
+        "square_pos_sqrt_tr_mm": 2.2498575453341267,
+        "odom_matches_prev_permuted": true,
+        "odom_is_zero": false,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 7.866818497624314e-20
+      },
+      "last": {
+        "frame_idx": 3119,
+        "stamp_s": 1710755444.9686491,
+        "belief_pos_min_eig": 1.2576493735839726e-06,
+        "belief_6x6_min_eig": 1.3290678919649389e-08,
+        "square_6x6_min_eig": 1.3290678919654756e-08,
+        "belief_pos_sqrt_tr_mm": 2.5787647495936667,
+        "square_pos_sqrt_tr_mm": 2.5787647495936667,
+        "odom_matches_prev_permuted": true,
+        "odom_is_zero": false,
+        "odom_differs_from_curr_permuted": true,
+        "max_abs_J_diff": 1.9359996800681102e-19
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "os": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "ID": "ubuntu"
+  },
+  "kernel": "6.18.65",
+  "arch": "x86_64",
+  "cpu_count": 4,
+  "mem_free_summary": "total        used        free      shared  buff/cache   available\nMem:            15Gi       787Mi        14Gi        14Mi       472Mi        14Gi\nSwap:          8.0Gi          0B       8.0Gi",
+  "disk_total_gb": 97.87,
+  "disk_used_gb": 18.78,
+  "disk_free_gb": 74.08,
+  "host_opt_ros_exists": false,
+  "docker_cli_version": "Docker version 29.10.0, build fdd4b8e",
+  "docker_server_version": "29.10.0",
+  "docker_images": [
+    "slam-exp02a:local 052104b0d49a",
+    "osrf/ros:noetic-desktop-full-focal f138c82f326f"
+  ],
+  "inputs_verified": {
+    "gt_tum_sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+    "gt_tum_rows": 7969,
+    "sensor_yaml_sha256": "1aaa15c46d4171558e2632eaac399ce75e610787f9d65e895cbed071bea3048f",
+    "frames_json_matches_sensor_yaml_max_abs": 1.1102230246251565e-16
+  }
+}

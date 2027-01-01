@@ -1,0 +1,647 @@
+{
+  "bag_start_s": 1710755133.0028481,
+  "bag_end_s": 1710755444.9958835,
+  "bag_duration_s": 311.9930353164673,
+  "elapsed_wall_s": 823.8230420790005,
+  "topics": {
+    "/alphasense_driver_ros/cam0/debayered/image/compressed": {
+      "msg_type": "sensor_msgs/CompressedImage",
+      "message_count": 6204,
+      "frequency_hz": 19.926759974535123,
+      "first_frame_id": "cam0_sensor_frame"
+    },
+    "/alphasense_driver_ros/cam1/debayered/image/compressed": {
+      "msg_type": "sensor_msgs/CompressedImage",
+      "message_count": 6179,
+      "frequency_hz": 19.873179075447695,
+      "first_frame_id": "cam1_sensor_frame"
+    },
+    "/alphasense_driver_ros/cam2/debayered/image/compressed": {
+      "msg_type": "sensor_msgs/CompressedImage",
+      "message_count": 6163,
+      "frequency_hz": 19.866636984127737,
+      "first_frame_id": "cam2_sensor_frame"
+    },
+    "/alphasense_driver_ros/imu": {
+      "msg_type": "sensor_msgs/Imu",
+      "message_count": 124651,
+      "frequency_hz": 74898.28571428571,
+      "first_frame_id": "imu_sensor_frame"
+    },
+    "/hesai/pandar": {
+      "msg_type": "sensor_msgs/PointCloud2",
+      "message_count": 3123,
+      "frequency_hz": 10.007405993510211,
+      "first_frame_id": "pandar"
+    }
+  },
+  "imu": {
+    "topic": "/alphasense_driver_ros/imu",
+    "count": 124651,
+    "first_header_s": 1710755132.9894996,
+    "last_header_s": 1710755444.992173,
+    "span_s": 312.00267338752747,
+    "first_recv_s": 1710755133.0028481,
+    "last_recv_s": 1710755444.9958835,
+    "recv_minus_header_ms": {
+      "min": 2.4983882904052734,
+      "p5": 3.9663314819335938,
+      "median": 10.076522827148438,
+      "p95": 28.638243675231934,
+      "p99": 47.25825786590576,
+      "max": 76.78723335266113
+    },
+    "dt_ms": {
+      "min": 2.4404525756835938,
+      "p5": 2.498149871826172,
+      "median": 2.502918243408203,
+      "p95": 2.5033950805664062,
+      "p99": 2.5229454040527344,
+      "max": 2.534151077270508
+    },
+    "dt_nonpositive_count": 0,
+    "dt_gt_10ms_count": 0,
+    "effective_hz": 399.51580749815133,
+    "acc_norm": {
+      "min": 3.913945421246492,
+      "p5": 7.617069833104681,
+      "median": 9.601563103202015,
+      "p95": 12.736226305731737,
+      "p99": 14.895089929740609,
+      "max": 29.087383418891154
+    },
+    "gyr_norm": {
+      "min": 0.0007755478833884389,
+      "p5": 0.04576476470228358,
+      "median": 0.3165881504817536,
+      "p95": 0.8881999615167882,
+      "p99": 1.34591305002147,
+      "max": 2.168521575131061
+    },
+    "quat_norm": {
+      "min": 0.0,
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "max": 0.0
+    }
+  },
+  "lidar": {
+    "topic": "/hesai/pandar",
+    "count": 3123,
+    "first_header_s": 1710755132.960197,
+    "last_header_s": 1710755444.868622,
+    "span_s": 311.90842509269714,
+    "first_recv_s": 1710755133.066184,
+    "last_recv_s": 1710755444.9757862,
+    "recv_minus_header_ms": {
+      "min": 102.69880294799805,
+      "p5": 103.76176834106445,
+      "median": 105.31497001647949,
+      "p95": 108.6233139038086,
+      "p99": 111.01332664489743,
+      "max": 120.86272239685059
+    },
+    "dt_ms": {
+      "min": 98.6480712890625,
+      "p5": 99.49504137039185,
+      "median": 99.91097450256348,
+      "p95": 100.29411315917969,
+      "p99": 100.46505928039551,
+      "max": 100.99506378173828
+    },
+    "dt_nonpositive_count": 0,
+    "dt_gt_150ms_indices": [],
+    "dt_gt_150ms_count": 0,
+    "effective_hz": 10.009348093345546,
+    "n_points_per_scan": {
+      "min": 73719.0,
+      "p5": 74710.2,
+      "median": 75488.0,
+      "p95": 76304.0,
+      "p99": 76338.78,
+      "max": 76398.0
+    },
+    "schema": {
+      "frame_id": "pandar",
+      "width": 76140,
+      "height": 1,
+      "point_step": 48,
+      "row_step": 3654720,
+      "is_bigendian": false,
+      "is_dense": true,
+      "fields": [
+        {
+          "name": "x",
+          "offset": 0,
+          "datatype": 7,
+          "type_name": "FLOAT32",
+          "count": 1
+        },
+        {
+          "name": "y",
+          "offset": 4,
+          "datatype": 7,
+          "type_name": "FLOAT32",
+          "count": 1
+        },
+        {
+          "name": "z",
+          "offset": 8,
+          "datatype": 7,
+          "type_name": "FLOAT32",
+          "count": 1
+        },
+        {
+          "name": "intensity",
+          "offset": 16,
+          "datatype": 7,
+          "type_name": "FLOAT32",
+          "count": 1
+        },
+        {
+          "name": "timestamp",
+          "offset": 24,
+          "datatype": 8,
+          "type_name": "FLOAT64",
+          "count": 1
+        },
+        {
+          "name": "ring",
+          "offset": 32,
+          "datatype": 4,
+          "type_name": "UINT16",
+          "count": 1
+        }
+      ],
+      "detected_time_field": "timestamp"
+    },
+    "point_time_is_absolute_unix_s": true,
+    "min_minus_header_s_all_scans": {
+      "min": -7.867813110351562e-06,
+      "p5": -1.9073486328125e-06,
+      "median": 2.384185791015625e-07,
+      "p95": 4.76837158203125e-07,
+      "p99": 4.76837158203125e-07,
+      "max": 7.152557373046875e-07
+    },
+    "max_minus_header_s_all_scans": {
+      "min": 0.09861016273498535,
+      "p5": 0.09945917129516602,
+      "median": 0.09987306594848633,
+      "p95": 0.10025711059570312,
+      "p99": 0.10042709827423096,
+      "max": 0.10095667839050293
+    },
+    "max_minus_min_s_all_scans": {
+      "min": 0.09861493110656738,
+      "p5": 0.09945926666259765,
+      "median": 0.09987378120422363,
+      "p95": 0.10025665760040284,
+      "p99": 0.10042704582214357,
+      "max": 0.10095620155334473
+    },
+    "scans_where_first_neq_min": 1823,
+    "scans_where_last_neq_max": 2123,
+    "imu_coverage_check": {
+      "scans_min_pt_before_imu_start": 1,
+      "scans_max_pt_after_imu_end": 0,
+      "scans_fully_covered_by_imu": 3122
+    },
+    "gt_coverage_check": {
+      "gt_t0_s": 1710755132.8884747,
+      "gt_t1_s": 1710755444.9828582,
+      "gt_span_s": 312.0943834781647,
+      "scans_max_pt_before_gt": 0,
+      "scans_max_pt_inside_gt": 3123,
+      "scans_max_pt_after_gt": 0,
+      "scans_header_inside_gt": 3123
+    },
+    "sampled_scans": [
+      {
+        "scan_idx": 0,
+        "header_stamp_s": 1710755132.960197,
+        "bag_recv_s": 1710755133.066184,
+        "n_points": 76140,
+        "n_finite_xyz": 76140,
+        "n_nonzero_xyz": 76140,
+        "range_m": {
+          "min": 0.10399999818122785,
+          "p5": 2.560000049813504,
+          "median": 4.607999868803369,
+          "p95": 8.16400026932581,
+          "p99": 23.687319503877948,
+          "max": 40.524001672305545
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 2.0,
+          "p5": 25.0,
+          "median": 229.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755132.9601974,
+          "last": 1710755133.0600379,
+          "min": 1710755132.9601974,
+          "max": 1710755133.060038,
+          "min_minus_header_s": 4.76837158203125e-07,
+          "max_minus_header_s": 0.09984111785888672,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.09984087944030762,
+          "last_minus_first_s": 0.09984040260314941,
+          "max_minus_min_s": 0.09984064102172852,
+          "frac_consecutive_nondecreasing": 0.9960598379280001,
+          "count_lt_header": 0,
+          "count_gt_header": 76140,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 1,
+        "header_stamp_s": 1710755133.060076,
+        "bag_recv_s": 1710755133.165154,
+        "n_points": 76114,
+        "n_finite_xyz": 76114,
+        "n_nonzero_xyz": 76114,
+        "range_m": {
+          "min": 0.10399999618144667,
+          "p5": 2.5320000518153516,
+          "median": 4.62400005385172,
+          "p95": 8.17600021709499,
+          "p99": 26.04000105992111,
+          "max": 40.499999612534296
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 25.0,
+          "median": 229.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755133.0600765,
+          "last": 1710755133.1600678,
+          "min": 1710755133.060076,
+          "max": 1710755133.1600678,
+          "min_minus_header_s": 0.0,
+          "max_minus_header_s": 0.0999917984008789,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.0999917984008789,
+          "last_minus_first_s": 0.0999913215637207,
+          "max_minus_min_s": 0.0999917984008789,
+          "frac_consecutive_nondecreasing": 0.9960584919790312,
+          "count_lt_header": 0,
+          "count_gt_header": 76113,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 2,
+        "header_stamp_s": 1710755133.160108,
+        "bag_recv_s": 1710755133.263846,
+        "n_points": 76095,
+        "n_finite_xyz": 76095,
+        "n_nonzero_xyz": 76095,
+        "range_m": {
+          "min": 0.10400000063214677,
+          "p5": 2.51600001981063,
+          "median": 4.656000006636806,
+          "p95": 8.169200055635633,
+          "p99": 25.810159584071343,
+          "max": 40.46800239469416
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 25.0,
+          "median": 229.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755133.1601086,
+          "last": 1710755133.2600858,
+          "min": 1710755133.1601062,
+          "max": 1710755133.260086,
+          "min_minus_header_s": -1.9073486328125e-06,
+          "max_minus_header_s": 0.09997797012329102,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.09997773170471191,
+          "last_minus_first_s": 0.09997725486755371,
+          "max_minus_min_s": 0.09997987747192383,
+          "frac_consecutive_nondecreasing": 0.9960575078192762,
+          "count_lt_header": 1,
+          "count_gt_header": 76094,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 1560,
+        "header_stamp_s": 1710755288.82449,
+        "bag_recv_s": 1710755288.9310715,
+        "n_points": 75475,
+        "n_finite_xyz": 75475,
+        "n_nonzero_xyz": 75475,
+        "range_m": {
+          "min": 0.10799999938804052,
+          "p5": 1.372000003603244,
+          "median": 4.332000127829401,
+          "p95": 18.765200674483236,
+          "p99": 21.137039209914235,
+          "max": 42.09600028990998
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 18.0,
+          "median": 160.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755288.8244903,
+          "last": 1710755288.9244127,
+          "min": 1710755288.8244903,
+          "max": 1710755288.9244142,
+          "min_minus_header_s": 2.384185791015625e-07,
+          "max_minus_header_s": 0.09992408752441406,
+          "first_minus_header_s": 2.384185791015625e-07,
+          "last_minus_header_s": 0.09992265701293945,
+          "last_minus_first_s": 0.09992241859436035,
+          "max_minus_min_s": 0.09992384910583496,
+          "frac_consecutive_nondecreasing": 0.9960251212338024,
+          "count_lt_header": 0,
+          "count_gt_header": 75475,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 1561,
+        "header_stamp_s": 1710755288.924451,
+        "bag_recv_s": 1710755289.0276763,
+        "n_points": 75387,
+        "n_finite_xyz": 75387,
+        "n_nonzero_xyz": 75387,
+        "range_m": {
+          "min": 0.11599999533051772,
+          "p5": 1.4080000947531113,
+          "median": 4.36800003321835,
+          "p95": 18.792000958247158,
+          "p99": 21.19199947929665,
+          "max": 41.99999716144837
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 2.0,
+          "p5": 18.0,
+          "median": 160.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755288.9244514,
+          "last": 1710755289.0241377,
+          "min": 1710755288.9244502,
+          "max": 1710755289.0241392,
+          "min_minus_header_s": -9.5367431640625e-07,
+          "max_minus_header_s": 0.09968805313110352,
+          "first_minus_header_s": 2.384185791015625e-07,
+          "last_minus_header_s": 0.0996866226196289,
+          "last_minus_first_s": 0.0996863842010498,
+          "max_minus_min_s": 0.09968900680541992,
+          "frac_consecutive_nondecreasing": 0.9960204812564667,
+          "count_lt_header": 1,
+          "count_gt_header": 75386,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 1562,
+        "header_stamp_s": 1710755289.024176,
+        "bag_recv_s": 1710755289.1291592,
+        "n_points": 75385,
+        "n_finite_xyz": 75385,
+        "n_nonzero_xyz": 75385,
+        "range_m": {
+          "min": 0.1039999981681235,
+          "p5": 1.4399999818549745,
+          "median": 4.439999807659015,
+          "p95": 18.855999874666953,
+          "p99": 21.267998169304263,
+          "max": 41.891998745171534
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 18.0,
+          "median": 157.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755289.0241764,
+          "last": 1710755289.1238859,
+          "min": 1710755289.0241764,
+          "max": 1710755289.1238859,
+          "min_minus_header_s": 4.76837158203125e-07,
+          "max_minus_header_s": 0.09970998764038086,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.09970998764038086,
+          "last_minus_first_s": 0.09970951080322266,
+          "max_minus_min_s": 0.09970951080322266,
+          "frac_consecutive_nondecreasing": 0.9960203756765361,
+          "count_lt_header": 0,
+          "count_gt_header": 75385,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 3120,
+        "header_stamp_s": 1710755444.668863,
+        "bag_recv_s": 1710755444.77321,
+        "n_points": 75648,
+        "n_finite_xyz": 75648,
+        "n_nonzero_xyz": 75648,
+        "range_m": {
+          "min": 0.10399999892434704,
+          "p5": 2.15200000623247,
+          "median": 6.3720005421831285,
+          "p95": 17.11200000179622,
+          "p99": 30.1063590246966,
+          "max": 37.732003171862736
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 2.0,
+          "p5": 20.0,
+          "median": 184.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755444.6688635,
+          "last": 1710755444.7686498,
+          "min": 1710755444.668862,
+          "max": 1710755444.76865,
+          "min_minus_header_s": -9.5367431640625e-07,
+          "max_minus_header_s": 0.09978699684143066,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.09978675842285156,
+          "last_minus_first_s": 0.09978628158569336,
+          "max_minus_min_s": 0.09978795051574707,
+          "frac_consecutive_nondecreasing": 0.9960342115351567,
+          "count_lt_header": 1,
+          "count_gt_header": 75647,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 3121,
+        "header_stamp_s": 1710755444.768688,
+        "bag_recv_s": 1710755444.8740675,
+        "n_points": 75623,
+        "n_finite_xyz": 75623,
+        "n_nonzero_xyz": 75623,
+        "range_m": {
+          "min": 0.10400000063214677,
+          "p5": 2.1439998486407363,
+          "median": 6.319999965519358,
+          "p95": 16.824000028402352,
+          "p99": 30.087119042546224,
+          "max": 37.708000553001035
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 20.0,
+          "median": 184.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755444.7686884,
+          "last": 1710755444.8685818,
+          "min": 1710755444.7686882,
+          "max": 1710755444.8685842,
+          "min_minus_header_s": 2.384185791015625e-07,
+          "max_minus_header_s": 0.09989619255065918,
+          "first_minus_header_s": 4.76837158203125e-07,
+          "last_minus_header_s": 0.09989380836486816,
+          "last_minus_first_s": 0.09989333152770996,
+          "max_minus_min_s": 0.09989595413208008,
+          "frac_consecutive_nondecreasing": 0.9960329004786966,
+          "count_lt_header": 0,
+          "count_gt_header": 75623,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      },
+      {
+        "scan_idx": 3122,
+        "header_stamp_s": 1710755444.868622,
+        "bag_recv_s": 1710755444.9757862,
+        "n_points": 75652,
+        "n_finite_xyz": 75652,
+        "n_nonzero_xyz": 75652,
+        "range_m": {
+          "min": 0.103999997649344,
+          "p5": 2.1479999279115827,
+          "median": 6.312000067558161,
+          "p95": 17.061800253896465,
+          "p99": 30.13999861965118,
+          "max": 37.74800141200479
+        },
+        "ring": {
+          "min": 0,
+          "max": 63,
+          "unique_count": 64
+        },
+        "intensity": {
+          "min": 3.0,
+          "p5": 20.0,
+          "median": 181.0,
+          "p95": 255.0,
+          "p99": 255.0,
+          "max": 255.0
+        },
+        "pt_time": {
+          "field": "timestamp",
+          "first": 1710755444.8686223,
+          "last": 1710755444.9686549,
+          "min": 1710755444.8686223,
+          "max": 1710755444.968655,
+          "min_minus_header_s": 2.384185791015625e-07,
+          "max_minus_header_s": 0.10003304481506348,
+          "first_minus_header_s": 2.384185791015625e-07,
+          "last_minus_header_s": 0.10003280639648438,
+          "last_minus_first_s": 0.10003256797790527,
+          "max_minus_min_s": 0.10003280639648438,
+          "frac_consecutive_nondecreasing": 0.9960344212237776,
+          "count_lt_header": 0,
+          "count_gt_header": 75652,
+          "count_nonfinite": 0,
+          "monotonic_strict_increasing": false
+        }
+      }
+    ]
+  }
+}

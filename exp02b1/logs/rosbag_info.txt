@@ -1,0 +1,18 @@
+path:         /bag/1710755015_2024-03-18-09-43-36_0.bag
+version:      2.0
+duration:     5:11s (311s)
+start:        Mar 18 2024 09:45:33.00 (1710755133.00)
+end:          Mar 18 2024 09:50:44.00 (1710755445.00)
+size:         5.2 GB
+messages:     146320
+compression:  bz2 [4536/4536 chunks; 39.63%]
+uncompressed: 13.0 GB @ 42.7 MB/s
+compressed:    5.2 GB @ 16.9 MB/s (39.63%)
+types:        sensor_msgs/CompressedImage [8f7a12909da2c9d3332d540a0977563f]
+              sensor_msgs/Imu             [6a62c6daae103f4ff57a132d6f95cec2]
+              sensor_msgs/PointCloud2     [1158d486dd51d683ce2f1be655c3c181]
+topics:       /alphasense_driver_ros/cam0/debayered/image/compressed     6204 msgs    : sensor_msgs/CompressedImage
+              /alphasense_driver_ros/cam1/debayered/image/compressed     6179 msgs    : sensor_msgs/CompressedImage
+              /alphasense_driver_ros/cam2/debayered/image/compressed     6163 msgs    : sensor_msgs/CompressedImage
+              /alphasense_driver_ros/imu                               124651 msgs    : sensor_msgs/Imu            
+              /hesai/pandar                                              3123 msgs    : sensor_msgs/PointCloud2

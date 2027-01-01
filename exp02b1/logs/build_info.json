@@ -1,0 +1,12 @@
+{
+  "binary_path_rel": "catkin_ws/devel/lib/fast_lio/fastlio_mapping",
+  "binary_bytes": 78307640,
+  "binary_sha256": "3a5362c519ca429eab17d32e4d710872f6755fc3981a7da1bea792edfb7cc1ea",
+  "belief_patch_sha256": "0649e43a74fba4ce6d08a480f63c24ae7891d8bf5625fd518df0fd04f0cd1375",
+  "hesai_telemetry_patch_sha256": "52f55631f2ec79d609b922cbfac31bc1c2c27f306752352e6e9050ea737894fb",
+  "docker_image": "slam-exp02a:local",
+  "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+  "network_mode": "none",
+  "ldd_lines": 80,
+  "ldd_missing_count": 0
+}
