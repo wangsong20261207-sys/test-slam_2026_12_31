@@ -1,0 +1,33 @@
+{
+  "os": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "ID": "ubuntu"
+  },
+  "kernel": "6.18.65",
+  "arch": "x86_64",
+  "cpu_count": 4,
+  "omp_num_threads_default": "unset (CMake sets MP_EN/MP_PROC_NUM=2 for 4 vCPU)",
+  "mem_free_summary": "total        used        free      shared  buff/cache   available\nMem:            15Gi       774Mi        14Gi        14Mi       520Mi        14Gi\nSwap:          8.0Gi          0B       8.0Gi",
+  "disk_total_gb": 97.87,
+  "disk_used_gb": 27.98,
+  "disk_free_gb": 64.88,
+  "host_opt_ros_exists": false,
+  "docker_cli_version": "Docker version 29.10.0, build fdd4b8e",
+  "docker_server_version": "29.10.0",
+  "docker_image": "slam-exp02a:local",
+  "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+  "container_toolchain": {
+    "ros_distro": "noetic",
+    "gxx": "g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+    "cmake": "cmake version 3.16.3",
+    "python3": "Python 3.8.10"
+  },
+  "host_analysis_venv": {
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "assertions_enabled": true
+  }
+}

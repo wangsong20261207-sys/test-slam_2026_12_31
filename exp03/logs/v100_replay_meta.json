@@ -1,0 +1,81 @@
+{
+  "run_id": "v100",
+  "bag_path_basename": "christ_church_03_imu_lidar_lz4.bag",
+  "config_sha256": "0303c9a8ee4e13249520a6d8acd505ab290c44dbc1784a82cc534b553bccbcaa",
+  "binary_sha256": "3a5362c519ca429eab17d32e4d710872f6755fc3981a7da1bea792edfb7cc1ea",
+  "bag_to_square_sha256": "35243146607920feefc96e76aeded7021d043089c2b3f43e013c5d0fb39d078e",
+  "max_in_flight": 3,
+  "imu_sent": 124651,
+  "scans_sent": 3123,
+  "ack_count": 3123,
+  "last_ack_seq": 3122,
+  "belief_count": 3120,
+  "odom_count": 3120,
+  "belief_odom_csv_rows": 3120,
+  "square_rows": 3120,
+  "fastlio_exit_code": 0,
+  "wall_replay_s": 73.71775904199967,
+  "bag_to_square_rc": 0,
+  "outputs_bag_sha256": "88fd8f4cf47574f16f2aff6a10d2f9a10cc41f591388734e9d556d576dc38d08",
+  "square_sha256": "69f03fd97a84443b7636fae5911d793ab841063863c130b124b8076848dc4b12",
+  "telemetry_csv_sha256": "561e4e69604de31df838cae86f3df8f0ca4e4709f0d546b4fdce062494ed1cba",
+  "belief_odom_csv_sha256": "8dcf5fb400663c394416690bf5048d3de8ed0f38613b11f849bc1ce8e8841b45",
+  "params": {
+    "common": {
+      "lid_topic": "/hesai/pandar",
+      "imu_topic": "/alphasense_driver_ros/imu",
+      "time_sync_en": false,
+      "time_offset_lidar_to_imu": 0.0
+    },
+    "preprocess": {
+      "lidar_type": 5,
+      "scan_line": 64,
+      "scan_rate": 10,
+      "timestamp_unit": 0,
+      "blind": 0.5
+    },
+    "mapping": {
+      "acc_cov": 0.1,
+      "gyr_cov": 0.1,
+      "b_acc_cov": 0.0001,
+      "b_gyr_cov": 0.0001,
+      "fov_degree": 360,
+      "det_range": 100.0,
+      "extrinsic_est_en": false,
+      "extrinsic_T": [
+        -0.0006517086833720872,
+        -0.015510342560109075,
+        0.08463265780318902
+      ],
+      "extrinsic_R": [
+        -0.016638045748656103,
+        -0.9998601056363499,
+        0.001715980924334803,
+        0.9998552572581155,
+        -0.016631813594098228,
+        0.003584314422412181,
+        -0.0035552731221624102,
+        0.0017753685358884407,
+        0.999992104018621
+      ]
+    },
+    "feature_extract_enable": false,
+    "point_filter_num": 4,
+    "max_iteration": 3,
+    "filter_size_surf": 1.0,
+    "filter_size_map": 0.5,
+    "cube_side_length": 1000.0,
+    "runtime_pos_log_enable": false,
+    "publish": {
+      "path_en": false,
+      "scan_publish_en": false,
+      "dense_publish_en": false,
+      "scan_bodyframe_pub_en": false,
+      "gauge_freedom": "position_orientation"
+    },
+    "pcd_save": {
+      "pcd_save_en": false,
+      "interval": -1
+    }
+  }
+}

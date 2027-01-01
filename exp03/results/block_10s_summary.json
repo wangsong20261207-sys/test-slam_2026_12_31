@@ -1,0 +1,227 @@
+{
+  "note": "Adjacent 10 s blocks share map/trajectory history and are NOT statistically independent trials; used only to assess directional consistency across time.",
+  "total_full_10s_blocks": 24,
+  "low_coverage_definition": "n_frames < 80 OR overlaps >=1 GT gap > 60 ms",
+  "low_coverage_full_blocks": [
+    {
+      "block_idx": 0,
+      "span": [
+        65.0,
+        75.0
+      ],
+      "n_frames": 99,
+      "gt_gaps_gt_60ms": 2
+    },
+    {
+      "block_idx": 1,
+      "span": [
+        75.0,
+        85.0
+      ],
+      "n_frames": 98,
+      "gt_gaps_gt_60ms": 2
+    },
+    {
+      "block_idx": 2,
+      "span": [
+        85.0,
+        95.0
+      ],
+      "n_frames": 98,
+      "gt_gaps_gt_60ms": 3
+    },
+    {
+      "block_idx": 3,
+      "span": [
+        95.0,
+        105.0
+      ],
+      "n_frames": 100,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 7,
+      "span": [
+        135.0,
+        145.0
+      ],
+      "n_frames": 99,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 8,
+      "span": [
+        145.0,
+        155.0
+      ],
+      "n_frames": 99,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 10,
+      "span": [
+        165.0,
+        175.0
+      ],
+      "n_frames": 99,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 12,
+      "span": [
+        185.0,
+        195.0
+      ],
+      "n_frames": 100,
+      "gt_gaps_gt_60ms": 2
+    },
+    {
+      "block_idx": 13,
+      "span": [
+        195.0,
+        205.0
+      ],
+      "n_frames": 98,
+      "gt_gaps_gt_60ms": 3
+    },
+    {
+      "block_idx": 15,
+      "span": [
+        215.0,
+        225.0
+      ],
+      "n_frames": 100,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 18,
+      "span": [
+        245.0,
+        255.0
+      ],
+      "n_frames": 100,
+      "gt_gaps_gt_60ms": 1
+    },
+    {
+      "block_idx": 20,
+      "span": [
+        265.0,
+        275.0
+      ],
+      "n_frames": 99,
+      "gt_gaps_gt_60ms": 2
+    },
+    {
+      "block_idx": 22,
+      "span": [
+        285.0,
+        295.0
+      ],
+      "n_frames": 100,
+      "gt_gaps_gt_60ms": 1
+    }
+  ],
+  "final_partial_blocks": [
+    {
+      "block_idx": 24,
+      "t_start_s": 305.0,
+      "t_end_s": 312.008,
+      "duration_s": 7.008,
+      "is_full_10s": false,
+      "gt_gaps_gt_60ms": 0,
+      "is_low_coverage": false,
+      "n_frames": 71,
+      "v025_eff_p50": 2219.0,
+      "v025_rmse_mm": 16.161464253903617,
+      "v025_pred_mm": 1.9306784014227112,
+      "v025_R": 8.370873285780936,
+      "v025_k": 100.12861254007343,
+      "v025_logS": 111.85687726259071,
+      "v050_eff_p50": 1391.0,
+      "v050_rmse_mm": 12.203835189382707,
+      "v050_pred_mm": 2.4456345859512947,
+      "v050_R": 4.990048496814048,
+      "v050_k": 31.411809985866277,
+      "v050_logS": 26.713391729496035,
+      "v100_eff_p50": 463.0,
+      "v100_rmse_mm": 14.131531619473572,
+      "v100_pred_mm": 4.043447548224886,
+      "v100_R": 3.494921462670501,
+      "v100_k": 10.801431402994318,
+      "v100_logS": 5.842012510854774,
+      "dR_v025_minus_v050": 3.380824788966888,
+      "dPred_v025_minus_v050": -0.5149561845285835,
+      "dRMSE_v025_minus_v050": 3.9576290645209102,
+      "dR_v050_minus_v100": 1.4951270341435472,
+      "dPred_v050_minus_v100": -1.5978129622735917,
+      "dRMSE_v050_minus_v100": -1.9276964300908652,
+      "dR_v025_minus_v100": 4.8759518231104355,
+      "dPred_v025_minus_v100": -2.112769146802175,
+      "dRMSE_v025_minus_v100": 2.029932634430045
+    }
+  ],
+  "agreement_all_full_10s": {
+    "v025_vs_v050": {
+      "n_blocks": 24,
+      "eff_pts_higher": 24,
+      "pred_lower": 24,
+      "rmse_lower": 13,
+      "R_higher": 23,
+      "k_higher": 22,
+      "logS_higher": 23,
+      "pred_down_and_R_up": 23
+    },
+    "v050_vs_v100": {
+      "n_blocks": 24,
+      "eff_pts_higher": 24,
+      "pred_lower": 24,
+      "rmse_lower": 15,
+      "R_higher": 22,
+      "k_higher": 23,
+      "logS_higher": 23,
+      "pred_down_and_R_up": 22
+    },
+    "v025_vs_v100": {
+      "n_blocks": 24,
+      "eff_pts_higher": 24,
+      "pred_lower": 24,
+      "rmse_lower": 12,
+      "R_higher": 24,
+      "k_higher": 22,
+      "logS_higher": 23,
+      "pred_down_and_R_up": 24
+    }
+  },
+  "agreement_excluding_low_coverage": {
+    "v025_vs_v050": {
+      "n_blocks": 11,
+      "eff_pts_higher": 11,
+      "pred_lower": 11,
+      "rmse_lower": 8,
+      "R_higher": 10,
+      "k_higher": 9,
+      "logS_higher": 10,
+      "pred_down_and_R_up": 10
+    },
+    "v050_vs_v100": {
+      "n_blocks": 11,
+      "eff_pts_higher": 11,
+      "pred_lower": 11,
+      "rmse_lower": 6,
+      "R_higher": 10,
+      "k_higher": 11,
+      "logS_higher": 10,
+      "pred_down_and_R_up": 10
+    },
+    "v025_vs_v100": {
+      "n_blocks": 11,
+      "eff_pts_higher": 11,
+      "pred_lower": 11,
+      "rmse_lower": 7,
+      "R_higher": 11,
+      "k_higher": 9,
+      "logS_higher": 10,
+      "pred_down_and_R_up": 11
+    }
+  }
+}

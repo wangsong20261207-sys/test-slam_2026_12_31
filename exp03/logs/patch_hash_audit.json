@@ -1,0 +1,130 @@
+{
+  "exp02b1_fixed_commit": "d84aeaf31d39ae63c43958d10d3bfe9cf37fa5e4",
+  "git_sha256sums_entry": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459  patches/exp02b1_hesai_and_telemetry.patch",
+  "git_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+  "bundle_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+  "local_sanitized_rel_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+  "local_raw_pre_sanitization_patch_sha256": "52f55631f2ec79d609b922cbfac31bc1c2c27f306752352e6e9050ea737894fb",
+  "exp02b1_build_info_recorded_patch_sha256": "52f55631f2ec79d609b922cbfac31bc1c2c27f306752352e6e9050ea737894fb",
+  "git_equals_bundle_patch": true,
+  "raw_equals_exp02b1_build_record": true,
+  "hunk_only_sha256": {
+    "raw": "09519f4709226d54ee5a38253e54ec5bba7581aa12e53e513d0674bf684d06cf",
+    "git": "09519f4709226d54ee5a38253e54ec5bba7581aa12e53e513d0674bf684d06cf",
+    "bundle": "09519f4709226d54ee5a38253e54ec5bba7581aa12e53e513d0674bf684d06cf"
+  },
+  "hunks_bitwise_identical": true,
+  "total_lines": 679,
+  "differing_line_count": 15,
+  "differing_lines_are_headers_only": true,
+  "header_diffs_sanitized": [
+    {
+      "line": 1,
+      "raw_sanitized": "diff -ruN '--exclude=Log' '--exclude=PCD' <OLD_BUILD>/FAST_LIO_ref_belief/include/IKFoM_toolkit/esekfom/esekfom.hpp <OLD_BUILD>/catkin_ws/src/FAST_LIO/include/IKFoM_toolkit/esekfom/esekfom.hpp",
+      "git_relative": "diff -ruN '--exclude=Log' '--exclude=PCD' a/include/IKFoM_toolkit/esekfom/esekfom.hpp b/include/IKFoM_toolkit/esekfom/esekfom.hpp"
+    },
+    {
+      "line": 2,
+      "raw_sanitized": "--- <OLD_BUILD>/FAST_LIO_ref_belief/include/IKFoM_toolkit/esekfom/esekfom.hpp\t2027-01-01 06:26:07.592901374 +0000",
+      "git_relative": "--- a/include/IKFoM_toolkit/esekfom/esekfom.hpp\t2027-01-01 06:26:07.592901374 +0000"
+    },
+    {
+      "line": 3,
+      "raw_sanitized": "+++ <OLD_BUILD>/catkin_ws/src/FAST_LIO/include/IKFoM_toolkit/esekfom/esekfom.hpp\t2027-01-01 06:30:44.500299814 +0000",
+      "git_relative": "+++ b/include/IKFoM_toolkit/esekfom/esekfom.hpp\t2027-01-01 06:30:44.500299814 +0000"
+    },
+    {
+      "line": 64,
+      "raw_sanitized": "diff -ruN '--exclude=Log' '--exclude=PCD' <OLD_BUILD>/FAST_LIO_ref_belief/src/IMU_Processing.hpp <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/IMU_Processing.hpp",
+      "git_relative": "diff -ruN '--exclude=Log' '--exclude=PCD' a/src/IMU_Processing.hpp b/src/IMU_Processing.hpp"
+    },
+    {
+      "line": 65,
+      "raw_sanitized": "--- <OLD_BUILD>/FAST_LIO_ref_belief/src/IMU_Processing.hpp\t2027-01-01 06:26:07.597095366 +0000",
+      "git_relative": "--- a/src/IMU_Processing.hpp\t2027-01-01 06:26:07.597095366 +0000"
+    },
+    {
+      "line": 66,
+      "raw_sanitized": "+++ <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/IMU_Processing.hpp\t2027-01-01 06:30:01.188952571 +0000",
+      "git_relative": "+++ b/src/IMU_Processing.hpp\t2027-01-01 06:30:01.188952571 +0000"
+    },
+    {
+      "line": 75,
+      "raw_sanitized": "diff -ruN '--exclude=Log' '--exclude=PCD' <OLD_BUILD>/FAST_LIO_ref_belief/src/laserMapping.cpp <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/laserMapping.cpp",
+      "git_relative": "diff -ruN '--exclude=Log' '--exclude=PCD' a/src/laserMapping.cpp b/src/laserMapping.cpp"
+    },
+    {
+      "line": 76,
+      "raw_sanitized": "--- <OLD_BUILD>/FAST_LIO_ref_belief/src/laserMapping.cpp\t2027-01-01 06:26:07.610728093 +0000",
+      "git_relative": "--- a/src/laserMapping.cpp\t2027-01-01 06:26:07.610728093 +0000"
+    },
+    {
+      "line": 77,
+      "raw_sanitized": "+++ <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/laserMapping.cpp\t2027-01-01 06:31:14.350608968 +0000",
+      "git_relative": "+++ b/src/laserMapping.cpp\t2027-01-01 06:31:14.350608968 +0000"
+    },
+    {
+      "line": 445,
+      "raw_sanitized": "diff -ruN '--exclude=Log' '--exclude=PCD' <OLD_BUILD>/FAST_LIO_ref_belief/src/preprocess.cpp <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/preprocess.cpp",
+      "git_relative": "diff -ruN '--exclude=Log' '--exclude=PCD' a/src/preprocess.cpp b/src/preprocess.cpp"
+    },
+    {
+      "line": 446,
+      "raw_sanitized": "--- <OLD_BUILD>/FAST_LIO_ref_belief/src/preprocess.cpp\t2027-01-01 06:26:07.597715385 +0000",
+      "git_relative": "--- a/src/preprocess.cpp\t2027-01-01 06:26:07.597715385 +0000"
+    },
+    {
+      "line": 447,
+      "raw_sanitized": "+++ <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/preprocess.cpp\t2027-01-01 06:30:28.659075095 +0000",
+      "git_relative": "+++ b/src/preprocess.cpp\t2027-01-01 06:30:28.659075095 +0000"
+    },
+    {
+      "line": 632,
+      "raw_sanitized": "diff -ruN '--exclude=Log' '--exclude=PCD' <OLD_BUILD>/FAST_LIO_ref_belief/src/preprocess.h <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/preprocess.h",
+      "git_relative": "diff -ruN '--exclude=Log' '--exclude=PCD' a/src/preprocess.h b/src/preprocess.h"
+    },
+    {
+      "line": 633,
+      "raw_sanitized": "--- <OLD_BUILD>/FAST_LIO_ref_belief/src/preprocess.h\t2027-01-01 06:26:07.598057798 +0000",
+      "git_relative": "--- a/src/preprocess.h\t2027-01-01 06:26:07.598057798 +0000"
+    },
+    {
+      "line": 634,
+      "raw_sanitized": "+++ <OLD_BUILD>/catkin_ws/src/FAST_LIO/src/preprocess.h\t2027-01-01 06:30:00.760919511 +0000",
+      "git_relative": "+++ b/src/preprocess.h\t2027-01-01 06:30:00.760919511 +0000"
+    }
+  ],
+  "live_exp02b1_source_vs_post_patch_sha256": [
+    {
+      "file": "src/preprocess.cpp",
+      "expected_sha256": "1623c7bed8114a89fc170423ca4abd934ec824a4c5d1ffbf5f0dd719143f6681",
+      "live_exp02b1_sha256": "1623c7bed8114a89fc170423ca4abd934ec824a4c5d1ffbf5f0dd719143f6681",
+      "match": true
+    },
+    {
+      "file": "src/preprocess.h",
+      "expected_sha256": "14f6df9977f085d3436a112f5e77ea7bf76323267e5c2584880522b7b5bfd416",
+      "live_exp02b1_sha256": "14f6df9977f085d3436a112f5e77ea7bf76323267e5c2584880522b7b5bfd416",
+      "match": true
+    },
+    {
+      "file": "src/laserMapping.cpp",
+      "expected_sha256": "17d437b4b278beb63d325bd3f2a38c4ba0684b5a29ea0c761bec33e59119e2c4",
+      "live_exp02b1_sha256": "17d437b4b278beb63d325bd3f2a38c4ba0684b5a29ea0c761bec33e59119e2c4",
+      "match": true
+    },
+    {
+      "file": "src/IMU_Processing.hpp",
+      "expected_sha256": "f1b013a372b7af70343bb590f99a0ef0a59f38db1279f26674f467f6b57fc9e9",
+      "live_exp02b1_sha256": "f1b013a372b7af70343bb590f99a0ef0a59f38db1279f26674f467f6b57fc9e9",
+      "match": true
+    },
+    {
+      "file": "include/IKFoM_toolkit/esekfom/esekfom.hpp",
+      "expected_sha256": "67dbade3a72c0cc4437d074b8a441a19ec311a9e740c700241430bb42beb5fac",
+      "live_exp02b1_sha256": "67dbade3a72c0cc4437d074b8a441a19ec311a9e740c700241430bb42beb5fac",
+      "match": true
+    }
+  ],
+  "conclusion": "The hash discrepancy between exp02b1/logs/build_info.json (52f55631...) and exp02b1/patches/exp02b1_hesai_and_telemetry.patch (0a9e60da...) is 100% explained by path-header sanitization only (15 diff/---/+++ lines across 5 files replacing local build paths with a/ and b/). Stripping those header lines produces bitwise-identical hunks, and all 5 live patched source files match inputs/post_patch.sha256 verbatim. Per TASK_03.md, exp03 still uses one fresh catkin build from prepared/catkin_ws and reruns v050."
+}

@@ -1,0 +1,59 @@
+{
+  "common_valid": 3120,
+  "common_inside_gt": 3120,
+  "common_post65": 2473,
+  "excluded_gt_gap_after65": 12,
+  "runs": {
+    "v050": {
+      "sent": 3123,
+      "published": 3120,
+      "valid": 3120,
+      "no_writeback": 0,
+      "at_limit": 89,
+      "node_ms_p50_p95": [
+        28.43446149927331,
+        41.743863496776605
+      ],
+      "pre_plus_node_ms_p50_p95": [
+        30.59205400313658,
+        44.11522470054477
+      ],
+      "wall_s": 108.62051888600035,
+      "matching_archived_square": true
+    },
+    "v025": {
+      "sent": 3123,
+      "published": 3120,
+      "valid": 3120,
+      "no_writeback": 0,
+      "at_limit": 72,
+      "node_ms_p50_p95": [
+        43.743147998611676,
+        69.75223934914538
+      ],
+      "pre_plus_node_ms_p50_p95": [
+        45.83585149885039,
+        72.08702164989516
+      ],
+      "wall_s": 158.62772956299887,
+      "matching_archived_square": false
+    },
+    "v100": {
+      "sent": 3123,
+      "published": 3120,
+      "valid": 3120,
+      "no_writeback": 0,
+      "at_limit": 102,
+      "node_ms_p50_p95": [
+        17.11812500070664,
+        23.78536270116454
+      ],
+      "pre_plus_node_ms_p50_p95": [
+        19.20340399919951,
+        26.185068997983755
+      ],
+      "wall_s": 73.71775904199967,
+      "matching_archived_square": false
+    }
+  }
+}

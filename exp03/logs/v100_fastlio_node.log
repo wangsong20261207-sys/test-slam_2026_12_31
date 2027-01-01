@@ -1,0 +1,8 @@
+Multi thread started 
+p_pre->lidar_type 5
+~~~~/ws/src/FAST_LIO/ file opened
+[33m[WARN] [1798789241.350016051]: No point, skip this scan!
+[0m
+[33m[WARN] [1798789311.617518155]: catch sig 2[0m
+[0m[INFO] [1798789241.331770752]: IMU Initial Done[0m
+Rebuild thread terminated normally

@@ -1,0 +1,87 @@
+{
+  "experiment": "exp03",
+  "steps": [
+    {
+      "step": "verify_input_bundle_sha256",
+      "command": "sha256sum -c --quiet SHA256SUMS (in <EXP03_WORK>)",
+      "exit_code": 0,
+      "note": "21/21 files OK"
+    },
+    {
+      "step": "audit_exp02b1_patch_hash",
+      "command": "git show d84aeaf31d39ae63c43958d10d3bfe9cf37fa5e4:exp02b1/patches/exp02b1_hesai_and_telemetry.patch vs local raw patch and inputs/post_patch.sha256",
+      "exit_code": 0,
+      "note": "15 differing lines are diff/---/+++ headers only; hunks bitwise identical; 5/5 live files match post_patch.sha256"
+    },
+    {
+      "step": "prepare_exp03",
+      "command": "python3 -B prepare_exp03.py",
+      "exit_code": 0,
+      "log": "logs/prepare_exp03.log",
+      "note": "SOURCE_AND_CONFIG_CHECK_OK"
+    },
+    {
+      "step": "compare_self_test",
+      "command": "<VENV_PY> -B compare_exp03.py --self-test",
+      "exit_code": 0,
+      "log": "logs/self_test.log",
+      "note": "SELF_TEST_OK (archived v050 only)"
+    },
+    {
+      "step": "fresh_catkin_build",
+      "command": "docker run --rm --network none -u <uid>:<gid> -e HOME=/tmp -e ROS_HOME=/tmp/.ros -v <EXP03_WORK>/prepared/catkin_ws:/ws:rw slam-exp02a:local bash -lc 'source /opt/ros/noetic/setup.bash && cd /ws && catkin_make -j2'",
+      "exit_code": 0,
+      "log": "logs/catkin_build.log",
+      "note": "binary_sha256=3a5362c519ca429eab17d32e4d710872f6755fc3981a7da1bea792edfb7cc1ea, ldd_missing_count=0"
+    },
+    {
+      "step": "verify_cached_bags",
+      "command": "sha256sum & rosbag info on cached raw and LZ4 derived bags",
+      "exit_code": 0,
+      "log": "logs/cache_verify.log",
+      "note": "Both raw (5.54 GB) and derived LZ4 (4.02 GB, 127774 msgs) match manifest SHA-256"
+    },
+    {
+      "step": "replay_v050",
+      "command": "docker run --rm --network none --name exp03_v050 -e ROS_IP=127.0.0.1 -e ROS_HOSTNAME=localhost -e ROS_LOG_DIR=/tmp/ros_log -v <EXP03_WORK>/prepared/catkin_ws:/ws:rw ... replay_fastlio.py --run-id v050 --config /cfg/v050.yaml --max-in-flight 3 --out-dir /out/v050",
+      "exit_code": 0,
+      "log": "logs/v050_replay.log",
+      "note": "ExitCode=0, OOMKilled=false, ack=3123, square=3120, wall=108.62 s"
+    },
+    {
+      "step": "replay_v025",
+      "command": "docker run --rm --network none --name exp03_v025 ... --run-id v025 --config /cfg/v025.yaml --max-in-flight 3 --out-dir /out/v025",
+      "exit_code": 0,
+      "log": "logs/v025_replay.log",
+      "note": "ExitCode=0, OOMKilled=false, ack=3123, square=3120, wall=158.63 s"
+    },
+    {
+      "step": "replay_v100",
+      "command": "docker run --rm --network none --name exp03_v100 ... --run-id v100 --config /cfg/v100.yaml --max-in-flight 3 --out-dir /out/v100",
+      "exit_code": 0,
+      "log": "logs/v100_replay.log",
+      "note": "ExitCode=0, OOMKilled=false, ack=3123, square=3120, wall=73.72 s"
+    },
+    {
+      "step": "compare_exp03",
+      "command": "<VENV_PY> -B compare_exp03.py",
+      "exit_code": 0,
+      "log": "logs/compare_exp03.log",
+      "note": "All parameter/binary/telemetry/cholesky assertions passed; 1st attempt hit empty pre-created comparison/ dir (exist_ok=False), fixed by rmdir comparison"
+    },
+    {
+      "step": "analyze_exp03",
+      "command": "<VENV_PY> -B analyze_exp03.py",
+      "exit_code": 0,
+      "log": "logs/analyze_exp03.log",
+      "note": "Independent recompute matched rtol=1e-9; fixed partial-block boundary so [305.0, 312.008] (7.008 s, 71 frames) is flagged partial instead of full [305, 315]"
+    },
+    {
+      "step": "plot_exp03",
+      "command": "<VENV_PY> -B plot_exp03.py",
+      "exit_code": 0,
+      "log": "logs/plot_exp03.log",
+      "note": "Generated 4 PNG+PDF figures; visually inspected PNGs and bumped y-limits in fig01/fig03 to eliminate legend overlap"
+    }
+  ]
+}

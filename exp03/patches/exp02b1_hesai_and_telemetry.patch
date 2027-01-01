@@ -1,0 +1,679 @@
+diff -ruN '--exclude=Log' '--exclude=PCD' a/include/IKFoM_toolkit/esekfom/esekfom.hpp b/include/IKFoM_toolkit/esekfom/esekfom.hpp
+--- a/include/IKFoM_toolkit/esekfom/esekfom.hpp	2027-01-01 06:26:07.592901374 +0000
++++ b/include/IKFoM_toolkit/esekfom/esekfom.hpp	2027-01-01 06:30:44.500299814 +0000
+@@ -134,6 +134,18 @@
+ 	typedef Eigen::Matrix<scalar_type, measurement_noise_dof, measurement_noise_dof> measurementnoisecovariance;
+ 	typedef Eigen::Matrix<scalar_type, Eigen::Dynamic, Eigen::Dynamic> measurementnoisecovariance_dyn;
+ 
++	struct UpdateTelemetry
++	{
++		bool updated = false;
++		int iter_count = 0;
++		int valid_iter_count = 0;
++		int invalid_iter_count = 0;
++		int final_eff_pts = -1;
++		bool converged = false;
++		int exit_reason = 0; // 1=converged(t>1), 2=max_iter_reached, 3=no_writeback
++	};
++	UpdateTelemetry last_update_telem;
++
+ 	esekf(const state &x = state(),
+ 		const cov  &P = cov::Identity()): x_(x), P_(P){
+ 	#ifdef USE_sparse
+@@ -1629,16 +1641,20 @@
+ 		Matrix<scalar_type, n, 1> K_h;
+ 		Matrix<scalar_type, n, n> K_x; 
+ 		
++		last_update_telem = UpdateTelemetry();
+ 		vectorized_state dx_new = vectorized_state::Zero();
+ 		for(int i=-1; i<maximum_iter; i++)
+ 		{
++			last_update_telem.iter_count++;
+ 			dyn_share.valid = true;	
+ 			h_dyn_share(x_, dyn_share);
+ 
+ 			if(! dyn_share.valid)
+ 			{
++				last_update_telem.invalid_iter_count++;
+ 				continue; 
+ 			}
++			last_update_telem.valid_iter_count++;
+ 
+ 			//Matrix<scalar_type, Eigen::Dynamic, 1> h = h_dyn_share(x_, dyn_share);
+ 			#ifdef USE_sparse
+@@ -1923,11 +1939,19 @@
+ 				//{
+ 					P_ = L_ - K_x.template block<n, 12>(0, 0) * P_.template block<12, n>(0, 0);
+ 				//}
++				last_update_telem.updated = true;
++				last_update_telem.final_eff_pts = dof_Measurement;
++				last_update_telem.converged = (t > 1);
++				last_update_telem.exit_reason = (t > 1) ? 1 : 2;
+ 				solve_time += omp_get_wtime() - solve_start;
+ 				return;
+ 			}
+ 			solve_time += omp_get_wtime() - solve_start;
+ 		}
++		last_update_telem.updated = false;
++		last_update_telem.final_eff_pts = -1;
++		last_update_telem.converged = false;
++		last_update_telem.exit_reason = 3;
+ 	}
+ 
+ 	void change_x(state &input_state)
+diff -ruN '--exclude=Log' '--exclude=PCD' a/src/IMU_Processing.hpp b/src/IMU_Processing.hpp
+--- a/src/IMU_Processing.hpp	2027-01-01 06:26:07.597095366 +0000
++++ b/src/IMU_Processing.hpp	2027-01-01 06:30:01.188952571 +0000
+@@ -61,6 +61,7 @@
+   V3D cov_bias_acc;
+   double first_lidar_time;
+   int lidar_type;
++  bool imu_need_init() const { return imu_need_init_; }
+ 
+  private:
+   void IMU_init(const MeasureGroup &meas, esekfom::esekf<state_ikfom, 12, input_ikfom> &kf_state, int &N);
+diff -ruN '--exclude=Log' '--exclude=PCD' a/src/laserMapping.cpp b/src/laserMapping.cpp
+--- a/src/laserMapping.cpp	2027-01-01 06:26:07.610728093 +0000
++++ b/src/laserMapping.cpp	2027-01-01 06:31:14.350608968 +0000
+@@ -37,11 +37,13 @@
+ #include <math.h>
+ #include <thread>
+ #include <fstream>
++#include <iomanip>
+ #include <csignal>
+ #include <unistd.h>
+ #include <Python.h>
+ #include <so3_math.h>
+ #include <ros/ros.h>
++#include <std_msgs/Int32.h>
+ #include <Eigen/Core>
+ #include "IMU_Processing.hpp"
+ #include <nav_msgs/Odometry.h>
+@@ -83,7 +85,7 @@
+ condition_variable sig_buffer;
+ 
+ string root_dir = ROOT_DIR;
+-string map_file_path, lid_topic, imu_topic, gauge_freedom;
++string map_file_path, lid_topic, imu_topic, gauge_freedom, telemetry_csv_path;
+ 
+ double res_mean_last = 0.05, total_residual = 0.0;
+ double last_timestamp_lidar = 0, last_timestamp_imu = -1.0;
+@@ -92,6 +94,7 @@
+ double cube_len = 0, HALF_FOV_COS = 0, FOV_DEG = 0, total_distance = 0, lidar_end_time = 0, first_lidar_time = 0.0;
+ int    effct_feat_num = 0, time_log_counter = 0, scan_count = 0, publish_count = 0;
+ int    iterCount = 0, feats_down_size = 0, NUM_MAX_ITERATIONS = 0, laserCloudValidNum = 0, pcd_save_interval = -1, pcd_index = 0;
++int    cur_sync_end_mode = -1, lidar_loopback_cnt = 0, imu_loopback_cnt = 0, processed_scan_seq = 0;
+ bool   point_selected_surf[100000] = {0};
+ bool   lidar_pushed, flg_first_scan = true, flg_exit = false, flg_EKF_inited;
+ bool   scan_pub_en = false, dense_pub_en = false, scan_body_pub_en = false;
+@@ -104,7 +107,10 @@
+ vector<double>       extrinR(9, 0.0);
+ deque<double>                     time_buffer;
+ deque<PointCloudXYZI::Ptr>        lidar_buffer;
++deque<PreprocessTelemetry>        telem_buffer;
++PreprocessTelemetry               cur_telem;
+ deque<sensor_msgs::Imu::ConstPtr> imu_buffer;
++ofstream                          fout_telem;
+ 
+ PointCloudXYZI::Ptr featsFromMap(new PointCloudXYZI());
+ PointCloudXYZI::Ptr feats_undistort(new PointCloudXYZI());
+@@ -286,12 +292,16 @@
+     {
+         ROS_ERROR("lidar loop back, clear buffer");
+         lidar_buffer.clear();
++        telem_buffer.clear();
++        lidar_loopback_cnt ++;
+     }
+ 
+     PointCloudXYZI::Ptr  ptr(new PointCloudXYZI());
+     p_pre->process(msg, ptr);
++    p_pre->last_telem.preprocess_ms = (omp_get_wtime() - preprocess_start_time) * 1000.0;
+     lidar_buffer.push_back(ptr);
+     time_buffer.push_back(msg->header.stamp.toSec());
++    telem_buffer.push_back(p_pre->last_telem);
+     last_timestamp_lidar = msg->header.stamp.toSec();
+     s_plot11[scan_count] = omp_get_wtime() - preprocess_start_time;
+     mtx_buffer.unlock();
+@@ -309,6 +319,8 @@
+     {
+         ROS_ERROR("lidar loop back, clear buffer");
+         lidar_buffer.clear();
++        telem_buffer.clear();
++        lidar_loopback_cnt ++;
+     }
+     last_timestamp_lidar = msg->header.stamp.toSec();
+     
+@@ -328,6 +340,12 @@
+     p_pre->process(msg, ptr);
+     lidar_buffer.push_back(ptr);
+     time_buffer.push_back(last_timestamp_lidar);
++    PreprocessTelemetry livox_telem;
++    livox_telem.raw_header_stamp_s = last_timestamp_lidar;
++    livox_telem.raw_pts = static_cast<int>(msg->point_num);
++    livox_telem.pre_surf_pts = static_cast<int>(ptr->points.size());
++    livox_telem.preprocess_ms = (omp_get_wtime() - preprocess_start_time) * 1000.0;
++    telem_buffer.push_back(livox_telem);
+     
+     s_plot11[scan_count] = omp_get_wtime() - preprocess_start_time;
+     mtx_buffer.unlock();
+@@ -355,6 +373,7 @@
+     {
+         ROS_WARN("imu loop back, clear buffer");
+         imu_buffer.clear();
++        imu_loopback_cnt ++;
+     }
+ 
+     last_timestamp_imu = timestamp;
+@@ -382,20 +401,26 @@
+         if (meas.lidar->points.size() <= 1) // time too little
+         {
+             lidar_end_time = meas.lidar_beg_time + lidar_mean_scantime;
++            cur_sync_end_mode = 1;
+             ROS_WARN("Too few input point cloud!\n");
+         }
+         else if (meas.lidar->points.back().curvature / double(1000) < 0.5 * lidar_mean_scantime)
+         {
+             lidar_end_time = meas.lidar_beg_time + lidar_mean_scantime;
++            cur_sync_end_mode = 2;
+         }
+         else
+         {
+             scan_num ++;
+             lidar_end_time = meas.lidar_beg_time + meas.lidar->points.back().curvature / double(1000);
+             lidar_mean_scantime += (meas.lidar->points.back().curvature / double(1000) - lidar_mean_scantime) / scan_num;
++            cur_sync_end_mode = 0;
+         }
+         if(lidar_type == MARSIM)
++        {
+             lidar_end_time = meas.lidar_beg_time;
++            cur_sync_end_mode = 3;
++        }
+ 
+         meas.lidar_end_time = lidar_end_time;
+ 
+@@ -418,6 +443,15 @@
+         imu_buffer.pop_front();
+     }
+ 
++    if (!telem_buffer.empty())
++    {
++        cur_telem = telem_buffer.front();
++        telem_buffer.pop_front();
++    }
++    else
++    {
++        cur_telem = PreprocessTelemetry();
++    }
+     lidar_buffer.pop_front();
+     time_buffer.pop_front();
+     lidar_pushed = false;
+@@ -775,6 +809,7 @@
+     nh.param<bool>("publish/dense_publish_en",dense_pub_en, true);
+     nh.param<bool>("publish/scan_bodyframe_pub_en",scan_body_pub_en, true);
+     nh.param<string>("publish/gauge_freedom", gauge_freedom, "position_orientation");
++    nh.param<string>("telemetry/csv_path", telemetry_csv_path, "");
+     nh.param<int>("max_iteration",NUM_MAX_ITERATIONS,4);
+     nh.param<string>("map_file_path",map_file_path,"");
+     nh.param<string>("common/lid_topic",lid_topic,"/livox/lidar");
+@@ -873,6 +908,83 @@
+             ("/Belief", 100000);
+     ros::Publisher pubPath          = nh.advertise<nav_msgs::Path>
+             ("/path", 100000);
++    ros::Publisher pubScanAck       = nh.advertise<std_msgs::Int32>
++            ("/fastlio_scan_ack", 10000);
++
++    if (!telemetry_csv_path.empty())
++    {
++        fout_telem.open(telemetry_csv_path, ios::out | ios::trunc);
++        if (!fout_telem.is_open())
++        {
++            ROS_FATAL("Failed to open telemetry CSV path: %s", telemetry_csv_path.c_str());
++            return 2;
++        }
++        fout_telem << "scan_seq,raw_header_stamp_s,raw_scan_end_s,raw_last_pt_t_s,pre_last_pt_t_s,"
++                   << "lidar_beg_time_s,lidar_end_time_s,sync_end_mode,imu_count_in_meas,"
++                   << "raw_pts,valid_finite_pts,neg_dt_clamped_pts,ring_oob_pts,min_raw_dt_us,"
++                   << "pre_surf_pts,undistort_pts,downsampled_pts,map_size_before,map_size_after,"
++                   << "status,fail_reason,updated_ok,final_eff_pts,iter_count,valid_iter_count,"
++                   << "invalid_iter_count,converged,published,pre_tr_Ppos_m2,post_tr_Ppos_m2,"
++                   << "t_preprocess_ms,t_imu_undistort_ms,t_downsample_ms,t_icp_update_ms,"
++                   << "t_solve_H_ms,t_map_inc_ms,t_total_node_ms,lidar_loopback_cnt,imu_loopback_cnt\n";
++        fout_telem << std::setprecision(17);
++    }
++
++    auto emit_telem_and_ack = [&](const char *stat, const char *reason,
++                                  int undist_pts, int down_pts, int map_before, int map_after,
++                                  int updated_ok, int final_eff, int it_cnt, int it_val, int it_inval,
++                                  int conv, int pub_flag, bool has_pre_P, double pre_tr_P,
++                                  bool has_post_P, double post_tr_P,
++                                  double t_imu_ms, double t_down_ms, double t_icp_ms,
++                                  double t_solveH_ms, double t_mapinc_ms, double t_tot_ms)
++    {
++        if (fout_telem.is_open())
++        {
++            fout_telem << processed_scan_seq << ","
++                       << cur_telem.raw_header_stamp_s << ","
++                       << cur_telem.raw_scan_end_s << ","
++                       << cur_telem.raw_last_pt_t_s << ","
++                       << cur_telem.pre_last_pt_t_s << ","
++                       << Measures.lidar_beg_time << ","
++                       << Measures.lidar_end_time << ","
++                       << cur_sync_end_mode << ","
++                       << Measures.imu.size() << ","
++                       << cur_telem.raw_pts << ","
++                       << cur_telem.valid_finite_pts << ","
++                       << cur_telem.neg_dt_clamped_pts << ","
++                       << cur_telem.ring_oob_pts << ","
++                       << cur_telem.min_raw_dt_us << ","
++                       << cur_telem.pre_surf_pts << ","
++                       << undist_pts << ","
++                       << down_pts << ","
++                       << map_before << ","
++                       << map_after << ","
++                       << stat << ","
++                       << reason << ","
++                       << updated_ok << ",";
++            if (updated_ok) fout_telem << final_eff;
++            fout_telem << "," << it_cnt << "," << it_val << "," << it_inval << ","
++                       << conv << "," << pub_flag << ",";
++            if (has_pre_P) fout_telem << pre_tr_P;
++            fout_telem << ",";
++            if (has_post_P) fout_telem << post_tr_P;
++            fout_telem << ","
++                       << cur_telem.preprocess_ms << ","
++                       << t_imu_ms << ","
++                       << t_down_ms << ","
++                       << t_icp_ms << ","
++                       << t_solveH_ms << ","
++                       << t_mapinc_ms << ","
++                       << t_tot_ms << ","
++                       << lidar_loopback_cnt << ","
++                       << imu_loopback_cnt << "\n";
++            fout_telem.flush();
++        }
++        std_msgs::Int32 ack;
++        ack.data = processed_scan_seq;
++        pubScanAck.publish(ack);
++        processed_scan_seq ++;
++    };
+ //------------------------------------------------------------------------------------------------------
+     signal(SIGINT, SigHandle);
+     ros::Rate rate(5000);
+@@ -888,6 +1000,10 @@
+                 first_lidar_time = Measures.lidar_beg_time;
+                 p_imu->first_lidar_time = first_lidar_time;
+                 flg_first_scan = false;
++                emit_telem_and_ack("SKIP_FIRST_SCAN", "FIRST_SCAN_TIMESTAMP_ANCHOR",
++                                   0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0,
++                                   false, 0.0, false, 0.0,
++                                   0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+                 continue;
+             }
+ 
+@@ -900,22 +1016,42 @@
+             svd_time   = 0;
+             t0 = omp_get_wtime();
+ 
++            bool was_imu_need_init = p_imu->imu_need_init();
+             p_imu->Process(Measures, kf, feats_undistort);
++            double t_after_imu = omp_get_wtime();
+             state_point = kf.get_x();
+             pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
+ 
+             if (feats_undistort->empty() || (feats_undistort == NULL))
+             {
+                 ROS_WARN("No point, skip this scan!\n");
++                if (was_imu_need_init)
++                {
++                    emit_telem_and_ack("SKIP_IMU_INIT", "IMU_INITIALIZATION",
++                                       0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0,
++                                       false, 0.0, false, 0.0,
++                                       (t_after_imu - t0) * 1000.0, 0.0, 0.0, 0.0, 0.0,
++                                       (t_after_imu - t0) * 1000.0);
++                }
++                else
++                {
++                    emit_telem_and_ack("SKIP_EMPTY_UNDISTORT", "EMPTY_UNDISTORT_CLOUD",
++                                       0, 0, ikdtree.size(), ikdtree.size(), 0, -1, 0, 0, 0, 0, 0,
++                                       false, 0.0, false, 0.0,
++                                       (t_after_imu - t0) * 1000.0, 0.0, 0.0, 0.0, 0.0,
++                                       (t_after_imu - t0) * 1000.0);
++                }
+                 continue;
+             }
+ 
++            int undist_pts_cnt = static_cast<int>(feats_undistort->points.size());
+             flg_EKF_inited = (Measures.lidar_beg_time - first_lidar_time) < INIT_TIME ? \
+                             false : true;
+             /*** Segment the map in lidar FOV ***/
+             lasermap_fov_segment();
+ 
+             /*** downsample the feature points in a scan ***/
++            double t_down_start = omp_get_wtime();
+             downSizeFilterSurf.setInputCloud(feats_undistort);
+             downSizeFilterSurf.filter(*feats_down_body);
+             t1 = omp_get_wtime();
+@@ -933,6 +1069,13 @@
+                     }
+                     ikdtree.Build(feats_down_world->points);
+                 }
++                double t_map_end = omp_get_wtime();
++                emit_telem_and_ack("SKIP_MAP_INIT", "BUILD_INITIAL_IKDTREE",
++                                   undist_pts_cnt, feats_down_size, 0, ikdtree.size(),
++                                   0, -1, 0, 0, 0, 0, 0,
++                                   false, 0.0, false, 0.0,
++                                   (t_after_imu - t0) * 1000.0, (t1 - t_down_start) * 1000.0,
++                                   0.0, 0.0, (t_map_end - t1) * 1000.0, (t_map_end - t0) * 1000.0);
+                 continue;
+             }
+             int featsFromMapNum = ikdtree.validnum();
+@@ -944,6 +1087,12 @@
+             if (feats_down_size < 5)
+             {
+                 ROS_WARN("No point, skip this scan!\n");
++                emit_telem_and_ack("SKIP_FEW_DOWNSAMPLED", "FEWER_THAN_5_DOWNSAMPLED_PTS",
++                                   undist_pts_cnt, feats_down_size, kdtree_size_st, kdtree_size_st,
++                                   0, -1, 0, 0, 0, 0, 0,
++                                   false, 0.0, false, 0.0,
++                                   (t_after_imu - t0) * 1000.0, (t1 - t_down_start) * 1000.0,
++                                   0.0, 0.0, 0.0, (t1 - t0) * 1000.0);
+                 continue;
+             }
+             
+@@ -971,8 +1120,10 @@
+             
+             /*** iterated state estimation ***/
+             double t_update_start = omp_get_wtime();
++            double pre_tr_Ppos = kf.get_P().block<3, 3>(0, 0).trace();
+             double solve_H_time = 0;
+             kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
++            double post_tr_Ppos = kf.get_P().block<3, 3>(0, 0).trace();
+             state_point = kf.get_x();
+             euler_cur = SO3ToEuler(state_point.rot);
+             pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
+@@ -990,6 +1141,42 @@
+             t3 = omp_get_wtime();
+             map_incremental();
+             t5 = omp_get_wtime();
++            kdtree_size_end = ikdtree.size();
++
++            if (kf.last_update_telem.updated)
++            {
++                emit_telem_and_ack("OK", "",
++                                   undist_pts_cnt, feats_down_size, kdtree_size_st, kdtree_size_end,
++                                   1, kf.last_update_telem.final_eff_pts,
++                                   kf.last_update_telem.iter_count,
++                                   kf.last_update_telem.valid_iter_count,
++                                   kf.last_update_telem.invalid_iter_count,
++                                   kf.last_update_telem.converged ? 1 : 0, 1,
++                                   true, pre_tr_Ppos, true, post_tr_Ppos,
++                                   (t_after_imu - t0) * 1000.0,
++                                   (t1 - t_down_start) * 1000.0,
++                                   (t_update_end - t_update_start) * 1000.0,
++                                   solve_H_time * 1000.0,
++                                   (t5 - t3) * 1000.0,
++                                   (t5 - t0) * 1000.0);
++            }
++            else
++            {
++                emit_telem_and_ack("UPDATE_FAILED_NO_WRITEBACK", "ALL_ITER_INVALID_OR_NO_WRITEBACK",
++                                   undist_pts_cnt, feats_down_size, kdtree_size_st, kdtree_size_end,
++                                   0, -1,
++                                   kf.last_update_telem.iter_count,
++                                   kf.last_update_telem.valid_iter_count,
++                                   kf.last_update_telem.invalid_iter_count,
++                                   0, 1,
++                                   true, pre_tr_Ppos, false, 0.0,
++                                   (t_after_imu - t0) * 1000.0,
++                                   (t1 - t_down_start) * 1000.0,
++                                   (t_update_end - t_update_start) * 1000.0,
++                                   solve_H_time * 1000.0,
++                                   (t5 - t3) * 1000.0,
++                                   (t5 - t0) * 1000.0);
++            }
+             
+             /******* Publish points *******/
+             if (path_en)                         publish_path(pubPath);
+@@ -1047,6 +1234,7 @@
+ 
+     fout_out.close();
+     fout_pre.close();
++    if (fout_telem.is_open()) fout_telem.close();
+ 
+     if (runtime_pos_log)
+     {
+diff -ruN '--exclude=Log' '--exclude=PCD' a/src/preprocess.cpp b/src/preprocess.cpp
+--- a/src/preprocess.cpp	2027-01-01 06:26:07.597715385 +0000
++++ b/src/preprocess.cpp	2027-01-01 06:30:28.659075095 +0000
+@@ -1,4 +1,9 @@
+ #include "preprocess.h"
++#include <algorithm>
++#include <cmath>
++#include <cstdlib>
++#include <cstring>
++#include <limits>
+ 
+ #define RETURN0     0x00
+ #define RETURN0AND1 0x10
+@@ -49,6 +54,10 @@
+ 
+ void Preprocess::process(const sensor_msgs::PointCloud2::ConstPtr &msg, PointCloudXYZI::Ptr &pcl_out)
+ {
++  last_telem = PreprocessTelemetry();
++  last_telem.raw_header_stamp_s = msg->header.stamp.toSec();
++  last_telem.raw_pts = static_cast<int>(msg->width * msg->height);
++
+   switch (time_unit)
+   {
+     case SEC:
+@@ -81,6 +90,10 @@
+   case MARSIM:
+     sim_handler(msg);
+     break;
++
++  case HESAI_QT64:
++    hesai_handler(msg);
++    break;
+   
+   default:
+     printf("Error LiDAR Type");
+@@ -480,6 +493,151 @@
+     }
+ }
+ 
++void Preprocess::hesai_handler(const sensor_msgs::PointCloud2::ConstPtr &msg)
++{
++    pl_surf.clear();
++    pl_corn.clear();
++    pl_full.clear();
++
++    // Explicitly mark offset times as given to prevent Velodyne azimuth fallback.
++    given_offset_time = true;
++
++    if (time_unit != SEC)
++    {
++        ROS_FATAL("HESAI_QT64 requires preprocess/timestamp_unit=0 (SEC), got %d", time_unit);
++        std::abort();
++    }
++    if (msg->is_bigendian)
++    {
++        ROS_FATAL("HESAI_QT64 expects little-endian PointCloud2 data");
++        std::abort();
++    }
++
++    int off_x = -1, off_y = -1, off_z = -1, off_i = -1, off_t = -1, off_ring = -1;
++    uint8_t dt_x = 0, dt_y = 0, dt_z = 0, dt_i = 0, dt_t = 0, dt_ring = 0;
++    for (const auto &f : msg->fields)
++    {
++        if (f.name == "x")         { off_x = static_cast<int>(f.offset); dt_x = f.datatype; }
++        else if (f.name == "y")    { off_y = static_cast<int>(f.offset); dt_y = f.datatype; }
++        else if (f.name == "z")    { off_z = static_cast<int>(f.offset); dt_z = f.datatype; }
++        else if (f.name == "intensity") { off_i = static_cast<int>(f.offset); dt_i = f.datatype; }
++        else if (f.name == "timestamp") { off_t = static_cast<int>(f.offset); dt_t = f.datatype; }
++        else if (f.name == "ring") { off_ring = static_cast<int>(f.offset); dt_ring = f.datatype; }
++    }
++    if (off_x < 0 || off_y < 0 || off_z < 0 || off_i < 0 || off_t < 0 || off_ring < 0 ||
++        dt_x != sensor_msgs::PointField::FLOAT32 ||
++        dt_y != sensor_msgs::PointField::FLOAT32 ||
++        dt_z != sensor_msgs::PointField::FLOAT32 ||
++        dt_i != sensor_msgs::PointField::FLOAT32 ||
++        dt_t != sensor_msgs::PointField::FLOAT64 ||
++        dt_ring != sensor_msgs::PointField::UINT16)
++    {
++        ROS_FATAL("HESAI_QT64 PointCloud2 schema mismatch (x/y/z/intensity FLOAT32, timestamp FLOAT64, ring UINT16 required)");
++        std::abort();
++    }
++
++    const int n_raw = static_cast<int>(msg->width * msg->height);
++    const size_t step = msg->point_step;
++    const uint8_t *base = msg->data.data();
++    if (msg->data.size() < static_cast<size_t>(n_raw) * step)
++    {
++        ROS_FATAL("HESAI_QT64 PointCloud2 buffer shorter than width*height*point_step");
++        std::abort();
++    }
++    if (off_x + 4 > static_cast<int>(step) || off_y + 4 > static_cast<int>(step) ||
++        off_z + 4 > static_cast<int>(step) || off_i + 4 > static_cast<int>(step) ||
++        off_t + 8 > static_cast<int>(step) || off_ring + 2 > static_cast<int>(step))
++    {
++        ROS_FATAL("HESAI_QT64 PointCloud2 field offset exceeds point_step");
++        std::abort();
++    }
++
++    const double header_s = msg->header.stamp.toSec();
++    double max_ts = -std::numeric_limits<double>::infinity();
++    double min_dt_s = std::numeric_limits<double>::infinity();
++    double last_valid_ts = std::numeric_limits<double>::quiet_NaN();
++    int valid_finite = 0;
++    int neg_dt_clamped = 0;
++    int ring_oob = 0;
++    const double blind_sq = blind * blind;
++
++    pl_surf.reserve(n_raw / std::max(1, point_filter_num) + 16);
++
++    for (int i = 0; i < n_raw; ++i)
++    {
++        const uint8_t *ptr = base + static_cast<size_t>(i) * step;
++        float x, y, z, intensity;
++        double ts;
++        uint16_t ring;
++        std::memcpy(&x, ptr + off_x, sizeof(float));
++        std::memcpy(&y, ptr + off_y, sizeof(float));
++        std::memcpy(&z, ptr + off_z, sizeof(float));
++        std::memcpy(&intensity, ptr + off_i, sizeof(float));
++        std::memcpy(&ts, ptr + off_t, sizeof(double));
++        std::memcpy(&ring, ptr + off_ring, sizeof(uint16_t));
++
++        if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || !std::isfinite(ts))
++        {
++            continue;
++        }
++        ++valid_finite;
++        last_valid_ts = ts;
++        if (ts > max_ts) max_ts = ts;
++
++        // High-precision float64 subtraction BEFORE scaling to float32 curvature (ms).
++        double dt_s = ts - header_s;
++        if (dt_s < min_dt_s) min_dt_s = dt_s;
++        if (dt_s < 0.0)
++        {
++            ++neg_dt_clamped;
++            dt_s = 0.0;
++        }
++
++        if (ring >= static_cast<uint16_t>(N_SCANS))
++        {
++            ++ring_oob;
++            continue;
++        }
++
++        if (i % point_filter_num == 0)
++        {
++            const double r2 = static_cast<double>(x) * x + static_cast<double>(y) * y + static_cast<double>(z) * z;
++            if (r2 > blind_sq)
++            {
++                PointType added_pt;
++                added_pt.x = x;
++                added_pt.y = y;
++                added_pt.z = z;
++                added_pt.intensity = intensity;
++                added_pt.normal_x = 0.0f;
++                added_pt.normal_y = 0.0f;
++                added_pt.normal_z = 0.0f;
++                added_pt.curvature = static_cast<float>(dt_s * time_unit_scale); // unit: ms
++                pl_surf.points.push_back(added_pt);
++            }
++        }
++    }
++
++    // Ensure ascending chronological order so pl_surf.points.back() is the true retained tail.
++    std::stable_sort(pl_surf.points.begin(), pl_surf.points.end(),
++                     [](const PointType &a, const PointType &b) {
++                         return a.curvature < b.curvature;
++                     });
++
++    last_telem.raw_header_stamp_s = header_s;
++    last_telem.raw_scan_end_s = (valid_finite > 0) ? max_ts : std::numeric_limits<double>::quiet_NaN();
++    last_telem.raw_last_pt_t_s = last_valid_ts;
++    last_telem.pre_last_pt_t_s = pl_surf.points.empty()
++                                     ? std::numeric_limits<double>::quiet_NaN()
++                                     : (header_s + static_cast<double>(pl_surf.points.back().curvature) / 1000.0);
++    last_telem.min_raw_dt_us = (valid_finite > 0) ? (min_dt_s * 1.0e6) : std::numeric_limits<double>::quiet_NaN();
++    last_telem.raw_pts = n_raw;
++    last_telem.valid_finite_pts = valid_finite;
++    last_telem.neg_dt_clamped_pts = neg_dt_clamped;
++    last_telem.ring_oob_pts = ring_oob;
++    last_telem.pre_surf_pts = static_cast<int>(pl_surf.points.size());
++}
++
+ void Preprocess::give_feature(pcl::PointCloud<PointType> &pl, vector<orgtype> &types)
+ {
+   int plsize = pl.size();
+diff -ruN '--exclude=Log' '--exclude=PCD' a/src/preprocess.h b/src/preprocess.h
+--- a/src/preprocess.h	2027-01-01 06:26:07.598057798 +0000
++++ b/src/preprocess.h	2027-01-01 06:30:00.760919511 +0000
+@@ -14,12 +14,27 @@
+ typedef pcl::PointXYZINormal PointType;
+ typedef pcl::PointCloud<PointType> PointCloudXYZI;
+ 
+-enum LID_TYPE{AVIA = 1, VELO16, OUST64, MARSIM}; //{1, 2, 3}
++enum LID_TYPE{AVIA = 1, VELO16, OUST64, MARSIM, HESAI_QT64 = 5}; //{1, 2, 3, 4, 5}
+ enum TIME_UNIT{SEC = 0, MS = 1, US = 2, NS = 3};
+ enum Feature{Nor, Poss_Plane, Real_Plane, Edge_Jump, Edge_Plane, Wire, ZeroPoint};
+ enum Surround{Prev, Next};
+ enum E_jump{Nr_nor, Nr_zero, Nr_180, Nr_inf, Nr_blind};
+ 
++struct PreprocessTelemetry
++{
++  double raw_header_stamp_s = 0.0;
++  double raw_scan_end_s = 0.0;       // max raw point float64 timestamp
++  double raw_last_pt_t_s = 0.0;      // unsorted tail raw point timestamp
++  double pre_last_pt_t_s = 0.0;      // header + sorted pl_surf.back().curvature / 1000.0
++  double min_raw_dt_us = 0.0;        // min(pt_ts - header) * 1e6
++  int raw_pts = 0;
++  int valid_finite_pts = 0;
++  int neg_dt_clamped_pts = 0;
++  int ring_oob_pts = 0;
++  int pre_surf_pts = 0;
++  double preprocess_ms = 0.0;
++};
++
+ struct orgtype
+ {
+   double range;
+@@ -103,6 +118,7 @@
+   int lidar_type, point_filter_num, N_SCANS, SCAN_RATE, time_unit;
+   double blind;
+   bool feature_enabled, given_offset_time;
++  PreprocessTelemetry last_telem;
+   ros::Publisher pub_full, pub_surf, pub_corn;
+     
+ 
+@@ -111,6 +127,7 @@
+   void oust64_handler(const sensor_msgs::PointCloud2::ConstPtr &msg);
+   void velodyne_handler(const sensor_msgs::PointCloud2::ConstPtr &msg);
+   void sim_handler(const sensor_msgs::PointCloud2::ConstPtr &msg);
++  void hesai_handler(const sensor_msgs::PointCloud2::ConstPtr &msg);
+   void give_feature(PointCloudXYZI &pl, vector<orgtype> &types);
+   void pub_func(PointCloudXYZI &pl, const ros::Time &ct);
+   int  plane_judge(const PointCloudXYZI &pl, vector<orgtype> &types, uint i, uint &i_nex, Eigen::Vector3d &curr_direct);

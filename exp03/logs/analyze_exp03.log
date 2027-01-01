@@ -1,0 +1,73 @@
+V050_VS_REF: {
+  "square_sha256_equal": true,
+  "belief_odom_sha256_equal": true,
+  "binary_sha256_equal": true,
+  "max_pos_diff_mm": 0.0,
+  "max_att_diff_deg": 0.0,
+  "max_cov_fro_diff": 0.0,
+  "max_eff_pts_diff": 0.0,
+  "wall_s": {
+    "v050": 108.62051888600035,
+    "ref": 101.81168061599965
+  },
+  "node_ms_p50_p95": {
+    "v050": [
+      28.43446149927331,
+      41.743863496776605
+    ],
+    "ref": [
+      27.487865500006592,
+      40.39052064990754
+    ]
+  }
+}
+=== ANALYZE_EXP03 COMPLETE ===
+
+[bracket60]
+  v100: eff50= 464.0 rmse= 20.79mm pred= 3.85mm R= 5.40 k= 26.52 hits90= 58/2461 LogS=  28.56
+  v050: eff50=1272.0 rmse= 22.23mm pred= 2.47mm R= 9.00 k= 81.39 hits90=  6/2461 LogS= 100.64
+  v025: eff50=2232.0 rmse= 22.60mm pred= 1.91mm R=11.83 k=175.04 hits90=  1/2461 LogS= 210.22
+
+[nearest10]
+  v100: eff50= 456.0 rmse= 20.07mm pred= 3.84mm R= 5.23 k= 26.87 hits90= 20/1872 LogS=  27.40
+  v050: eff50=1242.0 rmse= 20.93mm pred= 2.46mm R= 8.50 k= 80.12 hits90=  7/1872 LogS=  93.32
+  v025: eff50=2201.0 rmse= 22.13mm pred= 1.91mm R=11.61 k=169.17 hits90=  2/1872 LogS= 213.46
+
+[linear_same10]
+  v100: eff50= 456.0 rmse= 20.16mm pred= 3.84mm R= 5.25 k= 25.36 hits90= 29/1872 LogS=  27.14
+  v050: eff50=1242.0 rmse= 20.73mm pred= 2.46mm R= 8.42 k= 78.25 hits90=  3/1872 LogS=  89.41
+  v025: eff50=2201.0 rmse= 21.73mm pred= 1.91mm R=11.40 k=162.03 hits90=  0/1872 LogS= 200.38
+
+10s full blocks: 24 low_cov: 13 partial: 1
+Agreement (all full 10s): {
+  "v025_vs_v050": {
+    "n_blocks": 24,
+    "eff_pts_higher": 24,
+    "pred_lower": 24,
+    "rmse_lower": 13,
+    "R_higher": 23,
+    "k_higher": 22,
+    "logS_higher": 23,
+    "pred_down_and_R_up": 23
+  },
+  "v050_vs_v100": {
+    "n_blocks": 24,
+    "eff_pts_higher": 24,
+    "pred_lower": 24,
+    "rmse_lower": 15,
+    "R_higher": 22,
+    "k_higher": 23,
+    "logS_higher": 23,
+    "pred_down_and_R_up": 22
+  },
+  "v025_vs_v100": {
+    "n_blocks": 24,
+    "eff_pts_higher": 24,
+    "pred_lower": 24,
+    "rmse_lower": 12,
+    "R_higher": 24,
+    "k_higher": 22,
+    "logS_higher": 23,
+    "pred_down_and_R_up": 24
+  }
+}

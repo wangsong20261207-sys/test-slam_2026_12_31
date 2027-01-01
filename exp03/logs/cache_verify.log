@@ -1,0 +1,21 @@
+--- raw bag ---
+-rw-r--r-- 1 antigravity antigravity 5541766461 Jan  1 06:01 <RAW_DATA_DIR>/1710755015_2024-03-18-09-43-36_0.bag
+98d089f404470b0bea7cdb1a8138227a2390bacf405bbcea5fce16ad816f9693  <RAW_DATA_DIR>/1710755015_2024-03-18-09-43-36_0.bag
+--- derived lz4 bag ---
+-rw-r--r-- 1 antigravity antigravity 4017514678 Jan  1 06:43 <DERIVED_DATA_DIR>/christ_church_03_imu_lidar_lz4.bag
+08f45f2f3945d3ae800df99a80c101ea12f889c735af8e6b300cbfa1057d3cf8  <DERIVED_DATA_DIR>/christ_church_03_imu_lidar_lz4.bag
+--- rosbag info (derived lz4) ---
+path:         /derived/christ_church_03_imu_lidar_lz4.bag
+version:      2.0
+duration:     5:11s (311s)
+start:        Mar 18 2024 09:45:33.00 (1710755133.00)
+end:          Mar 18 2024 09:50:44.00 (1710755445.00)
+size:         3.7 GB
+messages:     127774
+compression:  lz4 [3124/3124 chunks; 35.34%]
+uncompressed: 10.6 GB @ 34.7 MB/s
+compressed:    3.7 GB @ 12.3 MB/s (35.34%)
+types:        sensor_msgs/Imu         [6a62c6daae103f4ff57a132d6f95cec2]
+              sensor_msgs/PointCloud2 [1158d486dd51d683ce2f1be655c3c181]
+topics:       /alphasense_driver_ros/imu   124651 msgs    : sensor_msgs/Imu        
+              /hesai/pandar                  3123 msgs    : sensor_msgs/PointCloud2

@@ -1,0 +1,4 @@
+tier,filter_size_surf_m,raw_scans,skip_first_scan,skip_imu_init,skip_map_init,skip_empty,skip_few_down,update_failed,valid_updates,at_iter_limit,published,in_gt,outside_gt,bracket60_matched,bracket60_excluded_gap,nn10_matched,nn10_unmatched,common_valid,common_eval_b60,eff_pts_eval_p50,downsampled_p50,wall_replay_s,pre_ms_p50,pre_ms_p95,node_ms_p50,node_ms_p95,sum_ms_p50,sum_ms_p95,sum_ms_max,sum_gt_100ms_n,sum_gt_100ms_pct
+v025,0.25,3123,1,1,1,0,0,0,3120,72,3120,3120,0,3101,19,2393,727,3120,2461,2232.0,5384.0,158.628,1.994,3.119,43.743,69.752,45.836,72.087,134.844,17,0.545
+v050,0.5,3123,1,1,1,0,0,0,3120,89,3120,3120,0,3101,19,2393,727,3120,2461,1272.0,3126.5,108.621,1.99,3.098,28.434,41.744,30.592,44.115,86.352,0,0.0
+v100,1.0,3123,1,1,1,0,0,0,3120,102,3120,3120,0,3101,19,2393,727,3120,2461,464.0,1456.5,73.718,1.981,3.066,17.118,23.785,19.203,26.185,53.994,0,0.0

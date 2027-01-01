@@ -1,0 +1,145 @@
+{
+  "experiment": "exp03",
+  "external_public_raw_bag": {
+    "sequence": "2024-03-18-christ-church-03",
+    "filename": "1710755015_2024-03-18-09-43-36_0.bag",
+    "hf_revision": "6dd5b6ec224e098b1dc1a795668392fc3d3e8d81",
+    "historical_revision_matched_lfs_sha256": "1f919df07e0b939b5f527488aafefb36a914a33f",
+    "public_url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/6dd5b6ec224e098b1dc1a795668392fc3d3e8d81/sequences/2024-03-18-christ-church-03/raw/rosbag/1710755015_2024-03-18-09-43-36_0.bag",
+    "bytes": 5541766461,
+    "sha256": "98d089f404470b0bea7cdb1a8138227a2390bacf405bbcea5fce16ad816f9693",
+    "committed_to_git": false
+  },
+  "derived_filtered_bag": {
+    "filename": "christ_church_03_imu_lidar_lz4.bag",
+    "compression": "lz4",
+    "bytes": 4017514678,
+    "sha256": "08f45f2f3945d3ae800df99a80c101ea12f889c735af8e6b300cbfa1057d3cf8",
+    "n_imu": 124651,
+    "n_lidar": 3123,
+    "committed_to_git": false
+  },
+  "pinned_inputs_not_committed": {
+    "gt_tum_txt": {
+      "rows": 7969,
+      "sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+      "public_url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/6dd5b6ec224e098b1dc1a795668392fc3d3e8d81/sequences/2024-03-18-christ-church-03/processed/trajectory/gt-tum.txt"
+    },
+    "sensor_yaml": {
+      "sha256": "1aaa15c46d4171558e2632eaac399ce75e610787f9d65e895cbed071bea3048f",
+      "public_url": "https://github.com/ori-drs/oxford_spires_dataset/blob/main/configs/sensor.yaml"
+    },
+    "frames_json": {
+      "sha256": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66"
+    },
+    "Gemini_Ubuntu_02A_fixed_zip": {
+      "sha256": "dbbcbc2fb548ab3b5ca1ff63a7561801800b8d520c389ea60baa8251304e15cf"
+    },
+    "Gemini_Ubuntu_03_density_zip": {
+      "sha256": "da1853a141d46252e8957083da55b30e96e8316feb8ea905324ede743723c6d7",
+      "committed_to_git": false
+    }
+  },
+  "upstream_code_commits": {
+    "FAST_LIO": "7cc4175de6f8ba2edf34bab02a42195b141027e9",
+    "ikd_Tree": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4",
+    "livox_ros_driver": "3d240d5666129e1a3052e78ee8487a04b08fdda3",
+    "smfeval": "d9b3e037c18a2dc98e9bf934cb24f3f1f672249a"
+  },
+  "exp02b1_baseline_reference": {
+    "branch": "exp02b1",
+    "fixed_commit": "d84aeaf31d39ae63c43958d10d3bfe9cf37fa5e4",
+    "packaged_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+    "historical_build_info_raw_patch_sha256_path_header_only_diff": "52f55631f2ec79d609b922cbfac31bc1c2c27f306752352e6e9050ea737894fb",
+    "hunks_bitwise_identical": true
+  },
+  "exp03_build_artifacts_not_committed": {
+    "binary_path_rel": "prepared/catkin_ws/devel/lib/fast_lio/fastlio_mapping",
+    "binary_bytes": 78307640,
+    "binary_sha256": "3a5362c519ca429eab17d32e4d710872f6755fc3981a7da1bea792edfb7cc1ea",
+    "belief_patch_sha256": "0649e43a74fba4ce6d08a480f63c24ae7891d8bf5625fd518df0fd04f0cd1375",
+    "hesai_telemetry_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+    "docker_image": "slam-exp02a:local",
+    "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+    "network_mode": "none",
+    "ldd_lines": 80,
+    "ldd_missing_count": 0
+  },
+  "configs_sha256": {
+    "v050": "041a654cc979838f5eeffe839e9fec0a6c6ab041b30d096bfaeabf3d49fad97f",
+    "v025": "e8fa2c842650ac761030824c112e6e8e1b04d5990d489a7d72b9514a5434223f",
+    "v100": "0303c9a8ee4e13249520a6d8acd505ab290c44dbc1784a82cc534b553bccbcaa"
+  },
+  "compressed_results_manifest": [
+    {
+      "gz_file": "results/paired.csv.gz",
+      "gz_bytes": 323553,
+      "gz_sha256": "ae908cf021abc03abd9c13ad9e5111c1805802570f678226379e166b3b939d3d",
+      "uncompressed_bytes": 677487,
+      "uncompressed_sha256": "3c82d23313b9714d26d2d2bae4d8aaa7d7b79746a7cb15a014474faa13d0d7ed"
+    },
+    {
+      "gz_file": "results/v050.SQUARE.gz",
+      "gz_bytes": 886605,
+      "gz_sha256": "f9b9ee1af94b454404451f14fbe2c0522125dba2a51eee6a05f92cf08db65b02",
+      "uncompressed_bytes": 2034659,
+      "uncompressed_sha256": "4c046ec11a4ce88e2dba155090cf7592d42afb8e612cfde07ef9b02464f2e2bd"
+    },
+    {
+      "gz_file": "results/v050_telemetry.csv.gz",
+      "gz_bytes": 404028,
+      "gz_sha256": "7b4c4b07ec10fe3159a66de56de029f64e3cf8813912401df9ae672756b56503",
+      "uncompressed_bytes": 1205949,
+      "uncompressed_sha256": "5bcae6c5a3303490bd64f38dc80c0570ce646345a96fc8204ec5a6e4d8025a06"
+    },
+    {
+      "gz_file": "results/v050_belief_odom.csv.gz",
+      "gz_bytes": 1369279,
+      "gz_sha256": "6fc03da32d37a34b18e2f32282999f9e54fad6ad12e3eb20f58abf497579a23b",
+      "uncompressed_bytes": 5876898,
+      "uncompressed_sha256": "cfa959a33ef3c8e798aa1072eabc33fbabe396ccf8892aa73d20c242b5b2f776"
+    },
+    {
+      "gz_file": "results/v025.SQUARE.gz",
+      "gz_bytes": 887402,
+      "gz_sha256": "c5d7ec385d23642dc9b7e0e97b398cef4902e0e8d3ee1c2adc1ecc5f23a59f85",
+      "uncompressed_bytes": 2034380,
+      "uncompressed_sha256": "8c3b5e5b87b7d851234400d9d9dd0da75d172a66e73d82b11a6b1ba336730f9a"
+    },
+    {
+      "gz_file": "results/v025_telemetry.csv.gz",
+      "gz_bytes": 404085,
+      "gz_sha256": "5c5c3464b6a33222c63334b1ab6ae8a4de7082a8eae12ace87976de9be51113d",
+      "uncompressed_bytes": 1203872,
+      "uncompressed_sha256": "c66398319bbe28a514da0ded5cc1ebf3e0b976ee9a584b97f55151f25775907a"
+    },
+    {
+      "gz_file": "results/v025_belief_odom.csv.gz",
+      "gz_bytes": 1368861,
+      "gz_sha256": "bc65fd5c9aafd3c94abd79f4cd23578f6b55ed0112ca012f88412917af4bb55a",
+      "uncompressed_bytes": 5873336,
+      "uncompressed_sha256": "e69fbbe53f7fa84810b267c21c6bf4bd9f0df84e5599f4386db63ab2ea6e7c69"
+    },
+    {
+      "gz_file": "results/v100.SQUARE.gz",
+      "gz_bytes": 887857,
+      "gz_sha256": "f1906074e667c15edb76c9ea9d84f9ab3ad513af08a8d17298ce1eb4668fa641",
+      "uncompressed_bytes": 2034766,
+      "uncompressed_sha256": "69f03fd97a84443b7636fae5911d793ab841063863c130b124b8076848dc4b12"
+    },
+    {
+      "gz_file": "results/v100_telemetry.csv.gz",
+      "gz_bytes": 401700,
+      "gz_sha256": "9fb96716fe5dd5dd2ddbdf8637fe827874e081e0448facf24d106ad3ca3a340d",
+      "uncompressed_bytes": 1204533,
+      "uncompressed_sha256": "561e4e69604de31df838cae86f3df8f0ca4e4709f0d546b4fdce062494ed1cba"
+    },
+    {
+      "gz_file": "results/v100_belief_odom.csv.gz",
+      "gz_bytes": 1362784,
+      "gz_sha256": "8778beed6d3f37d541890c8f5941275c627ecf917d72dfd74af8e5d3b9f9fd2a",
+      "uncompressed_bytes": 5877401,
+      "uncompressed_sha256": "8dcf5fb400663c394416690bf5048d3de8ed0f38613b11f849bc1ce8e8841b45"
+    }
+  ]
+}
