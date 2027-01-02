@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "rows_checked": 250,
+  "tolerance": "rtol=2e-7, atol=1e-12",
+  "max_obs_rel_diff": 2.455372627135309e-15,
+  "max_model_rel_diff": 5.413160757594123e-16,
+  "max_Q_rel_diff": 1.2871156515921302e-15,
+  "full_blocks": 24,
+  "partial_tail_blocks": [
+    {
+      "block_idx": 24,
+      "t_start_s": 305.0,
+      "t_end_s": 312.008,
+      "duration_s": 7.008,
+      "is_full_10s": false,
+      "gt_gaps_gt_60ms": 0,
+      "n_frames": 71
+    }
+  ]
+}

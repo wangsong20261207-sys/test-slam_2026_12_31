@@ -1,0 +1,53 @@
+{
+  "experiment": "exp04b",
+  "base_commit": "93d77f1a429a8dfac8ed242b970bc2ec8c7cef4d",
+  "python_flags": "-B (assertions enabled; never -O)",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "placeholder_env_vars": {
+    "WORK_DIR": "<EXP04B_WORK>",
+    "VENV_PY": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python",
+    "SNAPSHOT_BIN": "<EXP04A_WORK>/runs/v050_full/first_lin_snapshots.bin",
+    "REPO": "<REPO>"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "verify_input_bundle_sha256",
+      "command": "env -C \"${WORK_DIR}\" sha256sum -c SHA256SUMS",
+      "exit_code": 0,
+      "summary": "10/10 files in Gemini_Ubuntu_04B_moments.zip matched SHA256SUMS"
+    },
+    {
+      "step": 2,
+      "name": "verify_snapshot_cache_and_run_moments",
+      "command": "env WORK_DIR=\"${WORK_DIR}\" VENV_PY=\"${VENV_PY}\" SNAPSHOT_BIN=\"${SNAPSHOT_BIN}\" bash \"${WORK_DIR}/run_moments.sh\"",
+      "exit_code": 0,
+      "summary": "Verified cached first_lin_snapshots.bin (470999064 B, 401bec72...); ran unmodified moments.py for check8 (80 rows: Q25=1.37350, Q50=1.58413) and full (24730 rows: Q25=1.62417, Q50=1.58314)",
+      "logs": [
+        "logs/snapshot_cache_verify.log",
+        "logs/check8_run.log",
+        "logs/full_run.log"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "run_decomposition_models_128seeds_synthetic_and_figures",
+      "command": "env WORK_DIR=\"${WORK_DIR}\" VENV_PY=\"${VENV_PY}\" bash \"${WORK_DIR}/analyze.sh\"",
+      "exit_code": 0,
+      "summary": "250/250 block reconciliation PASS (max_obs_rel=2.46e-15, max_mod_rel=5.41e-16, max_Q_rel=1.29e-15); computed full+10s+tail decomposition, 128 extra seeds on 8 sample frames, 5 fixed-gain NNLS scaling models (train [65,185) s, holdout [185,305) s, tail [305,312.008] s), synthetic controls on 8 real H matrices (4000 MC/frame), and 4 PNG+PDF figures",
+      "logs": [
+        "logs/analyze_exp04b.log",
+        "logs/plot_exp04b.log"
+      ]
+    }
+  ],
+  "notes": [
+    "No FAST-LIO2 replay or Docker rebuild was required because exp04a first_lin_snapshots.bin matched expected size and SHA-256.",
+    "Unmodified moments.py SHA-256: efcfca573e28a681479f393a01489fab3556a963d11d65f539de48700bf0173a",
+    "Zero runtime errors occurred during exp04b; analytical counterexamples and boundary hits are recorded in logs/first_failures_and_fixes.md."
+  ]
+}

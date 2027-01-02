@@ -1,0 +1,33 @@
+{
+  "os": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "ID": "ubuntu"
+  },
+  "kernel": "6.18.65",
+  "arch": "x86_64",
+  "cpu_count": 4,
+  "blas_omp_threads_in_runs": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "mem_free_summary": "total        used        free      shared  buff/cache   available\nMem:            15Gi       779Mi        14Gi        14Mi       936Mi        14Gi\nSwap:          8.0Gi          0B       8.0Gi",
+  "disk_total_gb": 97.87,
+  "disk_used_gb": 29.19,
+  "disk_free_gb": 63.67,
+  "python_analysis_env": {
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "assertions_enabled": true
+  },
+  "base_exp04a_commit": "93d77f1a429a8dfac8ed242b970bc2ec8c7cef4d",
+  "input_bundle_zip": "Gemini_Ubuntu_04B_moments.zip",
+  "input_bundle_bytes": 4387907,
+  "input_bundle_sha256": "0bbe4d559585d418d2ecd21ef0a208cf09e71aec06f95ebab20623853371d16d",
+  "moments_py_sha256": "efcfca573e28a681479f393a01489fab3556a963d11d65f539de48700bf0173a",
+  "sample_snapshots_npz_sha256": "1fbb2ffbc64a02a34c56c7a751996edbc6ca6ad98506e716704449a0762bfdfc",
+  "frames_json_sha256": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66"
+}

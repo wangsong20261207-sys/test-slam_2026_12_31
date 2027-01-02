@@ -1,0 +1,30 @@
+RECON_250_OK max_obs_rel=2.46e-15 max_mod_rel=5.41e-16 max_Q_rel=1.29e-15
+
+=== FULL POOLED DECOMPOSITION (2473 frames x 5 seeds) ===
+  25%: Q=1.62417 Q2-1=+1.63791 diag_exc=+0.00261 cross_exc=+1.63531 | prior_f=0.3035 noise_f=0.6965 | diag_obs/nom=1.6922/1.6896 cross_obs/nom=0.9457/-0.6896
+  50%: Q=1.58314 Q2-1=+1.50632 diag_exc=+0.00512 cross_exc=+1.50120 | prior_f=0.1677 noise_f=0.8323 | diag_obs/nom=2.0248/2.0197 cross_obs/nom=0.4815/-1.0197
+
+=== CHECK8 vs FULL ===
+  check8 25%: Q=1.37350 Q2-1=+0.88649 diag_exc=+0.05775 cross_exc=+0.82874
+  check8 50%: Q=1.58413 Q2-1=+1.50945 diag_exc=+0.08589 cross_exc=+1.42356
+
+=== 8-FRAME 128 EXTRA SEEDS (8101-8228) ===
+  25%: Q mean=1.3393 std=0.1768 [min,max]=[0.8133,1.9050] p5-p95=[1.0368,1.5955] diag_exc_p5-p95=[+0.0286,+0.1053] cross_exc_p5-p95=[+0.0020,+1.4872]
+  50%: Q mean=1.4195 std=0.2117 [min,max]=[0.9735,1.9869] p5-p95=[1.0650,1.7902] diag_exc_p5-p95=[-0.0042,+0.1796] cross_exc_p5-p95=[+0.0706,+2.1322]
+
+=== FIVE FIXED-GAIN MODELS (Train [65,185), Holdout [185,305), Tail [305,312.008]) ===
+  Design cond(X)=3.190, sv=[8.2538, 2.5873]
+  nominal_1_1      a=1.0000 b=1.0000 (ols=1.0,1.0, bnd=False) | TR MAE(t/d/c)=1.478/0.168/1.621 | HO MAE(t/d/c)=1.681/0.143/1.572 bias=-1.681/-0.109/-1.572 | TAIL MAE=1.682/0.335/1.347
+  common_c_c       a=1.2099 b=1.2099 (ols=1.2099,1.2099, bnd=False) | TR MAE(t/d/c)=1.269/0.588/1.857 | HO MAE(t/d/c)=1.471/0.251/1.691 bias=-1.471/+0.220/-1.691 | TAIL MAE=1.472/0.063/1.535
+  noise_only_1_b   a=1.0000 b=1.8672 (ols=1.0,1.8672, bnd=False) | TR MAE(t/d/c)=0.815/0.806/1.621 | HO MAE(t/d/c)=1.031/0.552/1.572 bias=-1.020/+0.552/-1.572 | TAIL MAE=1.020/0.327/1.347
+  prior_only_a_1   a=1.0745 b=1.0000 (ols=1.0745,1.0, bnd=False) | TR MAE(t/d/c)=1.461/0.244/1.705 | HO MAE(t/d/c)=1.663/0.141/1.614 bias=-1.663/-0.049/-1.614 | TAIL MAE=1.664/0.251/1.413
+  separate_a_b     a=0.0000 b=2.9030 (ols=-0.3653,3.2815, bnd=True) | TR MAE(t/d/c)=0.323/0.283/0.498 | HO MAE(t/d/c)=0.707/0.537/1.005 bias=-0.468/+0.537/-1.005 | TAIL MAE=0.465/0.015/0.451
+
+=== SYNTHETIC REAL-H CONTROLS (8 frames x 4000 MC) ===
+  ideal_1_1      true=(1.0,1.0) rec=(1.003,0.993) | 25% rel_err(obs/diag)=-0.0011/+0.0011 | 50% rel_err=-0.0073/-0.0031
+  noise_amp_1_3  true=(1.0,3.0) rec=(0.992,3.007) | 25% rel_err(obs/diag)=-0.0041/-0.0008 | 50% rel_err=+0.0049/-0.0004
+  prior_amp_4_1  true=(4.0,1.0) rec=(3.987,1.010) | 25% rel_err(obs/diag)=+0.0076/-0.0032 | 50% rel_err=-0.0007/+0.0002
+
+=== BLOCK COUNTEREXAMPLES (pooled) ===
+  25%: 13 flagged blocks -> [0, 1, 2, 3, 4, 5, 8, 9, 11, 17, 18, 22, 23]
+  50%: 13 flagged blocks -> [0, 1, 2, 3, 4, 5, 8, 9, 11, 17, 18, 22, 23]

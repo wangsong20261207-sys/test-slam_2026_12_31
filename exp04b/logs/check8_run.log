@@ -1,0 +1,30 @@
+Dense toy check passed.
+{
+  "25": {
+    "n": 40,
+    "Q": 1.3734952401713592,
+    "Q2_minus_1": 0.8864891747733794,
+    "diagonal_excess": 0.05775174425942187,
+    "cross_excess": 0.8287374305139574,
+    "diag_observed": 1.7227808148616608,
+    "diag_nominal": 1.665029070602239,
+    "cross_observed": 0.16370835991171862,
+    "cross_nominal": -0.665029070602239,
+    "prior_fraction": 0.2965472212783389,
+    "noise_fraction": 0.7034527787216612
+  },
+  "50": {
+    "n": 40,
+    "Q": 1.5841256752262611,
+    "Q2_minus_1": 1.509454154911058,
+    "diagonal_excess": 0.08589050939233699,
+    "cross_excess": 1.423563645518721,
+    "diag_observed": 2.051793228104507,
+    "diag_nominal": 1.96590271871217,
+    "cross_observed": 0.457660926806551,
+    "cross_nominal": -0.96590271871217,
+    "prior_fraction": 0.1652428104694987,
+    "noise_fraction": 0.8347571895305013
+  },
+  "mode": "eight_samples"
+}
