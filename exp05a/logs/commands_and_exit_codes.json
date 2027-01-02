@@ -1,0 +1,75 @@
+{
+  "experiment": "exp05a",
+  "base_commit": "f1739ec5038fb4dc896d356e6764f30edf226344",
+  "python_flags": "-B (assertions enabled; never -O)",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "placeholder_env_vars": {
+    "BAG_PATH": "<BAG_CACHE>/christ_church_03_imu_lidar_lz4.bag",
+    "WORK_DIR": "<EXP05A_RUN>",
+    "TASK_DIR": "<EXP05A_TASK>",
+    "VENV_PY": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python",
+    "DOCKER_IMAGE": "slam-exp02a:local"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "verify_bundle_and_unit_tests",
+      "command": "env -C \"${TASK_DIR}\" sha256sum -c SHA256SUMS && env -C \"${TASK_DIR}\" \"${VENV_PY}\" -B test05.py --cpp",
+      "exit_code": 0,
+      "logs": [
+        "logs/test05_cpp.log"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "locked_build_smoke_full_replay_trace_and_probe",
+      "command": "env -C \"${TASK_DIR}\" BAG_PATH=\"${BAG_PATH}\" WORK_DIR=\"${WORK_DIR}\" VENV_PY=\"${VENV_PY}\" DOCKER_IMAGE=\"${DOCKER_IMAGE}\" bash run05.sh",
+      "exit_code": 0,
+      "logs": [
+        "logs/execution.log",
+        "logs/catkin_build.log",
+        "logs/ldd_fastlio_mapping.txt"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "deterministic_probe_recheck",
+      "command": "env -C \"${TASK_DIR}\" \"${VENV_PY}\" -B probe05.py \"${WORK_DIR}/traced/probe_inputs.zip\" \"${WORK_DIR}/probe_recheck\" && cmp \"${WORK_DIR}/probe/probe_frames.csv\" \"${WORK_DIR}/probe_recheck/probe_frames.csv\" && cmp \"${WORK_DIR}/probe/probe_blocks.csv\" \"${WORK_DIR}/probe_recheck/probe_blocks.csv\"",
+      "exit_code": 0,
+      "logs": [
+        "logs/probe_recheck.log"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "main_chain_telemetry_venn_and_probe_audit",
+      "command": "env -C \"${TASK_DIR}\" \"${VENV_PY}\" -B analyze_exp05a.py --task-dir \"${TASK_DIR}\" --run-dir \"${WORK_DIR}\" --ref-exp04a-dir \"<EXP04A_WORK>/runs/v050_full\" --out-dir \"${TASK_DIR}/work_eval\"",
+      "exit_code": 0,
+      "logs": [
+        "logs/analyze_exp05a.log"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "exact_cpp_esti_plane_verification_in_docker",
+      "command": "docker run --rm --network none -u <uid>:<gid> -e HOME=/tmp -v \"${TASK_DIR}:/task:ro\" -v \"${WORK_DIR}/full:/full:ro\" -v \"${TASK_DIR}/work_eval:/out:rw\" slam-exp02a:local bash -lc 'g++ -std=c++14 -O3 -I/usr/include/eigen3 /task/verify_esti_plane.cpp -o /tmp/verify_esti_plane && /tmp/verify_esti_plane /full/first_lin_snapshots.bin /out/probe_seqs.txt /out/esti_plane_verify.json'",
+      "exit_code": 0,
+      "logs": [
+        "logs/esti_plane_verify.log"
+      ]
+    },
+    {
+      "step": 6,
+      "name": "generate_and_polish_4_figures",
+      "command": "env -C \"${TASK_DIR}\" \"${VENV_PY}\" -B plot_exp05a.py --run-dir \"${WORK_DIR}\" --eval-dir \"${TASK_DIR}/work_eval\" --task-dir \"${TASK_DIR}\" --fig-dir \"${TASK_DIR}/figures\"",
+      "exit_code": 0,
+      "logs": [
+        "logs/plot_exp05a.log"
+      ]
+    }
+  ]
+}

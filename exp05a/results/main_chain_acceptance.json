@@ -1,0 +1,73 @@
+{
+  "smoke": {
+    "off_traj_square_sha256": "2dcd1ce760d195d123ed3d38576500dd2de00ce9e43945382323d1f3cae8953b",
+    "on_traj_square_sha256": "2dcd1ce760d195d123ed3d38576500dd2de00ce9e43945382323d1f3cae8953b",
+    "traj_square_byte_identical": true,
+    "off_belief_odom_sha256": "1b99a5820e952c8e4712a554f6debf162aee19c207c90eb8b7d7970436529bbb",
+    "on_belief_odom_sha256": "1b99a5820e952c8e4712a554f6debf162aee19c207c90eb8b7d7970436529bbb",
+    "belief_odom_byte_identical": true,
+    "smoke_trace_snapshots": 147,
+    "off_docker_inspect": "docker_rc=0 inspect=0 false 2027-01-02T13:06:49.3246694Z 2027-01-02T13:07:03.081515464Z",
+    "on_docker_inspect": "docker_rc=0 inspect=0 false 2027-01-02T13:07:03.776679485Z 2027-01-02T13:07:14.748329971Z"
+  },
+  "full": {
+    "imu_sent": 124651,
+    "scans_sent": 3123,
+    "ack_count": 3123,
+    "last_ack_seq": 3122,
+    "square_rows": 3120,
+    "belief_odom_csv_rows": 3120,
+    "belief_count": 3120,
+    "fastlio_exit_code": 0,
+    "bag_to_square_rc": 0,
+    "docker_inspect": "docker_rc=0 inspect=0 false 2027-01-02T13:07:18.621550737Z 2027-01-02T13:09:27.559192052Z",
+    "traj_square_sha256": "4c046ec11a4ce88e2dba155090cf7592d42afb8e612cfde07ef9b02464f2e2bd",
+    "traj_square_matches_exp04a": true,
+    "belief_odom_sha256": "cfa959a33ef3c8e798aa1072eabc33fbabe396ccf8892aa73d20c242b5b2f776",
+    "belief_odom_matches_exp04a": true,
+    "snapshot_bin_bytes": 470999064,
+    "snapshot_bin_sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+    "snapshot_bin_matches_exp04a": true,
+    "lineage_sidecar_bytes_not_committed": 332314204,
+    "lineage_sidecar_sha256_not_committed": "30cab8a5fc1cf2ec7a017d2d6ee8f958b19673a9f3e54231ba2082ec1e3d02f5",
+    "telemetry_rows_checked": 3123,
+    "non_timing_telemetry_diffs": {},
+    "map_size_diffs_vs_exp04a": {
+      "map_size_before": {
+        "count": 3115,
+        "first": [
+          7,
+          "4163",
+          "4167"
+        ]
+      },
+      "map_size_after": {
+        "count": 3116,
+        "first": [
+          6,
+          "4163",
+          "4167"
+        ]
+      }
+    },
+    "wall_replay_s_cur": null,
+    "wall_replay_s_exp04a": null,
+    "node_ms_p50_p95_cur": [
+      32.586129500487004,
+      52.009507000366284
+    ],
+    "node_ms_p50_p95_exp04a": [
+      29.4768314997782,
+      44.52109015073801
+    ],
+    "pre_plus_node_ms_p50_p95_cur": [
+      34.92146949793096,
+      54.2770976508109
+    ],
+    "pre_plus_node_ms_p50_p95_exp04a": [
+      31.70700250120717,
+      46.87489254920365
+    ],
+    "note": "Offline read-only snapshot+lineage write timing is NOT real-time deployment latency."
+  }
+}

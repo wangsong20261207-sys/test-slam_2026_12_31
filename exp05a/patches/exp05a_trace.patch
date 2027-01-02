@@ -1,0 +1,107 @@
+--- a/src/laserMapping.cpp
++++ b/src/laserMapping.cpp
+@@ -462,6 +462,8 @@
+ }
+ 
+ int process_increments = 0;
++#include "history05.hpp"
++
+ void map_incremental()
+ {
+     PointVector PointToAdd;
+@@ -505,6 +507,8 @@
+     }
+ 
+     double st_time = omp_get_wtime();
++    exp05::offered(2, processed_scan_seq, PointToAdd);
++    exp05::offered(3, processed_scan_seq, PointNoNeedDownsample);
+     add_point_size = ikdtree.Add_Points(PointToAdd, true);
+     ikdtree.Add_Points(PointNoNeedDownsample, false); 
+     add_point_size = PointToAdd.size() + PointNoNeedDownsample.size();
+@@ -757,6 +761,7 @@
+         }
+     }
+ 
++    exp05::capture(processed_scan_seq, ekfom_data.row_down_idx, feats_down_world->points, Nearest_Points);
+     if (effct_feat_num < 1)
+     {
+         ekfom_data.valid = false;
+@@ -937,6 +942,7 @@
+         fout_snap.write(magic, 8);
+         fout_snap.write(reinterpret_cast<const char*>(&ver), sizeof(ver));
+         kf.last_first_lin_snap.capture_enabled = true;
++        exp05::open_trace(snapshot_bin_path);
+     }
+ 
+     auto write_first_lin_snapshot = [&](int32_t seq, int32_t updated_ok, int32_t final_eff)
+@@ -1141,6 +1147,7 @@
+                     {
+                         pointBodyToWorld(&(feats_down_body->points[i]), &(feats_down_world->points[i]));
+                     }
++                    exp05::offered(1, processed_scan_seq, feats_down_world->points);
+                     ikdtree.Build(feats_down_world->points);
+                 }
+                 double t_map_end = omp_get_wtime();
+@@ -1196,6 +1203,7 @@
+             double t_update_start = omp_get_wtime();
+             double pre_tr_Ppos = kf.get_P().block<3, 3>(0, 0).trace();
+             double solve_H_time = 0;
++            exp05::pending = exp05::sink.is_open();
+             kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
+             double post_tr_Ppos = kf.get_P().block<3, 3>(0, 0).trace();
+             state_point = kf.get_x();
+@@ -1313,6 +1321,7 @@
+     fout_pre.close();
+     if (fout_telem.is_open()) fout_telem.close();
+     if (fout_snap.is_open()) { fout_snap.flush(); fout_snap.close(); }
++    if (exp05::sink.is_open()) exp05::sink.close();
+ 
+     if (runtime_pos_log)
+     {
+--- /dev/null
++++ b/src/history05.hpp
+@@ -0,0 +1,44 @@
++// Offline tracing only. Do not change any point, k-d tree, filter state or selection.
++#include <stdexcept>
++#include <vector>
++#include <fstream>
++#include <cstdint>
++namespace exp05 {
++static_assert(sizeof(float)==4 && sizeof(int32_t)==4 && NUM_MATCH_POINTS==5, "exp05 requires the locked build");
++static std::ofstream sink;
++static bool pending=false;
++struct XYZ {float x,y,z;};
++struct Row {int32_t index; XYZ query; XYZ near_xyz[5];};
++static_assert(sizeof(Row)==76 && sizeof(XYZ)==12, "unexpected record size");
++template<class P> XYZ copy_xyz(const P &p) {return {p.x,p.y,p.z};}
++void open_trace(const std::string &path) {
++    sink.exceptions(std::ios::badbit|std::ios::failbit);
++    sink.open(path+".lineage",std::ios::out|std::ios::trunc|std::ios::binary);
++    sink.write("EXP05A01",8);
++}
++template<class T> void write_frame(int kind,int seq,const std::vector<T> &items) {
++    const int32_t h[3]={kind,seq,static_cast<int32_t>(items.size())};
++    sink.write(reinterpret_cast<const char*>(h),sizeof h);
++    if (!items.empty()) sink.write(reinterpret_cast<const char*>(items.data()),items.size()*sizeof(T));
++}
++template<class Points> void offered(int kind,int seq,const Points &p) {
++    if (!sink.is_open()) return;
++    std::vector<XYZ> v; v.reserve(p.size());
++    for (const auto &pt:p) v.push_back(copy_xyz(pt));
++    write_frame(kind,seq,v);
++}
++template<class Index,class Points,class Neighbors>
++void capture(int seq,const Index &ids,const Points &p,const Neighbors &nearest) {
++    if (!pending) return;
++    pending=false;
++    std::vector<Row> v; v.reserve(ids.size());
++    for (const auto i:ids) {
++        Row r; r.index=i; r.query=copy_xyz(p.at(i));
++        const auto &nn=nearest.at(i);
++        if (nn.size()!=5) throw std::runtime_error("exp05 requires exactly five neighbors");
++        for (int j=0;j<5;++j) r.near_xyz[j]=copy_xyz(nn[j]);
++        v.push_back(r);
++    }
++    write_frame(4,seq,v);
++}
++} // namespace exp05

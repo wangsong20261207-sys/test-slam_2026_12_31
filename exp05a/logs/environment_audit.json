@@ -1,0 +1,37 @@
+{
+  "os": {
+    "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+    "VERSION_ID": "24.04",
+    "ID": "ubuntu"
+  },
+  "kernel": "6.18.65",
+  "arch": "x86_64",
+  "cpu_count": 4,
+  "mem_free_summary": "total        used        free      shared  buff/cache   available\nMem:            15Gi       795Mi        10Gi        14Mi       4.2Gi        14Gi\nSwap:          8.0Gi          0B       8.0Gi",
+  "disk_total_gb": 97.87,
+  "disk_used_gb": 29.26,
+  "disk_free_gb": 63.6,
+  "gpp_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "docker_version": "Docker version 29.10.0, build fdd4b8e",
+  "docker_image": "slam-exp02a:local",
+  "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+  "blas_omp_threads_in_runs": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "python_analysis_env": {
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "assertions_enabled": true
+  },
+  "base_exp04c_commit": "f1739ec5038fb4dc896d356e6764f30edf226344",
+  "input_bundle_zip": "Gemini_Ubuntu_05A_history.zip",
+  "input_bundle_bytes": 3937288,
+  "input_bundle_sha256": "2989b3426231bbd44cefcd5bb9779d7326c9a68e0ed51a899df641681f57b406",
+  "derived_bag_filename": "christ_church_03_imu_lidar_lz4.bag",
+  "derived_bag_bytes": 4017514678,
+  "derived_bag_sha256": "08f45f2f3945d3ae800df99a80c101ea12f889c735af8e6b300cbfa1057d3cf8"
+}

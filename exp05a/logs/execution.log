@@ -1,0 +1,514 @@
+GITHUB.md: OK
+TASK_05A.md: OK
+history05.hpp: OK
+inputs/DATA_LICENSE.md: OK
+inputs/Gemini_Ubuntu_04A_snapshot.zip: OK
+inputs/build.sh: OK
+inputs/cache_verify.json: OK
+inputs/exp04a_first_lin_snapshot.patch: OK
+inputs/exp04a_post_patch.sha256: OK
+inputs/frames.json: OK
+inputs/main_chain_diff.json: OK
+inputs/make_smoke_bag.py: OK
+inputs/per_frame_summary.csv.gz: OK
+inputs/replay.sh: OK
+moments.py: OK
+probe05.py: OK
+run05.sh: OK
+setup_05a.py: OK
+test05.py: OK
+trace05.py: OK
+<BAG_CACHE>/christ_church_03_imu_lidar_lz4.bag: OK
+sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af
+PASS: exact/ambiguous/missing, shared points excluded, sign invariance, planted association, no shuffle support, empty sets, C++ writer tested = False
+SOURCE_AND_CONFIG_CHECK_OK. No build, data replay or density claim.
+PATCH_CHECK_OK 4f0920d42cc5dd619c5f173bda368c0b6959b75dd5b1f4b7b1be12ee8ce1dea8  include/IKFoM_toolkit/esekfom/esekfom.hpp
+cc7b660e20b59e6f1ca7586a3665052b5084162217e9a7ce2f7eeb1b1403c027  src/laserMapping.cpp
+1623c7bed8114a89fc170423ca4abd934ec824a4c5d1ffbf5f0dd719143f6681  src/preprocess.cpp
+14f6df9977f085d3436a112f5e77ea7bf76323267e5c2584880522b7b5bfd416  src/preprocess.h
+f1b013a372b7af70343bb590f99a0ef0a59f38db1279f26674f467f6b57fc9e9  src/IMU_Processing.hpp
+9e5ee93d3ee96239655863981ab52c2df995a6c9a99ecaac39c317725e1f497d  src/history05.hpp
+
+<EXP05A_RUN>/prepared/v050.yaml: OK
+-- The C compiler identification is GNU 9.4.0
+-- The CXX compiler identification is GNU 9.4.0
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using CATKIN_DEVEL_PREFIX: /ws/devel
+-- Using CMAKE_PREFIX_PATH: /opt/ros/noetic
+-- This workspace overlays: /opt/ros/noetic
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.8.10", minimum required is "3") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using Debian Python package layout
+-- Found PY_em: /usr/lib/python3/dist-packages/em.py  
+-- Using empy: /usr/lib/python3/dist-packages/em.py
+-- Using CATKIN_ENABLE_TESTING: ON
+-- Call enable_testing()
+-- Using CATKIN_TEST_RESULTS_DIR: /ws/build/test_results
+-- Forcing gtest/gmock from source, though one was otherwise available.
+-- Found gtest sources under '/usr/src/googletest': gtests will be built
+-- Found gmock sources under '/usr/src/googletest': gmock will be built
+-- Found PythonInterp: /usr/bin/python3 (found version "3.8.10") 
+-- Found Threads: TRUE  
+-- Using Python nosetests: /usr/bin/nosetests3
+-- catkin 0.8.12
+-- BUILD_SHARED_LIBS is on
+-- BUILD_SHARED_LIBS is on
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- ~~  traversing 2 packages in topological order:
+-- ~~  - livox_ros_driver
+-- ~~  - fast_lio
+-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+-- +++ processing catkin package: 'livox_ros_driver'
+-- ==> add_subdirectory(livox_ros_driver)
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- livox_ros_driver: 2 messages, 0 services
+-- +++ processing catkin package: 'fast_lio'
+-- ==> add_subdirectory(FAST_LIO)
+Current CPU archtecture: x86_64
+Processer number:  4
+core for MP: 2
+-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.8.so (found version "3.8.10") 
+-- Using these message generators: gencpp;geneus;genlisp;gennodejs;genpy
+-- Checking for module 'eigen3'
+--   Found eigen3, version 3.3.7
+-- Found Eigen: /usr/include/eigen3 (Required is at least version "3.1") 
+-- Eigen found (include: /usr/include/eigen3, version: 3.3.7)
+-- Found Boost: /usr/include (found suitable version "1.71.0", minimum required is "1.55.0") found components: system filesystem date_time iostreams regex 
+-- Checking for module 'flann'
+--   Found flann, version 1.9.1
+-- Found FLANN: /usr/lib/x86_64-linux-gnu/libflann_cpp.so  
+-- The imported target "vtkParseOGLExt" references the file
+   "/usr/bin/vtkParseOGLExt-7.1"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "vtkRenderingPythonTkWidgets" references the file
+   "/usr/lib/x86_64-linux-gnu/libvtkRenderingPythonTkWidgets.so"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "vtk" references the file
+   "/usr/bin/vtk"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- The imported target "pvtk" references the file
+   "/usr/bin/pvtk"
+but this file does not exist.  Possible reasons include:
+* The file was deleted, renamed, or moved to another location.
+* An install or uninstall procedure did not complete successfully.
+* The installation package was faulty and contained
+   "/usr/lib/cmake/vtk-7.1/VTKTargets.cmake"
+but not all the files it references.
+
+-- Checking for module 'libusb-1.0'
+--   Found libusb-1.0, version 1.0.23
+-- Found USB_10: /usr/lib/x86_64-linux-gnu/libusb-1.0.so  
+-- Found OpenNI: /usr/lib/libOpenNI.so  
+-- OpenNI found (include: /usr/include/ni, lib: /usr/lib/libOpenNI.so)
+-- Found OpenNI2: /usr/lib/libOpenNI2.so  
+-- OpenNI2 found (include: /usr/include/openni2, lib: /usr/lib/libOpenNI2.so)
+** WARNING ** io features related to pcap will be disabled
+** WARNING ** io features related to png will be disabled
+** WARNING ** io features related to libusb-1.0 will be disabled
+-- Found libusb-1.0: /usr/include  
+-- OpenNI found (include: /usr/include/ni, lib: /usr/lib/libOpenNI.so)
+-- OpenNI2 found (include: /usr/include/openni2, lib: /usr/lib/libOpenNI2.so)
+-- Found Qhull: optimized;/usr/lib/x86_64-linux-gnu/libqhull.so;debug;/usr/lib/x86_64-linux-gnu/libqhull.so  
+-- QHULL found (include: /usr/include, lib: optimized;/usr/lib/x86_64-linux-gnu/libqhull.so;debug;/usr/lib/x86_64-linux-gnu/libqhull.so)
+-- OpenNI found (include: /usr/include/ni, lib: /usr/lib/libOpenNI.so)
+-- looking for PCL_COMMON
+-- Found PCL_COMMON: /usr/lib/x86_64-linux-gnu/libpcl_common.so  
+-- looking for PCL_KDTREE
+-- Found PCL_KDTREE: /usr/lib/x86_64-linux-gnu/libpcl_kdtree.so  
+-- looking for PCL_OCTREE
+-- Found PCL_OCTREE: /usr/lib/x86_64-linux-gnu/libpcl_octree.so  
+-- looking for PCL_SEARCH
+-- Found PCL_SEARCH: /usr/lib/x86_64-linux-gnu/libpcl_search.so  
+-- looking for PCL_SAMPLE_CONSENSUS
+-- Found PCL_SAMPLE_CONSENSUS: /usr/lib/x86_64-linux-gnu/libpcl_sample_consensus.so  
+-- looking for PCL_FILTERS
+-- Found PCL_FILTERS: /usr/lib/x86_64-linux-gnu/libpcl_filters.so  
+-- looking for PCL_2D
+-- Found PCL_2D: /usr/include/pcl-1.10  
+-- looking for PCL_GEOMETRY
+-- Found PCL_GEOMETRY: /usr/include/pcl-1.10  
+-- looking for PCL_IO
+-- Found PCL_IO: /usr/lib/x86_64-linux-gnu/libpcl_io.so  
+-- looking for PCL_FEATURES
+-- Found PCL_FEATURES: /usr/lib/x86_64-linux-gnu/libpcl_features.so  
+-- looking for PCL_ML
+-- Found PCL_ML: /usr/lib/x86_64-linux-gnu/libpcl_ml.so  
+-- looking for PCL_SEGMENTATION
+-- Found PCL_SEGMENTATION: /usr/lib/x86_64-linux-gnu/libpcl_segmentation.so  
+-- looking for PCL_VISUALIZATION
+-- Found PCL_VISUALIZATION: /usr/lib/x86_64-linux-gnu/libpcl_visualization.so  
+-- looking for PCL_SURFACE
+-- Found PCL_SURFACE: /usr/lib/x86_64-linux-gnu/libpcl_surface.so  
+-- looking for PCL_REGISTRATION
+-- Found PCL_REGISTRATION: /usr/lib/x86_64-linux-gnu/libpcl_registration.so  
+-- looking for PCL_KEYPOINTS
+-- Found PCL_KEYPOINTS: /usr/lib/x86_64-linux-gnu/libpcl_keypoints.so  
+-- looking for PCL_TRACKING
+-- Found PCL_TRACKING: /usr/lib/x86_64-linux-gnu/libpcl_tracking.so  
+-- looking for PCL_RECOGNITION
+-- Found PCL_RECOGNITION: /usr/lib/x86_64-linux-gnu/libpcl_recognition.so  
+-- looking for PCL_STEREO
+-- Found PCL_STEREO: /usr/lib/x86_64-linux-gnu/libpcl_stereo.so  
+-- looking for PCL_APPS
+-- Found PCL_APPS: /usr/lib/x86_64-linux-gnu/libpcl_apps.so  
+-- looking for PCL_IN_HAND_SCANNER
+-- Found PCL_IN_HAND_SCANNER: /usr/include/pcl-1.10  
+-- looking for PCL_POINT_CLOUD_EDITOR
+-- Found PCL_POINT_CLOUD_EDITOR: /usr/include/pcl-1.10  
+-- looking for PCL_OUTOFCORE
+-- Found PCL_OUTOFCORE: /usr/lib/x86_64-linux-gnu/libpcl_outofcore.so  
+-- looking for PCL_PEOPLE
+-- Found PCL_PEOPLE: /usr/lib/x86_64-linux-gnu/libpcl_people.so  
+-- Found PCL: pcl_common;pcl_kdtree;pcl_octree;pcl_search;pcl_sample_consensus;pcl_filters;pcl_io;pcl_features;pcl_ml;pcl_segmentation;pcl_visualization;pcl_surface;pcl_registration;pcl_keypoints;pcl_tracking;pcl_recognition;pcl_stereo;pcl_apps;pcl_outofcore;pcl_people;/usr/lib/x86_64-linux-gnu/libboost_system.so;/usr/lib/x86_64-linux-gnu/libboost_filesystem.so;/usr/lib/x86_64-linux-gnu/libboost_date_time.so;/usr/lib/x86_64-linux-gnu/libboost_iostreams.so;/usr/lib/x86_64-linux-gnu/libboost_regex.so;optimized;/usr/lib/x86_64-linux-gnu/libqhull.so;debug;/usr/lib/x86_64-linux-gnu/libqhull.so;/usr/lib/libOpenNI.so;/usr/lib/libOpenNI2.so;vtkChartsCore;vtkCommonColor;vtkCommonCore;vtksys;vtkCommonDataModel;vtkCommonMath;vtkCommonMisc;vtkCommonSystem;vtkCommonTransforms;vtkCommonExecutionModel;vtkFiltersGeneral;vtkCommonComputationalGeometry;vtkFiltersCore;vtkInfovisCore;vtkFiltersExtraction;vtkFiltersStatistics;vtkImagingFourier;vtkImagingCore;vtkalglib;vtkRenderingContext2D;vtkRenderingCore;vtkFiltersGeometry;vtkFiltersSources;vtkRenderingFreeType;/usr/lib/x86_64-linux-gnu/libfreetype.so;/usr/lib/x86_64-linux-gnu/libz.so;vtkFiltersModeling;vtkImagingSources;vtkInteractionStyle;vtkInteractionWidgets;vtkFiltersHybrid;vtkImagingColor;vtkImagingGeneral;vtkImagingHybrid;vtkIOImage;vtkDICOMParser;vtkmetaio;/usr/lib/x86_64-linux-gnu/libjpeg.so;/usr/lib/x86_64-linux-gnu/libpng.so;/usr/lib/x86_64-linux-gnu/libtiff.so;vtkRenderingAnnotation;vtkRenderingVolume;vtkIOXML;vtkIOCore;vtkIOXMLParser;/usr/lib/x86_64-linux-gnu/libexpat.so;vtkIOGeometry;vtkIOLegacy;vtkIOPLY;vtkRenderingLOD;vtkViewsContext2D;vtkViewsCore;vtkRenderingContextOpenGL2;vtkRenderingOpenGL2;FLANN::FLANN (Required is at least version "1.8") 
+Eigen:/usr/include/eigen3
+-- fast_lio: 2 messages, 0 services
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /ws/build
+Scanning dependencies of target std_msgs_generate_messages_eus
+Scanning dependencies of target _livox_ros_driver_generate_messages_check_deps_CustomMsg
+[  0%] Built target std_msgs_generate_messages_eus
+Scanning dependencies of target _livox_ros_driver_generate_messages_check_deps_CustomPoint
+[  0%] Built target _livox_ros_driver_generate_messages_check_deps_CustomMsg
+Scanning dependencies of target std_msgs_generate_messages_py
+[  0%] Built target std_msgs_generate_messages_py
+[  0%] Built target _livox_ros_driver_generate_messages_check_deps_CustomPoint
+Scanning dependencies of target std_msgs_generate_messages_nodejs
+Scanning dependencies of target std_msgs_generate_messages_cpp
+[  0%] Built target std_msgs_generate_messages_nodejs
+[  0%] Built target std_msgs_generate_messages_cpp
+Scanning dependencies of target std_msgs_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_lisp
+Scanning dependencies of target geometry_msgs_generate_messages_cpp
+[  0%] Built target geometry_msgs_generate_messages_cpp
+Scanning dependencies of target _fast_lio_generate_messages_check_deps_Belief
+[  0%] Built target _fast_lio_generate_messages_check_deps_Belief
+Scanning dependencies of target _fast_lio_generate_messages_check_deps_Pose6D
+[  0%] Built target _fast_lio_generate_messages_check_deps_Pose6D
+Scanning dependencies of target geometry_msgs_generate_messages_py
+[  0%] Built target geometry_msgs_generate_messages_py
+Scanning dependencies of target geometry_msgs_generate_messages_nodejs
+[  0%] Built target geometry_msgs_generate_messages_nodejs
+Scanning dependencies of target geometry_msgs_generate_messages_lisp
+[  0%] Built target geometry_msgs_generate_messages_lisp
+Scanning dependencies of target geometry_msgs_generate_messages_eus
+[  0%] Built target geometry_msgs_generate_messages_eus
+Scanning dependencies of target livox_ros_driver_generate_messages_eus
+[  3%] Generating EusLisp code from livox_ros_driver/CustomPoint.msg
+[  7%] Generating EusLisp code from livox_ros_driver/CustomMsg.msg
+Scanning dependencies of target fastlio_mapping
+[ 10%] Generating EusLisp manifest code for livox_ros_driver
+[ 14%] Building CXX object FAST_LIO/CMakeFiles/fastlio_mapping.dir/src/laserMapping.cpp.o
+[ 14%] Built target livox_ros_driver_generate_messages_eus
+Scanning dependencies of target livox_ros_driver_generate_messages_py
+[ 17%] Generating Python from MSG livox_ros_driver/CustomPoint
+[ 21%] Generating Python from MSG livox_ros_driver/CustomMsg
+[ 25%] Generating Python msg __init__.py for livox_ros_driver
+[ 25%] Built target livox_ros_driver_generate_messages_py
+Scanning dependencies of target livox_ros_driver_generate_messages_nodejs
+[ 28%] Generating Javascript code from livox_ros_driver/CustomPoint.msg
+[ 32%] Generating Javascript code from livox_ros_driver/CustomMsg.msg
+[ 32%] Built target livox_ros_driver_generate_messages_nodejs
+Scanning dependencies of target livox_ros_driver_generate_messages_cpp
+[ 35%] Generating C++ code from livox_ros_driver/CustomPoint.msg
+[ 39%] Generating C++ code from livox_ros_driver/CustomMsg.msg
+[ 39%] Built target livox_ros_driver_generate_messages_cpp
+Scanning dependencies of target livox_ros_driver_generate_messages_lisp
+[ 42%] Generating Lisp code from livox_ros_driver/CustomPoint.msg
+[ 46%] Generating Lisp code from livox_ros_driver/CustomMsg.msg
+[ 46%] Built target livox_ros_driver_generate_messages_lisp
+Scanning dependencies of target fast_lio_generate_messages_cpp
+[ 50%] Generating C++ code from fast_lio/Pose6D.msg
+[ 53%] Generating C++ code from fast_lio/Belief.msg
+[ 53%] Built target fast_lio_generate_messages_cpp
+Scanning dependencies of target fast_lio_generate_messages_py
+[ 57%] Generating Python from MSG fast_lio/Pose6D
+[ 60%] Generating Python from MSG fast_lio/Belief
+[ 64%] Generating Python msg __init__.py for fast_lio
+[ 64%] Built target fast_lio_generate_messages_py
+Scanning dependencies of target fast_lio_generate_messages_nodejs
+[ 67%] Generating Javascript code from fast_lio/Pose6D.msg
+[ 71%] Generating Javascript code from fast_lio/Belief.msg
+[ 71%] Built target fast_lio_generate_messages_nodejs
+Scanning dependencies of target fast_lio_generate_messages_lisp
+[ 75%] Generating Lisp code from fast_lio/Pose6D.msg
+[ 78%] Generating Lisp code from fast_lio/Belief.msg
+[ 78%] Built target fast_lio_generate_messages_lisp
+Scanning dependencies of target fast_lio_generate_messages_eus
+[ 82%] Generating EusLisp code from fast_lio/Pose6D.msg
+[ 85%] Generating EusLisp code from fast_lio/Belief.msg
+[ 89%] Generating EusLisp manifest code for fast_lio
+[ 89%] Built target fast_lio_generate_messages_eus
+Scanning dependencies of target livox_ros_driver_generate_messages
+[ 89%] Built target livox_ros_driver_generate_messages
+Scanning dependencies of target fast_lio_generate_messages
+[ 89%] Built target fast_lio_generate_messages
+[ 92%] Building CXX object FAST_LIO/CMakeFiles/fastlio_mapping.dir/include/ikd-Tree/ikd_Tree.cpp.o
+[ 96%] Building CXX object FAST_LIO/CMakeFiles/fastlio_mapping.dir/src/preprocess.cpp.o
+In file included from /usr/include/boost/preprocessor/tuple/elem.hpp:23,
+                 from /usr/include/boost/preprocessor/arithmetic/add.hpp:21,
+                 from /usr/include/boost/mpl/aux_/preprocessor/def_params_tail.hpp:66,
+                 from /usr/include/boost/mpl/aux_/na_spec.hpp:28,
+                 from /usr/include/boost/mpl/next_prior.hpp:18,
+                 from /usr/include/boost/mpl/next.hpp:17,
+                 from /usr/include/boost/mpl/list/aux_/push_front.hpp:18,
+                 from /usr/include/boost/mpl/list/list0.hpp:19,
+                 from /usr/include/boost/mpl/list/list10.hpp:18,
+                 from /usr/include/boost/mpl/list/list20.hpp:18,
+                 from /usr/include/boost/mpl/list.hpp:36,
+                 from /usr/include/boost/math/policies/policy.hpp:9,
+                 from /usr/include/boost/math/policies/error_handling.hpp:21,
+                 from /usr/include/boost/math/special_functions/round.hpp:14,
+                 from /opt/ros/noetic/include/ros/time.h:58,
+                 from /opt/ros/noetic/include/ros/ros.h:38,
+                 from /ws/src/FAST_LIO/src/laserMapping.cpp:47:
+/ws/src/FAST_LIO/src/preprocess.h:71:6: warning: ‘using uint16_t = uint16_t’ is deprecated: use std::uint16_t instead of pcl::uint16_t [-Wdeprecated-declarations]
+   71 |     (uint16_t, ring, ring)
+      |      ^~~~~~~~
+In file included from /usr/include/pcl-1.10/pcl/point_types.h:42,
+                 from /ws/src/FAST_LIO/include/common_lib.h:6,
+                 from /ws/src/FAST_LIO/src/IMU_Processing.hpp:11,
+                 from /ws/src/FAST_LIO/src/laserMapping.cpp:50:
+/usr/include/pcl-1.10/pcl/pcl_macros.h:94:9: note: declared here
+   94 |   using uint16_t [[deprecated("use std::uint16_t instead of pcl::uint16_t")]] = std::uint16_t;
+      |         ^~~~~~~~
+In file included from /usr/include/boost/preprocessor/tuple/elem.hpp:23,
+                 from /usr/include/boost/preprocessor/arithmetic/add.hpp:21,
+                 from /usr/include/boost/mpl/aux_/preprocessor/def_params_tail.hpp:66,
+                 from /usr/include/boost/mpl/aux_/na_spec.hpp:28,
+                 from /usr/include/boost/mpl/next_prior.hpp:18,
+                 from /usr/include/boost/mpl/next.hpp:17,
+                 from /usr/include/boost/mpl/list/aux_/push_front.hpp:18,
+                 from /usr/include/boost/mpl/list/list0.hpp:19,
+                 from /usr/include/boost/mpl/list/list10.hpp:18,
+                 from /usr/include/boost/mpl/list/list20.hpp:18,
+                 from /usr/include/boost/mpl/list.hpp:36,
+                 from /usr/include/boost/math/policies/policy.hpp:9,
+                 from /usr/include/boost/math/policies/error_handling.hpp:21,
+                 from /usr/include/boost/math/special_functions/round.hpp:14,
+                 from /opt/ros/noetic/include/ros/time.h:58,
+                 from /opt/ros/noetic/include/ros/ros.h:38,
+                 from /ws/src/FAST_LIO/src/preprocess.h:5,
+                 from /ws/src/FAST_LIO/src/preprocess.cpp:1:
+/ws/src/FAST_LIO/src/preprocess.h:71:6: warning: ‘using uint16_t = uint16_t’ is deprecated: use std::uint16_t instead of pcl::uint16_t [-Wdeprecated-declarations]
+   71 |     (uint16_t, ring, ring)
+      |      ^~~~~~~~
+In file included from /usr/include/pcl-1.10/pcl/PCLPointField.h:10,
+                 from /usr/include/pcl-1.10/pcl/conversions.h:46,
+                 from /opt/ros/noetic/include/pcl_conversions/pcl_conversions.h:44,
+                 from /ws/src/FAST_LIO/src/preprocess.h:6,
+                 from /ws/src/FAST_LIO/src/preprocess.cpp:1:
+/usr/include/pcl-1.10/pcl/pcl_macros.h:94:9: note: declared here
+   94 |   using uint16_t [[deprecated("use std::uint16_t instead of pcl::uint16_t")]] = std::uint16_t;
+      |         ^~~~~~~~
+[100%] Linking CXX executable /ws/devel/lib/fast_lio/fastlio_mapping
+[100%] Built target fastlio_mapping
+Base path: /ws
+Source space: /ws/src
+Build space: /ws/build
+Devel space: /ws/devel
+Install space: /ws/install
+Creating symlink "/ws/src/CMakeLists.txt" pointing to "/opt/ros/noetic/share/catkin/cmake/toplevel.cmake"
+####
+#### Running command: "cmake /ws/src -DCATKIN_DEVEL_PREFIX=/ws/devel -DCMAKE_INSTALL_PREFIX=/ws/install -G Unix Makefiles" in "/ws/build"
+####
+####
+#### Running command: "make -j2" in "/ws/build"
+####
+BUILD_OK binary_bytes=78827128 binary_sha256=5708bf852b08e413f6210c4229029257ee786acdc5397abea09d40eb728334d4 ldd_missing=0
+SMOKE_BAG_OK scans=150 imu=6036 cutoff_t=1710755148.097188 out=/work/smoke/input.bag
+[test_off_183183] finished streaming bag: sent_scans=150 imu=6036; draining...
+[test_off_183183] node exited rc=0 wall_replay_s=9.79 state={'belief': 147, 'odom': 147, 'ack': 150, 'last_ack_seq': 149, 'last_ack_wall': 27409.848882842}
+[test_off_183183] DONE paired=147 square=147 wall=9.79s
+WARNING: Could not change permissions for folder [/tmp/ros_log], make sure that the parent folder has correct permissions.
+docker_rc=0 inspect=0 false 2027-01-02T13:06:49.3246694Z 2027-01-02T13:07:03.081515464Z
+[test_on_183183] finished streaming bag: sent_scans=150 imu=6036; draining...
+[test_on_183183] node exited rc=0 wall_replay_s=8.11 state={'belief': 147, 'odom': 147, 'ack': 150, 'last_ack_seq': 149, 'last_ack_wall': 27421.383416865}
+[test_on_183183] DONE paired=147 square=147 wall=8.11s
+WARNING: Could not change permissions for folder [/tmp/ros_log], make sure that the parent folder has correct permissions.
+docker_rc=0 inspect=0 false 2027-01-02T13:07:03.776679485Z 2027-01-02T13:07:14.748329971Z
+{
+  "mode": "smoke",
+  "snapshot_sha": "f25467410ed81b4a7e28c85ca519b38b24fdbb1c2cc7b53613f75cf6993bbe29",
+  "lineage_sha": "2cd781fe7010f5dd7f4a1c85d09fcb0aa60a844c56ccc0c8822a6c509814d05f",
+  "initial_build": 2254,
+  "snapshots": 147,
+  "probe_frames": 0,
+  "keys": 53852,
+  "collisions": 0,
+  "all": {
+    "n": 295975,
+    "neighbor_refs": 1479875,
+    "unknown": 0,
+    "ambiguous": 0,
+    "initial": 63186,
+    "unique_rows": 295975,
+    "duplicate_point_rows": 0,
+    "eligible_rows": 261143,
+    "selected": 0,
+    "sources_1": 332,
+    "sources_2": 2958,
+    "sources_3": 12073,
+    "sources_4": 54944,
+    "sources_5": 190836,
+    "offered_2": 50255,
+    "offered_3": 1343,
+    "max_plane_m": 0.09999809872293497,
+    "frames": 147
+  }
+}
+[v050_183183] sent_scans=500 ack=497 belief=494 imu=19944 elapsed=23.5s
+[v050_183183] sent_scans=1000 ack=997 belief=994 imu=39907 elapsed=44.4s
+[v050_183183] sent_scans=1500 ack=1497 belief=1494 imu=59865 elapsed=64.9s
+[v050_183183] sent_scans=2000 ack=1997 belief=1994 imu=79824 elapsed=84.8s
+[v050_183183] sent_scans=2500 ack=2497 belief=2494 imu=99777 elapsed=100.1s
+[v050_183183] sent_scans=3000 ack=2997 belief=2994 imu=119731 elapsed=117.4s
+[v050_183183] finished streaming bag: sent_scans=3123 imu=124651; draining...
+[v050_183183] node exited rc=0 wall_replay_s=124.77 state={'belief': 3120, 'odom': 3120, 'ack': 3123, 'last_ack_seq': 3122, 'last_ack_wall': 27552.724372678}
+[v050_183183] DONE paired=3120 square=3120 wall=124.77s
+WARNING: Could not change permissions for folder [/tmp/ros_log], make sure that the parent folder has correct permissions.
+docker_rc=0 inspect=0 false 2027-01-02T13:07:18.621550737Z 2027-01-02T13:09:27.559192052Z
+traj.SQUARE 4c046ec11a4ce88e2dba155090cf7592d42afb8e612cfde07ef9b02464f2e2bd
+belief_odom.csv cfa959a33ef3c8e798aa1072eabc33fbabe396ccf8892aa73d20c242b5b2f776
+FULL_CHAIN_OK
+{
+  "mode": "full",
+  "snapshot_sha": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+  "lineage_sha": "30cab8a5fc1cf2ec7a017d2d6ee8f958b19673a9f3e54231ba2082ec1e3d02f5",
+  "initial_build": 2254,
+  "snapshots": 3120,
+  "probe_frames": 240,
+  "keys": 225645,
+  "collisions": 0,
+  "all": {
+    "n": 4335449,
+    "neighbor_refs": 21677245,
+    "unknown": 0,
+    "ambiguous": 0,
+    "initial": 127274,
+    "unique_rows": 4335449,
+    "duplicate_point_rows": 0,
+    "eligible_rows": 4245803,
+    "selected": 240,
+    "sources_1": 504,
+    "sources_2": 5045,
+    "sources_3": 25991,
+    "sources_4": 273299,
+    "sources_5": 3940964,
+    "offered_2": 210637,
+    "offered_3": 12754,
+    "max_plane_m": 0.10000416185959504,
+    "frames": 3120
+  },
+  "after65": {
+    "n": 3154590,
+    "neighbor_refs": 15772950,
+    "unknown": 0,
+    "ambiguous": 0,
+    "initial": 58152,
+    "unique_rows": 3154590,
+    "duplicate_point_rows": 0,
+    "eligible_rows": 3104945,
+    "selected": 240,
+    "sources_1": 170,
+    "sources_2": 1855,
+    "sources_3": 10815,
+    "sources_4": 153256,
+    "sources_5": 2938849,
+    "offered_2": 107095,
+    "offered_3": 8556,
+    "max_plane_m": 0.10000416185959504,
+    "frames": 2473
+  }
+}
+[
+  {
+    "block": "early",
+    "residual": "pre",
+    "frames": 120,
+    "observed": 3.4824877137248422,
+    "null": 0.7376160356768944,
+    "null_p05": -0.6498603969230231,
+    "null_p95": 2.15540566421842,
+    "excess": 2.744871678047948
+  },
+  {
+    "block": "early",
+    "residual": "post",
+    "frames": 120,
+    "observed": 3.5511704851637607,
+    "null": 0.8628735823060867,
+    "null_p05": -0.415551904915199,
+    "null_p95": 2.429447816470152,
+    "excess": 2.688296902857674
+  },
+  {
+    "block": "late",
+    "residual": "pre",
+    "frames": 120,
+    "observed": 5.526180635522069,
+    "null": 0.8927320236324905,
+    "null_p05": 0.10986400302704291,
+    "null_p95": 1.6470567503924978,
+    "excess": 4.633448611889579
+  },
+  {
+    "block": "late",
+    "residual": "post",
+    "frames": 120,
+    "observed": 5.436788405905427,
+    "null": 1.0179790495835033,
+    "null_p05": 0.33229686025193966,
+    "null_p95": 1.8492139567773853,
+    "excess": 4.4188093563219235
+  },
+  {
+    "block": "all",
+    "residual": "pre",
+    "frames": 240,
+    "observed": 4.504334174623456,
+    "null": 0.8151740296546924,
+    "null_p05": -0.046136338223229406,
+    "null_p95": 1.7411369691681469,
+    "excess": 3.689160144968764
+  },
+  {
+    "block": "all",
+    "residual": "post",
+    "frames": 240,
+    "observed": 4.493979445534594,
+    "null": 0.940426315944795,
+    "null_p05": 0.1080169817126248,
+    "null_p95": 1.8320527488795995,
+    "excess": 3.5535531295897984
+  }
+]

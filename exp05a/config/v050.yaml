@@ -1,0 +1,62 @@
+# exp02b1 适配后的 FAST-LIO2 默认基线配置
+# 说明：本文件为本次 exp02b1 回放实验显式编制的默认基线配置（非 Oxford Spires 历史启动 YAML）。
+# 仅适配话题名、Hesai QT64 解码枚举（lidar_type=5）与经 exp02b0 核验的官方 T_IL 外参；
+# 其余滤波噪声、体素尺寸、降采样与迭代参数均沿用锁定版 FAST_LIO (7cc4175) 上游默认。
+
+common:
+  lid_topic: "/hesai/pandar"               # 实测自 raw rosbag (3,123 msgs, 10.01 Hz)
+  imu_topic: "/alphasense_driver_ros/imu"  # 实测自 raw rosbag (124,651 msgs, 399.52 Hz, m/s^2, rad/s)
+  time_sync_en: false                      # 硬件/驱动时间已同步，关闭在线软同步
+  time_offset_lidar_to_imu: 0.0            # 上游默认 0.0；未作额外时间偏置拟合
+
+preprocess:
+  lidar_type: 5                            # 新增显式枚举 HESAI_QT64=5（禁止误用 OUST64=3 或 VELO16=2）
+  scan_line: 64                            # 实测 bag ring 范围 0..63
+  scan_rate: 10                            # 标称/实测 10 Hz
+  timestamp_unit: 0                        # 0=SEC；hesai_handler 直接读取 FLOAT64 绝对秒并减去 header.stamp 后转 ms
+  blind: 0.5                               # 沿用 upstream mid360.yaml 默认 0.5 m（适配近距手持背包场景，实测 p5=1.37-2.56 m）
+
+mapping:
+  acc_cov: 0.1                             # upstream 默认（velodyne/ouster64/avia/mid360 一致）
+  gyr_cov: 0.1                             # upstream 默认
+  b_acc_cov: 0.0001                        # upstream 默认
+  b_gyr_cov: 0.0001                        # upstream 默认
+  fov_degree: 360                          # Hesai QT64 为 360 度旋转激光雷达（与 mid360.yaml 一致）
+  det_range: 100.0                         # upstream velodyne.yaml / mid360.yaml 默认（实测序列最大距离 42.1 m）
+  extrinsic_est_en: false                  # 冻结外参，关闭在线外参估计
+  # T_IL (maps LiDAR frame L -> IMU frame I), verbatim from inputs/frames.json (derived from sensor.yaml cam_front).
+  # Rotation row-major. DO NOT substitute historical imu_to_lidar.json (which is T_LI = inv(T_IL)).
+  extrinsic_T:
+    - -0.0006517086833720872
+    - -0.015510342560109075
+    - 0.08463265780318902
+  extrinsic_R:
+    - -0.016638045748656103
+    - -0.9998601056363499
+    - 0.001715980924334803
+    - 0.9998552572581155
+    - -0.016631813594098228
+    - 0.003584314422412181
+    - -0.0035552731221624102
+    - 0.0017753685358884407
+    - 0.999992104018621
+
+# Top-level launch parameters (matching upstream mapping_velodyne.launch / mapping_ouster64.launch defaults)
+feature_extract_enable: false              # upstream launch 默认 0
+point_filter_num: 4                        # upstream mapping_velodyne.launch / mapping_ouster64.launch 默认 4
+max_iteration: 3                           # upstream launch 默认 3（esekf 循环 i=-1..2，最多 4 次）
+filter_size_surf: 0.5                      # upstream launch 默认 0.5 m
+filter_size_map: 0.5                       # upstream launch 默认 0.5 m
+cube_side_length: 1000.0                   # upstream launch 默认 1000.0 m
+runtime_pos_log_enable: false              # 关闭旧数组日志，改由 telemetry CSV 逐帧记录
+
+publish:
+  path_en: false
+  scan_publish_en: false                   # 仅关闭点云可视化发布，不影响状态估计与 /Belief、/Odometry
+  dense_publish_en: false
+  scan_bodyframe_pub_en: false
+  gauge_freedom: "position_orientation"    # belief-publisher.patch 默认
+
+pcd_save:
+  pcd_save_en: false                       # 关闭大点云落盘，避免内存与磁盘膨胀
+  interval: -1

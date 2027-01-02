@@ -1,0 +1,25 @@
+=== MAIN CHAIN ===
+smoke identical: sq=True bo=True
+full match exp04a: sq=True bo=True snap=True
+non_timing_telemetry_diffs={}
+map_diffs={'map_size_before': {'count': 3115, 'first': [7, '4163', '4167']}, 'map_size_after': {'count': 3116, 'first': [6, '4163', '4167']}}
+lineage size=332314204 B (332.3 MB) sha=30cab8a5fc1cf2ec...
+=== LINEAGE VENN ===
+  all_3120_frames: rows=4335449 uniq=1.0000 elig=4245803(0.9793) A=0 B=89646 C=0 mean_src=4.919 med_src=5 src1..5=[504, 5045, 25991, 273299, 3940964]
+  after65_2473_frames: rows=3154590 uniq=1.0000 elig=3104945(0.9843) A=0 B=49645 C=0 mean_src=4.942 med_src=5 src1..5=[170, 1855, 10815, 153256, 2938849]
+  probe_240_frames: rows=305744 uniq=1.0000 elig=300753(0.9837) A=0 B=4991 C=0 mean_src=4.940 med_src=5 src1..5=[19, 202, 1114, 15175, 284243]
+=== PROBE AUDIT ===
+probe_inputs.zip: 13615297 B (12.98 MiB) sha=3e90bf497336a3ff...
+counts: {'total_selected': 240, 'with_pairs': 240, 'missing_pairs_zero': 0, 'missing_pair_seqs': [], 'no_comparison_group': 0, 'switch_eq_0': 0}
+  pairs: mean=3041.8833 p5=1059.7000 p50=2590.0000 p95=5295.2000 max=6380.0000
+  shared: mean=0.0774 p5=0.0226 p50=0.0554 p95=0.2102 max=0.4470
+  moved: mean=0.7599 p5=0.7152 p50=0.7612 p95=0.8209 max=0.8338
+  switch: mean=0.1045 p5=0.0393 p50=0.0880 p95=0.2317 max=0.3284
+  [pre] pos_blocks=21 neg_blocks=3 ([0, 6, 10]) miss=[]
+    early: frames=120 obs=+3.4825 null=+0.7376 [-0.6499,+2.1554] excess=+2.7449
+    late : frames=120 obs=+5.5262 null=+0.8927 [+0.1099,+1.6471] excess=+4.6334
+    all  : frames=240 obs=+4.5043 null=+0.8152 [-0.0461,+1.7411] excess=+3.6892
+  [post] pos_blocks=22 neg_blocks=2 ([6, 10]) miss=[]
+    early: frames=120 obs=+3.5512 null=+0.8629 [-0.4156,+2.4294] excess=+2.6883
+    late : frames=120 obs=+5.4368 null=+1.0180 [+0.3323,+1.8492] excess=+4.4188
+    all  : frames=240 obs=+4.4940 null=+0.9404 [+0.1080,+1.8321] excess=+3.5536
