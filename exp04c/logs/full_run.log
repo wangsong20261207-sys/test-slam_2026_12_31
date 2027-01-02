@@ -1,0 +1,3 @@
+canonical_cache 4101-4105 2473 24730
+25 {'Q': np.float64(1.624165), 'T_cross_norm': 0.30013, 'R_cross_norm': -0.989732, 'nominal_cross_norm': -0.689602, 'example_8_1_1_cross': 1.411305}
+50 {'Q': np.float64(1.583138), 'T_cross_norm': 0.164016, 'R_cross_norm': -1.18369, 'nominal_cross_norm': -1.019674, 'example_8_1_1_cross': 0.128438}

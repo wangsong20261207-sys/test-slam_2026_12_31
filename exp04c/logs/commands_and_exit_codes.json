@@ -1,0 +1,64 @@
+{
+  "experiment": "exp04c",
+  "base_commit": "e70afee6ddb032ca59ec659df39e4469c8853b2e",
+  "python_flags": "-B (assertions enabled; never -O)",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "placeholder_env_vars": {
+    "WORK_DIR": "<EXP04C_WORK>",
+    "VENV_PY": "<REPO>/Gemini_Ubuntu_01/.venv/bin/python",
+    "SNAPSHOT_BIN": "<EXP04A_WORK>/runs/v050_full/first_lin_snapshots.bin"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "name": "verify_input_bundle_sha256",
+      "command": "env -C \"${WORK_DIR}\" sha256sum -c SHA256SUMS",
+      "exit_code": 0,
+      "summary": "12/12 files in Gemini_Ubuntu_04C_prior.zip matched SHA256SUMS"
+    },
+    {
+      "step": 2,
+      "name": "verify_snapshot_cache_and_run_split_prior",
+      "command": "env WORK_DIR=\"${WORK_DIR}\" VENV_PY=\"${VENV_PY}\" SNAPSHOT_BIN=\"${SNAPSHOT_BIN}\" bash \"${WORK_DIR}/run_split_prior.sh\"",
+      "exit_code": 0,
+      "summary": "Verified cached first_lin_snapshots.bin (470999064 B, 401bec72...); ran unmodified split_prior.py for check8 (80 rows), check8_extra (2048 rows, seeds 8101-8228), and full (24730 rows, 2473 frames)",
+      "logs": [
+        "logs/snapshot_cache_verify.log",
+        "logs/check8_run.log",
+        "logs/check8_extra_run.log",
+        "logs/full_run.log"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "run_reconciliation_11models_stability_synthetic_and_figures",
+      "command": "env WORK_DIR=\"${WORK_DIR}\" VENV_PY=\"${VENV_PY}\" bash \"${WORK_DIR}/analyze.sh\"",
+      "exit_code": 0,
+      "summary": "Reconciled 24730 rows & 5 exp04b models; fitted/evaluated all 11 fixed-gain models (train [65,185) s, holdout [185,305) s, tail [305,312.008] s) with complete 2-pass 12-block improvement counts, swapped split & 12-fold LOO stability, 4-regime rank-3 synthetic controls (8 real H x 8000 MC), and 4 PNG+PDF figures",
+      "logs": [
+        "logs/analyze_exp04c.log",
+        "logs/plot_exp04c.log"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "regenerate_figures_after_layout_polish",
+      "command": "env -C \"${WORK_DIR}\" \"${VENV_PY}\" -B \"${WORK_DIR}/plot_exp04c.py\" --eval-dir \"${WORK_DIR}/work_eval\" --fig-dir \"${WORK_DIR}/figures\"",
+      "exit_code": 0,
+      "summary": "Fixed fig01 top-left legend headroom, fig03 alpha legend placement, b18 annotation offset, and unfilled marker edgecolor warning; re-verified all PNGs visually",
+      "logs": [
+        "logs/plot_exp04c.log"
+      ]
+    }
+  ],
+  "notes": [
+    "No FAST-LIO2 replay or Docker rebuild was required; no filter formulas, gains, or parameters were modified.",
+    "Unmodified moments.py SHA-256: efcfca573e28a681479f393a01489fab3556a963d11d65f539de48700bf0173a",
+    "Unmodified split_prior.py SHA-256: 43973214a1e28d6fad1ceb4121e15fdafecb895522c20758ae163a26e5a92ca5",
+    "Code bug fix & negative results/boundary hits are documented in logs/first_failures_and_fixes.md."
+  ]
+}

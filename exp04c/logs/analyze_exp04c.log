@@ -1,0 +1,41 @@
+RECON_OK rows=24730 max_t_diff=2.38e-07 max_TR_rel=7.09e-16 max_TRrev_rel=8.34e-16 max_vms_diff=8.88e-16 max_vmb_diff=1.78e-15
+
+=== PRIOR SPLIT POOLED CROSS NORMS (full 2473 x 5) ===
+  25%: Q=1.62417 obs_c=+0.94570 nom_c=-0.68960 | FWD: T_c=+0.30013 R_c=-0.98973 pat=T+_R- thr=3.2976816091954357 | REV: T_c=+0.29950 R_c=-0.98911 pat=Trev+_Rrev- thrT/R=3.30248145222107 thrR/T=None
+  50%: Q=1.58314 obs_c=+0.48153 nom_c=-1.01967 | FWD: T_c=+0.16402 R_c=-1.18369 pat=T+_R- thr=7.216919979376271 | REV: T_c=+0.16340 R_c=-1.18308 pat=Trev+_Rrev- thrT/R=7.240277366423954 thrR/T=None
+
+=== BLOCK SIGN COUNTS (full 24 blocks) ===
+  25%: {'fwd_patterns': {'T+_R-': 24, 'T-_R+': 0, 'T+_R+': 0, 'T-_R-': 0}, 'rev_patterns': {'Trev+_Rrev-': 24, 'Trev-_Rrev+': 0, 'Trev+_Rrev+': 0, 'Trev-_Rrev-': 0}, 'n_obs_cross_pos': 24, 'n_diag_excess_neg': 13, 'n_T_cross_pos': 24, 'n_R_cross_neg': 24, 'n_T_cross_rev_pos': 24, 'n_R_cross_rev_neg': 24}
+  50%: {'fwd_patterns': {'T+_R-': 24, 'T-_R+': 0, 'T+_R+': 0, 'T-_R-': 0}, 'rev_patterns': {'Trev+_Rrev-': 24, 'Trev-_Rrev+': 0, 'Trev+_Rrev+': 0, 'Trev-_Rrev-': 0}, 'n_obs_cross_pos': 24, 'n_diag_excess_neg': 13, 'n_T_cross_pos': 24, 'n_R_cross_neg': 24, 'n_T_cross_rev_pos': 24, 'n_R_cross_rev_neg': 24}
+
+=== ALL 11 MODELS (Train [65,185), Holdout [185,305), Tail [305,312]) ===
+  nominal_1_1_1         (1.000,1.000,1.000) ols=(1.00,1.00,1.00) bnd=0 cond=   n/a | HO comb=1.32258 mae(t/d/c)=1.681/0.143/1.572 bias(c)=-1.572 posC=0/24 impNom(c/t/d/x/3)=0/0/0/0/0 impSep=2/0 | TAIL comb=1.213
+  common_c_c_c          (1.210,1.210,1.210) ols=(1.21,1.21,1.21) bnd=0 cond=  1.00 | HO comb=1.20226 mae(t/d/c)=1.471/0.251/1.691 bias(c)=-1.691 posC=0/24 impNom(c/t/d/x/3)=12/12/4/0/0 impSep=2/0 | TAIL comb=1.042
+  noise_only_1_1_b      (1.000,1.000,1.867) ols=(1.00,1.00,1.87) bnd=0 cond=  1.00 | HO comb=1.00822 mae(t/d/c)=1.031/0.552/1.572 bias(c)=-1.572 posC=0/24 impNom(c/t/d/x/3)=11/12/1/0/0 impSep=3/0 | TAIL comb=0.758
+  prior_only_a_a_1      (1.074,1.074,1.000) ols=(1.07,1.07,1.00) bnd=0 cond=  1.00 | HO comb=1.31021 mae(t/d/c)=1.663/0.141/1.614 bias(c)=-1.614 posC=0/24 impNom(c/t/d/x/3)=12/12/8/0/0 impSep=2/0 | TAIL comb=1.191
+  separate_a_a_b        (0.000,0.000,2.903) ols=(-0.37,-0.37,3.28) bnd=1 cond=  3.19 | HO comb=0.80329 mae(t/d/c)=0.707/0.537/1.005 bias(c)=-1.005 posC=0/24 impNom(c/t/d/x/3)=10/11/0/12/0 impSep=0/0 | TAIL comb=0.348
+  fwd_alpha_1_beta      (6.807,1.000,0.994) ols=(6.81,1.00,0.99) bnd=0 cond=  6.12 | HO comb=0.62400 mae(t/d/c)=0.680/0.138/0.679 bias(c)=-0.212 posC=22/24 impNom(c/t/d/x/3)=11/11/8/11/8 impSep=12/7 | TAIL comb=0.441
+  fwd_1_gamma_beta      (1.000,0.000,2.753) ols=(1.00,-0.17,2.91) bnd=1 cond=  2.49 | HO comb=0.71706 mae(t/d/c)=0.661/0.426/0.785 bias(c)=-0.771 posC=24/24 impNom(c/t/d/x/3)=10/11/2/12/2 impSep=12/9 | TAIL comb=0.265
+  fwd_alpha_gamma_beta  (2.491,0.067,2.469) ols=(2.49,0.07,2.47) bnd=0 cond= 18.78 | HO comb=0.62354 mae(t/d/c)=0.617/0.278/0.587 bias(c)=-0.475 posC=24/24 impNom(c/t/d/x/3)=10/11/3/12/3 impSep=11/8 | TAIL comb=0.239
+  rev_alpha_1_beta      (6.819,1.000,0.991) ols=(6.82,1.00,0.99) bnd=0 cond=  6.14 | HO comb=0.62447 mae(t/d/c)=0.681/0.138/0.681 bias(c)=-0.212 posC=22/24 impNom(c/t/d/x/3)=11/11/8/11/8 impSep=12/7 | TAIL comb=0.441
+  rev_1_gamma_beta      (1.000,0.000,2.752) ols=(1.00,-0.17,2.91) bnd=1 cond=  2.49 | HO comb=0.71720 mae(t/d/c)=0.661/0.426/0.785 bias(c)=-0.772 posC=24/24 impNom(c/t/d/x/3)=10/11/2/12/2 impSep=12/9 | TAIL comb=0.265
+  rev_alpha_gamma_beta  (2.489,0.065,2.471) ols=(2.49,0.07,2.47) bnd=0 cond= 18.79 | HO comb=0.62373 mae(t/d/c)=0.617/0.278/0.587 bias(c)=-0.476 posC=24/24 impNom(c/t/d/x/3)=10/11/3/12/3 impSep=11/8 | TAIL comb=0.238
+
+=== SWAPPED SPLIT (Train [185,305) -> Eval [65,185)) ===
+  nominal_1_1_1         (1.000,1.000,1.000) bnd=0 | EV comb=1.09634 mae(t/d/c)=1.478/0.168/1.621
+  common_c_c_c          (1.513,1.513,1.513) bnd=0 | EV comb=1.15520 mae(t/d/c)=0.966/1.231/2.197
+  noise_only_1_1_b      (1.000,1.000,2.155) bnd=0 | EV comb=0.89834 mae(t/d/c)=0.595/1.026/1.621
+  prior_only_a_a_1      (1.592,1.592,1.000) bnd=0 | EV comb=1.20665 mae(t/d/c)=1.339/0.946/2.286
+  separate_a_a_b        (0.000,0.000,2.833) bnd=1 | EV comb=0.42505 mae(t/d/c)=0.350/0.247/0.498
+  fwd_alpha_1_beta      (7.072,1.000,1.230) bnd=0 | EV comb=0.49787 mae(t/d/c)=0.489/0.338/0.545
+  fwd_1_gamma_beta      (1.000,0.000,2.680) bnd=1 | EV comb=0.35404 mae(t/d/c)=0.272/0.172/0.294
+  fwd_alpha_gamma_beta  (5.271,0.332,1.855) bnd=0 | EV comb=0.38429 mae(t/d/c)=0.403/0.160/0.448
+  rev_alpha_1_beta      (7.082,1.000,1.227) bnd=0 | EV comb=0.49865 mae(t/d/c)=0.490/0.339/0.546
+  rev_1_gamma_beta      (1.000,0.000,2.680) bnd=1 | EV comb=0.35424 mae(t/d/c)=0.272/0.172/0.295
+  rev_alpha_gamma_beta  (5.271,0.328,1.856) bnd=0 | EV comb=0.38466 mae(t/d/c)=0.403/0.162/0.450
+
+=== SYNTHETIC 4 REGIMES (8 frames x 8000 MC) ===
+  ideal_1_1_1      cond32=13.45 nnls=(1.023,1.011,0.991) | 25% err(o/d/cM)=-0.0004/+0.0015/-0.0029 | 50% err=-0.0017/+0.0035/-0.0084
+  trans_amp_8_1_1  cond32=13.45 nnls=(8.042,1.005,0.988) | 25% err(o/d/cM)=+0.0013/-0.0034/+0.0097 | 50% err=-0.0013/+0.0000/-0.0030
+  rot_amp_1_3_1    cond32=13.45 nnls=(0.969,2.982,1.010) | 25% err(o/d/cM)=-0.0007/-0.0064/+0.0223 | 50% err=+0.0027/-0.0005/+0.0048
+  noise_amp_1_1_3  cond32=13.45 nnls=(1.089,1.013,2.986) | 25% err(o/d/cM)=+0.0091/+0.0004/+0.0208 | 50% err=+0.0006/+0.0015/-0.0036

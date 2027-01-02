@@ -1,0 +1,10 @@
+{
+  "cache_hit": true,
+  "replay_required": false,
+  "filename": "first_lin_snapshots.bin",
+  "bytes": 470999064,
+  "sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+  "expected_bytes": 470999064,
+  "expected_sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+  "matches_exp04a_manifest": true
+}

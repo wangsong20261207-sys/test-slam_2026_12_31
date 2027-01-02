@@ -1,0 +1,70 @@
+{
+  "experiment": "exp04c",
+  "base_repo": "https://github.com/wangsong20261207-sys/test-slam_2026_12_31",
+  "base_branch": "exp04b",
+  "base_commit": "e70afee6ddb032ca59ec659df39e4469c8853b2e",
+  "target_branch": "exp04c",
+  "input_bundle": {
+    "filename": "Gemini_Ubuntu_04C_prior.zip",
+    "bytes": 7667715,
+    "sha256": "9a3b1dfd3777d7ef4941bbd5b048c0f759f4e53c1c4a08faba3ad841fc3b5f79",
+    "sha256sums_verified": "12/12 PASS"
+  },
+  "cached_binary_snapshot": {
+    "filename": "first_lin_snapshots.bin",
+    "logical_path": "<EXP04A_WORK>/runs/v050_full/first_lin_snapshots.bin",
+    "origin": "exp04a v050_full replay (reused after SHA-256 verification; NOT committed)",
+    "bytes": 470999064,
+    "sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+    "matches_exp04a_manifest": true,
+    "replay_required": false,
+    "total_snapshot_records": 3120,
+    "evaluated_records_after_65s": 2473
+  },
+  "upstream_sequence": {
+    "dataset": "Oxford Spires Dataset (CC BY-NC-SA 4.0)",
+    "sequence": "2024-03-18-christ-church-03",
+    "note": "No raw bag downloaded or replayed in exp04c; inherited via verified exp04a first_lin_snapshots.bin"
+  },
+  "bundle_inputs_sha256": {
+    "moments.py": "efcfca573e28a681479f393a01489fab3556a963d11d65f539de48700bf0173a",
+    "split_prior.py": "43973214a1e28d6fad1ceb4121e15fdafecb895522c20758ae163a26e5a92ca5",
+    "inputs/frames.json": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66",
+    "inputs/sample_snapshots.npz": "1fbb2ffbc64a02a34c56c7a751996edbc6ca6ad98506e716704449a0762bfdfc",
+    "inputs/full_moments.csv.gz": "24b2589b403d43fe799d7a30c40894b6d4ee39717fcfcdad4df2f34e069ae136",
+    "inputs/per_frame_summary.csv.gz": "21090f54ed5acb322e8d80c57ce540ba2155b86433b2ef7248aebf1b26ff603f",
+    "inputs/variance_models_summary.csv": "59cc967d7c1668422a445ab6b89232fe750c2e75fccc78ed35a959622f9b3047",
+    "inputs/variance_models_blocks_eval.csv": "32ff31310ac44cbdf380aba4bc2a5b9c1e0ca2a1afad2baf5842a087231e9d3b",
+    "inputs/DATA_LICENSE.md": "4a965d8a409bb683972165d4efd4cfa0619948dcc8a06d531b7447deb0d96c92",
+    "recovery/Gemini_Ubuntu_04B_moments.zip (excluded from repo/ZIP)": "0bbe4d559585d418d2ecd21ef0a208cf09e71aec06f95ebab20623853371d16d"
+  },
+  "staged_gzip_outputs": {
+    "check8_split.csv.gz": {
+      "gz_bytes": 11019,
+      "gz_sha256": "003212ddacea8b8fa5d0206cdc1ee29f25b43c46a7ed5e15c27ef646dd516508",
+      "uncompressed_bytes": 26500,
+      "uncompressed_sha256": "f8df07f74f48b034c68171ea9cdbe72ff788183077be90dbe1793546dfc21392",
+      "data_rows": 80
+    },
+    "check8_extra_split.csv.gz": {
+      "gz_bytes": 258191,
+      "gz_sha256": "84b70ccdaa8a12cff160543ed32138b4b8e9df1bb7b475d1017458934e308f65",
+      "uncompressed_bytes": 675235,
+      "uncompressed_sha256": "5188d122e878e1a8eee95661a638553bf6d8e72040f1942b9c55c0643340b27f",
+      "data_rows": 2048
+    },
+    "full_split.csv.gz": {
+      "gz_bytes": 3154671,
+      "gz_sha256": "b2f2260fe3994f888727a4209d719ef384c1268eabe3493b1887081a9f19b52b",
+      "uncompressed_bytes": 8154893,
+      "uncompressed_sha256": "97e6f8523b669c551b48d2beace39772069892a64f2f56aada96c6abed88685a",
+      "data_rows": 24730
+    }
+  },
+  "excluded_from_git_and_zip": [
+    "first_lin_snapshots.bin (470,999,064 B)",
+    "recovery/Gemini_Ubuntu_04B_moments.zip (4,387,907 B)",
+    "inputs/sample_snapshots.npz, inputs/full_moments.csv.gz, inputs/per_frame_summary.csv.gz, inputs/variance_models_*.csv (duplicate historical inputs)",
+    "raw ROS bags, Docker images, build caches, virtual environments, credentials, personal host paths"
+  ]
+}

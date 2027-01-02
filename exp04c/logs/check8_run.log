@@ -1,0 +1,3 @@
+eight_only 4101-4105 8 80
+25 {'Q': np.float64(1.373495), 'T_cross_norm': 0.29299, 'R_cross_norm': -0.958019, 'nominal_cross_norm': -0.665029, 'example_8_1_1_cross': 1.3859}
+50 {'Q': np.float64(1.584126), 'T_cross_norm': 0.161286, 'R_cross_norm': -1.127188, 'nominal_cross_norm': -0.965903, 'example_8_1_1_cross': 0.163096}
