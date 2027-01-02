@@ -1,0 +1,123 @@
+{
+  "base_github_commit": "2809d1bbd442a63f5cbfd27cb541abbf3facc6ff",
+  "base_github_branch": "exp05a",
+  "repository": "https://github.com/wangsong20261207-sys/test-slam_2026_12_31",
+  "dataset": {
+    "name": "Oxford Spires Dataset (sequence 2024-03-18-christ-church-03)",
+    "license": "CC BY-NC-SA 4.0",
+    "license_file": "DATA_LICENSE.md",
+    "citation": "Tao et al. (2025), IJRR, https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/"
+  },
+  "excluded_large_inputs_verified_on_vm": {
+    "Gemini_Ubuntu_05B_Lite.zip": {
+      "bytes": 4517322,
+      "sha256": "211558636af04b2678525c8313ac4d4b0c21da3b8e87c7ce5c83da5bfef95c4b",
+      "provenance": "User-provided exp05b task bundle (unpacked outside repository)"
+    },
+    "first_lin_snapshots.bin": {
+      "bytes": 470999064,
+      "sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+      "provenance": "Reused verified exp04a/exp05a FAST-LIO2 first-linearization snapshot cache (excluded from Git/ZIP)"
+    },
+    "first_lin_snapshots.bin.lineage": {
+      "bytes": 332314204,
+      "sha256": "30cab8a5fc1cf2ec7a017d2d6ee8f958b19673a9f3e54231ba2082ec1e3d02f5",
+      "provenance": "Reused verified exp05a ikd-Tree neighborhood lineage sidecar (excluded from Git/ZIP)"
+    },
+    "inputs/probe_inputs.zip": {
+      "bytes": 13615297,
+      "sha256": "3e90bf497336a3ff036bcafa5963c1037be9173dab362f194ead94fc7ff75da0",
+      "provenance": "Auto-hydrated via prepare05b.py from verified exp05a cache; published at exp05a/results/probe_inputs.zip at commit 2809d1bbd442a63f5cbfd27cb541abbf3facc6ff"
+    },
+    "inputs/per_frame_summary.csv.gz": {
+      "bytes": 529318,
+      "sha256": "21090f54ed5acb322e8d80c57ce540ba2155b86433b2ef7248aebf1b26ff603f",
+      "provenance": "Bundled in Gemini_Ubuntu_05B_Lite.zip; excluded from exp05b/ to avoid duplication (already tracked in exp04a..exp05a)"
+    },
+    "recovery/Gemini_Ubuntu_05A_history.zip": {
+      "bytes": 3937288,
+      "sha256": "2989b3426231bbd44cefcd5bb9779d7326c9a68e0ed51a899df641681f57b406",
+      "provenance": "Bundled recovery archive in Gemini_Ubuntu_05B_Lite.zip; unused because verified exp05a cache was present (excluded from Git/ZIP)"
+    }
+  },
+  "staged_metadata_inputs": {
+    "inputs/DATA_LICENSE.md": {
+      "bytes": 1281,
+      "sha256": "4a965d8a409bb683972165d4efd4cfa0619948dcc8a06d531b7447deb0d96c92"
+    },
+    "inputs/frames.json": {
+      "bytes": 2239,
+      "sha256": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66"
+    },
+    "inputs/lineage.json": {
+      "bytes": 1228,
+      "sha256": "8f84194e3ab4266152ae8a82e98c7fc38db69e6be4ffa936e86108cd0792b7af"
+    },
+    "inputs/main_chain_acceptance.json": {
+      "bytes": 2648,
+      "sha256": "0a53dafff44f8145b784b1b82f535e50b03db84010a4e6f3581364121cfe86f2"
+    },
+    "inputs/probe_frames.csv": {
+      "bytes": 40250,
+      "sha256": "6052c5f75e6f562772439918c07a381364097b45fc3247219bc092d2c16a41e3"
+    }
+  },
+  "unmodified_bundled_scripts": {
+    "scripts/prepare05b.py": {
+      "bytes": 3510,
+      "sha256": "eaa18927110bf6fa5641276ed98c9ba654644b3b6904e27e27f9073e82d50cae"
+    },
+    "scripts/test05b.py": {
+      "bytes": 2151,
+      "sha256": "48ce4f554a2639862b7e78b1c034f676283cf3a2baab23c2bc514208b5fab0dd"
+    },
+    "scripts/refit05b.py": {
+      "bytes": 13374,
+      "sha256": "e678ab6676be2f32dfbf26a635e7ff0e1eb20beaccbf77bdc0d31875109213c3"
+    },
+    "scripts/moments.py": {
+      "bytes": 8999,
+      "sha256": "efcfca573e28a681479f393a01489fab3556a963d11d65f539de48700bf0173a"
+    },
+    "scripts/trace05.py": {
+      "bytes": 6076,
+      "sha256": "507490e341b02d05d8c6288a2be88cfb2f8876349daf2576ba21609dd0899d8c"
+    },
+    "scripts/probe05.py": {
+      "bytes": 4664,
+      "sha256": "d44a1b9b8fb596016fc66102e9f19a78b0099fa99de8d065a05878037376d0f8"
+    }
+  },
+  "added_exp05b_scripts": {
+    "scripts/run05b.sh": {
+      "bytes": 2901,
+      "sha256": "37ecc52585a44577886f14ab2d390be73210e1b405adee4dd15ebc75920422a6"
+    },
+    "scripts/analyze_exp05b.py": {
+      "bytes": 33007,
+      "sha256": "b4a545f51eb1027ef0670312c83ae756805ea7c90779f09fe66f504f96597e88"
+    },
+    "scripts/plot_exp05b.py": {
+      "bytes": 26162,
+      "sha256": "43f2db54f08ff728a7afe0e9851388d06b00477321353858a822075e30a710cc"
+    }
+  },
+  "raw_refit05b_outputs": {
+    "results/frames.csv": {
+      "bytes": 120410,
+      "sha256": "a8053317cd40abb93bf831dbb464fd0418b37af029908210eabdd4bee03ec6ed"
+    },
+    "results/statistics.npz": {
+      "bytes": 841889,
+      "sha256": "53a8751675e18df384336375dffe6ba7bb457c2d9bc999a6ab0deb48a5cd8f22"
+    },
+    "results/fits.csv": {
+      "bytes": 208330,
+      "sha256": "da711986afc673faac66e6d0dff5cb395976464514201ced12c490e20c767dc3"
+    },
+    "results/weighted_contrasts.csv": {
+      "bytes": 12564,
+      "sha256": "1f537f78f06d7556cf127eef30dde84ae1e3f45f190505a2a80809386cd9dffb"
+    }
+  }
+}

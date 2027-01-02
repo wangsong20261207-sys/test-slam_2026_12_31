@@ -1,0 +1,72 @@
+{
+  "environment": "Ubuntu 24.04.5 LTS, Python 3.12.16 (venv), NumPy 2.6.0, SciPy 1.18.1, Matplotlib 3.11.2, OPENBLAS/OMP/MKL_NUM_THREADS=1, assertions enabled (-B, no -O)",
+  "commands": [
+    {
+      "step": 1,
+      "command": "sha256sum -c SHA256SUMS > work_logs/bundle_sha256_check.log",
+      "exit_code": 0,
+      "note": "All 16 bundled files verified OK"
+    },
+    {
+      "step": 1,
+      "command": "EXP05A_PROBE=<EXP05A_RUN>/traced/probe_inputs.zip <VENV_PY> -B prepare05b.py | tee work_logs/prepare05b.log",
+      "exit_code": 0,
+      "note": "READY previous-run file 13615297 3e90bf497336a3ff036bcafa5963c1037be9173dab362f194ead94fc7ff75da0"
+    },
+    {
+      "step": 1,
+      "command": "sha256sum -c PROBE_SHA256SUMS > work_logs/probe_sha256_check.log",
+      "exit_code": 0,
+      "note": "inputs/probe_inputs.zip: OK"
+    },
+    {
+      "step": 1,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B test05b.py > work_logs/test05b.log",
+      "exit_code": 0,
+      "note": "All unit tests PASS"
+    },
+    {
+      "step": 1,
+      "command": "sha256sum <SNAPSHOT_BIN> <SNAPSHOT_BIN>.lineage (checked against expected sizes and SHA-256)",
+      "exit_code": 0,
+      "note": "CACHE_OK for both files"
+    },
+    {
+      "step": 1,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B refit05b.py --bin <SNAPSHOT_BIN> --out results | tee work_logs/run.log",
+      "exit_code": 0,
+      "note": "3,120 frames scanned, 240 target frames verified, frames.csv + statistics.npz + fits.csv + weighted_contrasts.csv generated"
+    },
+    {
+      "step": 1,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B refit05b.py --evaluate results/statistics.npz --out recheck > work_logs/recheck.log",
+      "exit_code": 0,
+      "note": "Re-evaluated from sufficient statistics only"
+    },
+    {
+      "step": 1,
+      "command": "cmp results/fits.csv recheck/fits.csv && cmp results/weighted_contrasts.csv recheck/weighted_contrasts.csv",
+      "exit_code": 0,
+      "note": "RECHECK_BYTE_IDENTICAL_OK"
+    },
+    {
+      "step": 2,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B analyze_exp05b.py --work-dir <WORK> --results-dir <WORK>/results --recheck-dir <WORK>/recheck --snapshot-bin <SNAPSHOT_BIN> --out-dir <WORK>/work_eval | tee work_logs/analyze_exp05b.log",
+      "exit_code": 0,
+      "note": "Initial comprehensive diagnostic audit"
+    },
+    {
+      "step": 3,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B analyze_exp05b.py --work-dir <WORK> --results-dir <WORK>/results --recheck-dir <WORK>/recheck --snapshot-bin <SNAPSHOT_BIN> --out-dir <WORK>/work_eval | tee work_logs/analyze_exp05b.log",
+      "exit_code": 0,
+      "note": "Extended audit: seq=1721/1621 row inspection, FD per-frame percentiles & excl-1721, frame-level power <1 check, Gram rank & standardized correlation diagnostics"
+    },
+    {
+      "step": 4,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 <VENV_PY> -B plot_exp05b.py --results-dir <WORK>/results --eval-dir <WORK>/work_eval --out-dir <WORK>/work_figs | tee work_logs/plot_exp05b.log",
+      "exit_code": 0,
+      "note": "Generated 4 publication figures (300 dpi PNG + PDF), iterated after visual inspection"
+    }
+  ],
+  "note": "Full pipeline from Step 1 executed via scripts/run05b.sh. Host-specific absolute paths replaced with placeholders (<WORK>, <REPO>, <VENV_PY>, <EXP05A_RUN>, <SNAPSHOT_BIN>)."
+}

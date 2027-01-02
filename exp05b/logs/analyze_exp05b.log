@@ -1,0 +1,27 @@
+DENOM_OK n=305744 used=300753 excl=4991 pairs=730052 shared=68649 sv_pairs=730039 (100.00%)
+PLANE: max_h_mm max=0.0330 p50=0.0126 | p99_h_mm max=0.0108 | flips=0 | ratio<1e-4=16 (0.0053%) | near0_g=661403 neg_g=4213 (0.58%)
+FINITE_DIFF (1mm_flip_seqs=[1621]):
+  10um : wRMS=1.093e-03 rel=0.17896% (p50=0.00002%, excl1721=0.00946%) worst=5.984e-01 (seq=1721) flips=0
+  100um: wRMS=1.738e-01 rel=28.46632% (p50=0.00163%, excl1721=1.16231%) worst=9.523e+01 (seq=1721) flips=0
+  1mm  : wRMS=2.570e-01 rel=42.09110% (p50=0.16464%, excl1721=30.04074%) worst=1.034e+02 (seq=1721) flips=1
+  conv: {'100um_over_10um': 159.06440924072194, '1mm_over_100um': 1.4786279826149276, 'median_100um_over_10um': 100.02767104877427, 'median_1mm_over_100um': 100.98183319894457, '10um_rel_rms_le_1pct': True}
+POWER (source/point | source/nom | obs/nom):
+  25%: blk>1=24/24 frm>1=240/240 frm<1=0/240 range=[1.0729,4.8871] | early s/p=1.2941 s/n=0.0006 | late s/p=1.7476 s/n=0.0006 | all s/p=1.4929 s/n=0.0006
+  50%: blk>1=24/24 frm>1=239/240 frm<1=1/240 range=[1.0892,3.0833] | early s/p=1.1680 s/n=0.0006 | late s/p=1.3989 s/n=0.0005 | all s/p=1.2659 s/n=0.0005
+FITS (primary = 100*(1 - MSE_both/MSE_binary_time)):
+  all|y_pre|rev=0             : imp(both/bt)=+0.014% (8/12) | be/b=-0.007% (6/12) | bt/b=+0.073% (9/12) | rk=7 cond=1.57e+04 ccond=22.08 neg=['sens0'] sens0=-596.02 sens10=+1166.78
+  all|y_pre|rev=1             : imp(both/bt)=+0.002% (7/12) | be/b=-0.000% (4/12) | bt/b=+0.036% (9/12) | rk=7 cond=2.48e+04 ccond=35.19 neg=['sens0'] sens0=-570.29 sens10=+1027.28
+  all|y_post|rev=0            : imp(both/bt)=+0.015% (8/12) | be/b=-0.005% (5/12) | bt/b=+0.073% (9/12) | rk=7 cond=1.57e+04 ccond=22.08 neg=['sens0'] sens0=-699.52 sens10=+1184.35
+  all|y_post|rev=1            : imp(both/bt)=+0.003% (7/12) | be/b=-0.000% (4/12) | bt/b=+0.037% (9/12) | rk=7 cond=2.48e+04 ccond=35.19 neg=['sens0'] sens0=-599.02 sens10=+1020.18
+  sv_ratio_ge_1e-4|y_pre|rev=0: imp(both/bt)=+0.014% (8/12) | be/b=-0.008% (6/12) | bt/b=+0.073% (9/12) | rk=7 cond=1.57e+04 ccond=22.23 neg=['sens0'] sens0=-555.54 sens10=+1175.50
+  sv_ratio_ge_1e-4|y_pre|rev=1: imp(both/bt)=+0.002% (7/12) | be/b=-0.000% (4/12) | bt/b=+0.036% (9/12) | rk=7 cond=2.48e+04 ccond=35.19 neg=['sens0'] sens0=-570.29 sens10=+1027.28
+  sv_ratio_ge_1e-4|y_post|rev=0: imp(both/bt)=+0.015% (8/12) | be/b=-0.005% (5/12) | bt/b=+0.073% (9/12) | rk=7 cond=1.57e+04 ccond=22.23 neg=['sens0'] sens0=-658.87 sens10=+1189.92
+  sv_ratio_ge_1e-4|y_post|rev=1: imp(both/bt)=+0.003% (7/12) | be/b=-0.000% (4/12) | bt/b=+0.037% (9/12) | rk=7 cond=2.48e+04 ccond=35.19 neg=['sens0'] sens0=-599.02 sens10=+1020.18
+WEIGHTED CONTRASTS:
+  y_pre|main    : pos=24/24 neg=[] | early=+0.253(1/64) late=+0.281(0/64) all=+0.267(0/64)
+  y_pre|fine10  : pos=19/24 neg=[6, 9, 10, 13, 23] | early=+0.069(12/64) late=+0.061(3/64) all=+0.065(8/64)
+  y_post|main   : pos=24/24 neg=[] | early=+0.241(2/64) late=+0.274(0/64) all=+0.257(0/64)
+  y_post|fine10 : pos=19/24 neg=[6, 9, 10, 15, 23] | early=+0.063(12/64) late=+0.060(3/64) all=+0.061(8/64)
+SUPPORT:
+  main  : moved=75.99% switch=10.45% (min=2.54%, eq0=0) null_g2=0.0004 (obs=0.0005)
+  fine10: moved=14.92% switch=4.84% (min=0.16%, eq0=0) null_g2=0.0004 (obs=0.0005)
