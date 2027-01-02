@@ -1,0 +1,33 @@
+GATE1 main_chain_diff: {"square_sha256_equal": true, "belief_odom_sha256_equal": true, "max_pos_diff_mm": 0.0, "max_att_diff_deg": 0.0, "max_cov_fro_diff": 0.0, "non_timing_telemetry_diffs": {}, "map_size_diffs": {"map_size_before": {"count": 3116, "first": [7, "4167", "4163"]}, "map_size_after": {"count": 3117, "first": [6, "4167", "4163"]}}}
+GATE2 reconstruction: eligible=3120/3120 dx_new>1e-9=0 invalid=0 short<96=0 failed=0 max_dx_abs=2.327e-13 max_P_abs=1.729e-14 max_dx_tol_ratio=1.238e-05 max_P_tol_ratio=1.720e-03
+Frozen v050 Kabsch: n_fit=593 n_eval_A=2461 n_eval_B=2473 excluded_gt_gap=12
+EXPORTED sample_snapshots.npz: 8 frames, 469,179 bytes
+
+=== ANALYSIS A (bracket60, frozen v050 Kabsch, n_fit=593, n_eval=2461) ===
+  prior_0pct           seed=fixed      eff50=   0.0 rmse= 22.86mm pred= 3.51mm R= 6.50 LogS=  44.99 hits90=  19 k= 42.64
+  first_lin_25pct      seed=4101       eff50= 318.0 rmse= 22.57mm pred= 3.13mm R= 7.21 LogS=  58.58 hits90=  13 k= 52.83
+  first_lin_25pct      seed=4102       eff50= 318.0 rmse= 22.59mm pred= 3.13mm R= 7.21 LogS=  58.80 hits90=  17 k= 53.32
+  first_lin_25pct      seed=4103       eff50= 318.0 rmse= 22.60mm pred= 3.13mm R= 7.22 LogS=  58.76 hits90=  13 k= 53.50
+  first_lin_25pct      seed=4104       eff50= 318.0 rmse= 22.59mm pred= 3.13mm R= 7.21 LogS=  58.64 hits90=  15 k= 53.26
+  first_lin_25pct      seed=4105       eff50= 318.0 rmse= 22.57mm pred= 3.13mm R= 7.21 LogS=  58.69 hits90=  11 k= 52.95
+  first_lin_50pct      seed=4101       eff50= 637.0 rmse= 22.44mm pred= 2.85mm R= 7.86 LogS=  72.70 hits90=   6 k= 63.43
+  first_lin_50pct      seed=4102       eff50= 637.0 rmse= 22.46mm pred= 2.85mm R= 7.87 LogS=  72.84 hits90=   5 k= 62.26
+  first_lin_50pct      seed=4103       eff50= 637.0 rmse= 22.41mm pred= 2.85mm R= 7.85 LogS=  72.56 hits90=  11 k= 61.75
+  first_lin_50pct      seed=4104       eff50= 637.0 rmse= 22.41mm pred= 2.85mm R= 7.85 LogS=  72.56 hits90=   6 k= 63.15
+  first_lin_50pct      seed=4105       eff50= 637.0 rmse= 22.42mm pred= 2.85mm R= 7.86 LogS=  72.77 hits90=   7 k= 63.02
+  first_lin_100pct     seed=fixed      eff50=1274.0 rmse= 22.23mm pred= 2.47mm R= 9.01 LogS= 100.74 hits90=   3 k= 81.28
+  main_chain_final_ref seed=exp03_v050 eff50=1272.0 rmse= 22.23mm pred= 2.47mm R= 9.00 LogS= 100.64 hits90=   6 k= 81.39
+
+=== ANALYSIS B (reference-free nested Q, all eligible >65s, n=2473) ===
+  25pct_vs_100pct  seed=4101 n=2473 obs=3.100mm exp=1.927mm Q=1.609 q95= 2.70 >3:  72 >5:  5 min_eig=7.16e-07
+  25pct_vs_100pct  seed=4102 n=2473 obs=3.146mm exp=1.927mm Q=1.632 q95= 2.70 >3:  62 >5:  7 min_eig=7.13e-07
+  25pct_vs_100pct  seed=4103 n=2473 obs=3.104mm exp=1.927mm Q=1.611 q95= 2.64 >3:  65 >5:  3 min_eig=7.32e-07
+  25pct_vs_100pct  seed=4104 n=2473 obs=3.166mm exp=1.927mm Q=1.643 q95= 2.77 >3:  77 >5:  5 min_eig=7.26e-07
+  25pct_vs_100pct  seed=4105 n=2473 obs=3.134mm exp=1.927mm Q=1.626 q95= 2.71 >3:  60 >5:  4 min_eig=7.22e-07
+  50pct_vs_100pct  seed=4101 n=2473 obs=2.265mm exp=1.432mm Q=1.581 q95= 2.58 >3:  51 >5:  0 min_eig=3.79e-07
+  50pct_vs_100pct  seed=4102 n=2473 obs=2.285mm exp=1.432mm Q=1.595 q95= 2.62 >3:  51 >5:  1 min_eig=3.64e-07
+  50pct_vs_100pct  seed=4103 n=2473 obs=2.254mm exp=1.432mm Q=1.574 q95= 2.57 >3:  41 >5:  0 min_eig=3.68e-07
+  50pct_vs_100pct  seed=4104 n=2473 obs=2.263mm exp=1.432mm Q=1.580 q95= 2.58 >3:  44 >5:  2 min_eig=3.83e-07
+  50pct_vs_100pct  seed=4105 n=2473 obs=2.270mm exp=1.432mm Q=1.585 q95= 2.57 >3:  52 >5:  1 min_eig=3.88e-07
+
+=== SYNTHETIC REAL-H CHECK === pooled Q25=1.00276 Q50=0.99827

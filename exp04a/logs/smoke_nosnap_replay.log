@@ -1,0 +1,4 @@
+[smoke_nosnap] finished streaming bag: sent_scans=150 imu=6036; draining...
+[smoke_nosnap] node exited rc=0 wall_replay_s=7.81 state={'belief': 147, 'odom': 147, 'ack': 150, 'last_ack_seq': 149, 'last_ack_wall': 19983.426804417}
+[smoke_nosnap] DONE paired=147 square=147 wall=7.81s
+WARNING: Could not change permissions for folder [/tmp/ros_log], make sure that the parent folder has correct permissions.

@@ -1,0 +1,95 @@
+{
+  "experiment": "exp04a",
+  "base_exp03_commit": "0230cf4175249b35fa9b784e893917e1874b2724",
+  "external_public_raw_bag": {
+    "sequence": "2024-03-18-christ-church-03",
+    "filename": "1710755015_2024-03-18-09-43-36_0.bag",
+    "hf_revision": "6dd5b6ec224e098b1dc1a795668392fc3d3e8d81",
+    "historical_revision_matched_lfs_sha256": "1f919df07e0b939b5f527488aafefb36a914a33f",
+    "public_url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/6dd5b6ec224e098b1dc1a795668392fc3d3e8d81/sequences/2024-03-18-christ-church-03/raw/rosbag/1710755015_2024-03-18-09-43-36_0.bag",
+    "bytes": 5541766461,
+    "sha256": "98d089f404470b0bea7cdb1a8138227a2390bacf405bbcea5fce16ad816f9693",
+    "committed_to_git": false
+  },
+  "derived_filtered_bag": {
+    "filename": "christ_church_03_imu_lidar_lz4.bag",
+    "compression": "lz4",
+    "bytes": 4017514678,
+    "sha256": "08f45f2f3945d3ae800df99a80c101ea12f889c735af8e6b300cbfa1057d3cf8",
+    "n_imu": 124651,
+    "n_lidar": 3123,
+    "committed_to_git": false
+  },
+  "pinned_inputs_not_committed": {
+    "gt_tum_txt": {
+      "rows": 7969,
+      "sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+      "public_url": "https://huggingface.co/datasets/ori-drs/oxford_spires_dataset/resolve/6dd5b6ec224e098b1dc1a795668392fc3d3e8d81/sequences/2024-03-18-christ-church-03/processed/trajectory/gt-tum.txt"
+    },
+    "sensor_yaml": {
+      "sha256": "1aaa15c46d4171558e2632eaac399ce75e610787f9d65e895cbed071bea3048f",
+      "public_url": "https://github.com/ori-drs/oxford_spires_dataset/blob/main/configs/sensor.yaml"
+    },
+    "frames_json": {
+      "sha256": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66"
+    },
+    "Gemini_Ubuntu_02A_fixed_zip": {
+      "sha256": "dbbcbc2fb548ab3b5ca1ff63a7561801800b8d520c389ea60baa8251304e15cf"
+    },
+    "Gemini_Ubuntu_04A_snapshot_zip": {
+      "bytes": 3372938,
+      "sha256": "c4dc9d5433d13ad898910b26432c854e89e34b1328ddaaa27f541a63950d6861",
+      "committed_to_git": false
+    }
+  },
+  "upstream_code_commits": {
+    "FAST_LIO": "7cc4175de6f8ba2edf34bab02a42195b141027e9",
+    "ikd_Tree": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4",
+    "livox_ros_driver": "3d240d5666129e1a3052e78ee8487a04b08fdda3",
+    "smfeval": "d9b3e037c18a2dc98e9bf934cb24f3f1f672249a"
+  },
+  "exp04a_build_artifacts_not_committed": {
+    "binary_path_rel": "prepared/catkin_ws/devel/lib/fast_lio/fastlio_mapping",
+    "binary_bytes": 78662896,
+    "binary_sha256": "a4cef9e7f4a9bb572fda966bdea969c55a0656a9496d1856a08e3f3ad01a5c90",
+    "belief_patch_sha256": "0649e43a74fba4ce6d08a480f63c24ae7891d8bf5625fd518df0fd04f0cd1375",
+    "hesai_telemetry_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+    "exp04a_snapshot_patch_sha256": "51f0723923b062bbce180f96b0a910954213c8e3c8c059c13b03a4668ee64d79",
+    "docker_image": "slam-exp02a:local",
+    "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+    "network_mode": "none",
+    "ldd_lines": 80,
+    "ldd_missing_count": 0
+  },
+  "full_snapshot_binary_not_committed": {
+    "filename": "first_lin_snapshots.bin",
+    "bytes": 470999064,
+    "sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+    "committed_to_git": false,
+    "reason": "450 MiB full double-precision point-level snapshot excluded from Git per TASK_04A.md; 8-frame sample committed in samples/sample_snapshots.npz."
+  },
+  "config_sha256": {
+    "v050.yaml": "041a654cc979838f5eeffe839e9fec0a6c6ab041b30d096bfaeabf3d49fad97f"
+  },
+  "sample_snapshots_npz": {
+    "path": "samples/sample_snapshots.npz",
+    "bytes": 469179,
+    "sha256": "1fbb2ffbc64a02a34c56c7a751996edbc6ca6ad98506e716704449a0762bfdfc"
+  },
+  "compressed_results_manifest": [
+    {
+      "gz_file": "results/reconstruction_per_frame.csv.gz",
+      "gz_bytes": 270596,
+      "gz_sha256": "fce73e0d1675e17a4265052034c1e663a4c02f73f364fb63f523fcf4c2e0fbaa",
+      "uncompressed_bytes": 663552,
+      "uncompressed_sha256": "05faea6b8c594469b49418b1082d7d909db71b458e482bd45e1940cebd4b522e"
+    },
+    {
+      "gz_file": "results/per_frame_summary.csv.gz",
+      "gz_bytes": 529318,
+      "gz_sha256": "21090f54ed5acb322e8d80c57ce540ba2155b86433b2ef7248aebf1b26ff603f",
+      "uncompressed_bytes": 1164742,
+      "uncompressed_sha256": "8bef61c2a23b2bede29448e56158b501d3816a42d29cdfb2dc14fd0a26e5e3de"
+    }
+  ]
+}

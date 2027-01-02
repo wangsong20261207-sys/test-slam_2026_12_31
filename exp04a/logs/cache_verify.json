@@ -1,0 +1,17 @@
+{
+  "raw_bag_cache_hit": true,
+  "raw_bag_bytes": 5541766461,
+  "raw_bag_sha256": "98d089f404470b0bea7cdb1a8138227a2390bacf405bbcea5fce16ad816f9693",
+  "raw_bag_matches_manifest": true,
+  "derived_lz4_cache_hit": true,
+  "derived_lz4_bytes": 4017514678,
+  "derived_lz4_sha256": "08f45f2f3945d3ae800df99a80c101ea12f889c735af8e6b300cbfa1057d3cf8",
+  "derived_lz4_matches_manifest": true,
+  "topics_verified": {
+    "/alphasense_driver_ros/imu": 124651,
+    "/hesai/pandar": 3123
+  },
+  "total_messages": 127774,
+  "start_summary": "Mar 18 2024 09:45:33.00 (1710755133.00)",
+  "end_summary": "Mar 18 2024 09:50:44.00 (1710755445.00)"
+}

@@ -1,0 +1,297 @@
+--- a/include/IKFoM_toolkit/esekfom/esekfom.hpp
++++ b/include/IKFoM_toolkit/esekfom/esekfom.hpp
+@@ -38,6 +38,7 @@
+ 
+ #include <vector>
+ #include <cstdlib>
++#include <cstdint>
+ 
+ #include <boost/bind.hpp>
+ #include <Eigen/Core>
+@@ -86,6 +87,7 @@
+ 	Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic> h_v;
+ 	Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic> h_x;
+ 	Eigen::Matrix<T, Eigen::Dynamic, Eigen::Dynamic> R;
++	std::vector<int> row_down_idx;
+ };
+ 
+ //used for iterated error state EKF update
+@@ -146,6 +148,30 @@
+ 	};
+ 	UpdateTelemetry last_update_telem;
+ 
++	struct FirstLinSnapshot
++	{
++		bool capture_enabled = false;
++		bool iter_m1_attempted = false;
++		bool iter_m1_valid = false;
++		int32_t state_dof = 0;
++		int32_t use_sparse_compiled = 0;
++		int32_t dense_info_branch = 0;
++		int32_t m_rows = 0;
++		double R_var = 0.0;
++		double dx_new_inf_norm = 0.0;
++		double prior_pos[3] = {0.0, 0.0, 0.0};
++		double prior_quat_xyzw[4] = {0.0, 0.0, 0.0, 1.0};
++		double prior_R_WI[9] = {1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0};
++		double dx_new_pose6[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
++		double P6_prior[36] = {0.0};
++		double dx6_ref[6] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
++		double P6_post_ref[36] = {0.0};
++		std::vector<double> H_12;
++		std::vector<double> h_vec;
++		std::vector<int32_t> row_down_idx;
++	};
++	FirstLinSnapshot last_first_lin_snap;
++
+ 	esekf(const state &x = state(),
+ 		const cov  &P = cov::Identity()): x_(x), P_(P){
+ 	#ifdef USE_sparse
+@@ -1642,6 +1668,9 @@
+ 		Matrix<scalar_type, n, n> K_x; 
+ 		
+ 		last_update_telem = UpdateTelemetry();
++		const bool _exp04a_cap_on = last_first_lin_snap.capture_enabled;
++		last_first_lin_snap = FirstLinSnapshot();
++		last_first_lin_snap.capture_enabled = _exp04a_cap_on;
+ 		vectorized_state dx_new = vectorized_state::Zero();
+ 		for(int i=-1; i<maximum_iter; i++)
+ 		{
+@@ -1649,6 +1678,20 @@
+ 			dyn_share.valid = true;	
+ 			h_dyn_share(x_, dyn_share);
+ 
++			const bool _exp04a_cap_this = (_exp04a_cap_on && i == -1);
++			if (_exp04a_cap_this)
++			{
++				last_first_lin_snap.iter_m1_attempted = true;
++				last_first_lin_snap.state_dof = static_cast<int32_t>(n);
++			#ifdef USE_sparse
++				last_first_lin_snap.use_sparse_compiled = 1;
++			#else
++				last_first_lin_snap.use_sparse_compiled = 0;
++			#endif
++				last_first_lin_snap.R_var = R;
++				last_first_lin_snap.iter_m1_valid = dyn_share.valid;
++			}
++
+ 			if(! dyn_share.valid)
+ 			{
+ 				last_update_telem.invalid_iter_count++;
+@@ -1713,6 +1756,46 @@
+ 					P_. template block<1, 2>(i, idx) = (P_. template block<1, 2>(i, idx)) * res_temp_S2.transpose();
+ 				}
+ 			}
++			if (_exp04a_cap_this)
++			{
++				last_first_lin_snap.dense_info_branch = (n > dof_Measurement) ? 0 : 1;
++				last_first_lin_snap.m_rows = static_cast<int32_t>(dof_Measurement);
++				last_first_lin_snap.dx_new_inf_norm = static_cast<double>(dx_new.template lpNorm<Eigen::Infinity>());
++				for (int r = 0; r < 3; r++)
++					last_first_lin_snap.prior_pos[r] = static_cast<double>(x_.pos(r));
++				Eigen::Matrix<scalar_type, 4, 1> _q = x_.rot.coeffs();
++				for (int r = 0; r < 4; r++)
++					last_first_lin_snap.prior_quat_xyzw[r] = static_cast<double>(_q(r));
++				Eigen::Matrix<scalar_type, 3, 3> _Rmat = x_.rot.toRotationMatrix();
++				for (int r = 0; r < 3; r++)
++					for (int c = 0; c < 3; c++)
++						last_first_lin_snap.prior_R_WI[r * 3 + c] = static_cast<double>(_Rmat(r, c));
++				for (int r = 0; r < 6; r++)
++					last_first_lin_snap.dx_new_pose6[r] = static_cast<double>(dx_new(r, 0));
++				for (int r = 0; r < 6; r++)
++					for (int c = 0; c < 6; c++)
++						last_first_lin_snap.P6_prior[r * 6 + c] = static_cast<double>(P_(r, c));
++				if (dyn_share.h_x.rows() == dof_Measurement && dyn_share.h_x.cols() == 12 &&
++				    dyn_share.h.rows() == dof_Measurement &&
++				    static_cast<int>(dyn_share.row_down_idx.size()) == dof_Measurement)
++				{
++					last_first_lin_snap.H_12.resize(static_cast<size_t>(dof_Measurement) * 12);
++					last_first_lin_snap.h_vec.resize(static_cast<size_t>(dof_Measurement));
++					last_first_lin_snap.row_down_idx.resize(static_cast<size_t>(dof_Measurement));
++					for (int r = 0; r < dof_Measurement; r++)
++					{
++						for (int c = 0; c < 12; c++)
++							last_first_lin_snap.H_12[static_cast<size_t>(r) * 12 + c] = static_cast<double>(dyn_share.h_x(r, c));
++						last_first_lin_snap.h_vec[static_cast<size_t>(r)] = static_cast<double>(dyn_share.h(r));
++						last_first_lin_snap.row_down_idx[static_cast<size_t>(r)] = static_cast<int32_t>(dyn_share.row_down_idx[static_cast<size_t>(r)]);
++					}
++				}
++				else
++				{
++					last_first_lin_snap.iter_m1_valid = false;
++					last_first_lin_snap.state_dof = -1;
++				}
++			}
+ 			//Matrix<scalar_type, n, Eigen::Dynamic> K_;
+ 			//Matrix<scalar_type, n, 1> K_h;
+ 			//Matrix<scalar_type, n, n> K_x; 
+@@ -1829,6 +1912,15 @@
+ 
+ 			//K_x = K_ * h_x_;
+ 			Matrix<scalar_type, n, 1> dx_ = K_h + (K_x - Matrix<scalar_type, n, n>::Identity()) * dx_new; 
++			if (_exp04a_cap_this && last_first_lin_snap.iter_m1_valid)
++			{
++				for (int r = 0; r < 6; r++)
++					last_first_lin_snap.dx6_ref[r] = static_cast<double>(dx_(r, 0));
++				cov _exp04a_P_post = P_ - K_x * P_;
++				for (int r = 0; r < 6; r++)
++					for (int c = 0; c < 6; c++)
++						last_first_lin_snap.P6_post_ref[r * 6 + c] = static_cast<double>(_exp04a_P_post(r, c));
++			}
+ 			state x_before = x_;
+ 			x_.boxplus(dx_);
+ 			dyn_share.converge = true;
+--- a/src/laserMapping.cpp
++++ b/src/laserMapping.cpp
+@@ -38,6 +38,8 @@
+ #include <thread>
+ #include <fstream>
+ #include <iomanip>
++#include <cstdint>
++#include <cstdlib>
+ #include <csignal>
+ #include <unistd.h>
+ #include <Python.h>
+@@ -85,7 +87,7 @@
+ condition_variable sig_buffer;
+ 
+ string root_dir = ROOT_DIR;
+-string map_file_path, lid_topic, imu_topic, gauge_freedom, telemetry_csv_path;
++string map_file_path, lid_topic, imu_topic, gauge_freedom, telemetry_csv_path, snapshot_bin_path;
+ 
+ double res_mean_last = 0.05, total_residual = 0.0;
+ double last_timestamp_lidar = 0, last_timestamp_imu = -1.0;
+@@ -111,6 +113,7 @@
+ PreprocessTelemetry               cur_telem;
+ deque<sensor_msgs::Imu::ConstPtr> imu_buffer;
+ ofstream                          fout_telem;
++ofstream                          fout_snap;
+ 
+ PointCloudXYZI::Ptr featsFromMap(new PointCloudXYZI());
+ PointCloudXYZI::Ptr feats_undistort(new PointCloudXYZI());
+@@ -740,6 +743,8 @@
+     
+     effct_feat_num = 0;
+ 
++    ekfom_data.row_down_idx.clear();
++    ekfom_data.row_down_idx.reserve(feats_down_size);
+     for (int i = 0; i < feats_down_size; i++)
+     {
+         if (point_selected_surf[i])
+@@ -747,6 +752,7 @@
+             laserCloudOri->points[effct_feat_num] = feats_down_body->points[i];
+             corr_normvect->points[effct_feat_num] = normvec->points[i];
+             total_residual += res_last[i];
++            ekfom_data.row_down_idx.push_back(i);
+             effct_feat_num ++;
+         }
+     }
+@@ -810,6 +816,13 @@
+     nh.param<bool>("publish/scan_bodyframe_pub_en",scan_body_pub_en, true);
+     nh.param<string>("publish/gauge_freedom", gauge_freedom, "position_orientation");
+     nh.param<string>("telemetry/csv_path", telemetry_csv_path, "");
++    nh.param<string>("snapshot/bin_path", snapshot_bin_path, "");
++    if (snapshot_bin_path.empty())
++    {
++        const char *env_snap = std::getenv("EXP04A_SNAPSHOT_PATH");
++        if (env_snap != nullptr && env_snap[0] != '\0')
++            snapshot_bin_path = env_snap;
++    }
+     nh.param<int>("max_iteration",NUM_MAX_ITERATIONS,4);
+     nh.param<string>("map_file_path",map_file_path,"");
+     nh.param<string>("common/lid_topic",lid_topic,"/livox/lidar");
+@@ -911,6 +924,67 @@
+     ros::Publisher pubScanAck       = nh.advertise<std_msgs::Int32>
+             ("/fastlio_scan_ack", 10000);
+ 
++    if (!snapshot_bin_path.empty())
++    {
++        fout_snap.open(snapshot_bin_path, ios::out | ios::binary | ios::trunc);
++        if (!fout_snap.is_open())
++        {
++            ROS_FATAL("Failed to open snapshot binary path: %s", snapshot_bin_path.c_str());
++            return 2;
++        }
++        const char magic[8] = {'E','X','P','0','4','A','0','1'};
++        const uint32_t ver = 1u;
++        fout_snap.write(magic, 8);
++        fout_snap.write(reinterpret_cast<const char*>(&ver), sizeof(ver));
++        kf.last_first_lin_snap.capture_enabled = true;
++    }
++
++    auto write_first_lin_snapshot = [&](int32_t seq, int32_t updated_ok, int32_t final_eff)
++    {
++        if (!fout_snap.is_open()) return;
++        const auto &sn = kf.last_first_lin_snap;
++        const uint32_t rec_magic = 0x46524D31u;
++        const int64_t stamp_ns = static_cast<int64_t>(ros::Time().fromSec(lidar_end_time).toNSec());
++        const double t_end = lidar_end_time;
++        const int32_t fd_sz = static_cast<int32_t>(feats_down_size);
++        const int32_t ext_en = extrinsic_est_en ? 1 : 0;
++        const int32_t it_cnt = static_cast<int32_t>(kf.last_update_telem.iter_count);
++        const int32_t conv_i = kf.last_update_telem.converged ? 1 : 0;
++        const int32_t att_i = sn.iter_m1_attempted ? 1 : 0;
++        const int32_t val_i = sn.iter_m1_valid ? 1 : 0;
++        fout_snap.write(reinterpret_cast<const char*>(&rec_magic), sizeof(rec_magic));
++        fout_snap.write(reinterpret_cast<const char*>(&seq), sizeof(seq));
++        fout_snap.write(reinterpret_cast<const char*>(&stamp_ns), sizeof(stamp_ns));
++        fout_snap.write(reinterpret_cast<const char*>(&t_end), sizeof(t_end));
++        fout_snap.write(reinterpret_cast<const char*>(&fd_sz), sizeof(fd_sz));
++        fout_snap.write(reinterpret_cast<const char*>(&ext_en), sizeof(ext_en));
++        fout_snap.write(reinterpret_cast<const char*>(&updated_ok), sizeof(updated_ok));
++        fout_snap.write(reinterpret_cast<const char*>(&final_eff), sizeof(final_eff));
++        fout_snap.write(reinterpret_cast<const char*>(&it_cnt), sizeof(it_cnt));
++        fout_snap.write(reinterpret_cast<const char*>(&conv_i), sizeof(conv_i));
++        fout_snap.write(reinterpret_cast<const char*>(&att_i), sizeof(att_i));
++        fout_snap.write(reinterpret_cast<const char*>(&val_i), sizeof(val_i));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.state_dof), sizeof(sn.state_dof));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.use_sparse_compiled), sizeof(sn.use_sparse_compiled));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.dense_info_branch), sizeof(sn.dense_info_branch));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.m_rows), sizeof(sn.m_rows));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.R_var), sizeof(sn.R_var));
++        fout_snap.write(reinterpret_cast<const char*>(&sn.dx_new_inf_norm), sizeof(sn.dx_new_inf_norm));
++        fout_snap.write(reinterpret_cast<const char*>(sn.prior_pos), sizeof(sn.prior_pos));
++        fout_snap.write(reinterpret_cast<const char*>(sn.prior_quat_xyzw), sizeof(sn.prior_quat_xyzw));
++        fout_snap.write(reinterpret_cast<const char*>(sn.prior_R_WI), sizeof(sn.prior_R_WI));
++        fout_snap.write(reinterpret_cast<const char*>(sn.dx_new_pose6), sizeof(sn.dx_new_pose6));
++        fout_snap.write(reinterpret_cast<const char*>(sn.P6_prior), sizeof(sn.P6_prior));
++        fout_snap.write(reinterpret_cast<const char*>(sn.dx6_ref), sizeof(sn.dx6_ref));
++        fout_snap.write(reinterpret_cast<const char*>(sn.P6_post_ref), sizeof(sn.P6_post_ref));
++        if (sn.iter_m1_valid && sn.m_rows > 0)
++        {
++            fout_snap.write(reinterpret_cast<const char*>(sn.H_12.data()), static_cast<std::streamsize>(sn.H_12.size() * sizeof(double)));
++            fout_snap.write(reinterpret_cast<const char*>(sn.h_vec.data()), static_cast<std::streamsize>(sn.h_vec.size() * sizeof(double)));
++            fout_snap.write(reinterpret_cast<const char*>(sn.row_down_idx.data()), static_cast<std::streamsize>(sn.row_down_idx.size() * sizeof(int32_t)));
++        }
++    };
++
+     if (!telemetry_csv_path.empty())
+     {
+         fout_telem.open(telemetry_csv_path, ios::out | ios::trunc);
+@@ -1143,8 +1217,10 @@
+             t5 = omp_get_wtime();
+             kdtree_size_end = ikdtree.size();
+ 
++            const int32_t cur_scan_seq = static_cast<int32_t>(processed_scan_seq);
+             if (kf.last_update_telem.updated)
+             {
++                write_first_lin_snapshot(cur_scan_seq, 1, static_cast<int32_t>(kf.last_update_telem.final_eff_pts));
+                 emit_telem_and_ack("OK", "",
+                                    undist_pts_cnt, feats_down_size, kdtree_size_st, kdtree_size_end,
+                                    1, kf.last_update_telem.final_eff_pts,
+@@ -1162,6 +1238,7 @@
+             }
+             else
+             {
++                write_first_lin_snapshot(cur_scan_seq, 0, -1);
+                 emit_telem_and_ack("UPDATE_FAILED_NO_WRITEBACK", "ALL_ITER_INVALID_OR_NO_WRITEBACK",
+                                    undist_pts_cnt, feats_down_size, kdtree_size_st, kdtree_size_end,
+                                    0, -1,
+@@ -1235,6 +1312,7 @@
+     fout_out.close();
+     fout_pre.close();
+     if (fout_telem.is_open()) fout_telem.close();
++    if (fout_snap.is_open()) { fout_snap.flush(); fout_snap.close(); }
+ 
+     if (runtime_pos_log)
+     {

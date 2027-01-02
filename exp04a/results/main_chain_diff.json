@@ -1,0 +1,53 @@
+{
+  "timestamps_exact_equal": true,
+  "n_frames": 3120,
+  "square_sha256_cur": "4c046ec11a4ce88e2dba155090cf7592d42afb8e612cfde07ef9b02464f2e2bd",
+  "square_sha256_ref": "4c046ec11a4ce88e2dba155090cf7592d42afb8e612cfde07ef9b02464f2e2bd",
+  "square_sha256_equal": true,
+  "belief_odom_sha256_cur": "cfa959a33ef3c8e798aa1072eabc33fbabe396ccf8892aa73d20c242b5b2f776",
+  "belief_odom_sha256_ref": "cfa959a33ef3c8e798aa1072eabc33fbabe396ccf8892aa73d20c242b5b2f776",
+  "belief_odom_sha256_equal": true,
+  "max_pos_diff_mm": 0.0,
+  "max_att_diff_deg": 0.0,
+  "max_cov_fro_diff": 0.0,
+  "non_timing_telemetry_diffs": {},
+  "map_size_diffs": {
+    "map_size_before": {
+      "count": 3116,
+      "first": [
+        7,
+        "4167",
+        "4163"
+      ]
+    },
+    "map_size_after": {
+      "count": 3117,
+      "first": [
+        6,
+        "4167",
+        "4163"
+      ]
+    }
+  },
+  "wall_replay_s_cur": 112.01864131399998,
+  "wall_replay_s_ref": 101.81168061599965,
+  "node_ms_p50_p95_cur": [
+    29.4768314997782,
+    44.52109015073801
+  ],
+  "node_ms_p50_p95_ref": [
+    27.487865500006592,
+    40.39052064990754
+  ],
+  "pre_plus_node_ms_p50_p95_cur": [
+    31.70700250120717,
+    46.87489254920365
+  ],
+  "pre_plus_node_ms_p50_p95_ref": [
+    29.55318500062276,
+    42.823988000691315
+  ],
+  "snapshot_bin_bytes": 470999064,
+  "snapshot_bin_sha256": "401bec729e7b451f2ccddfc33e82d27131a1dcb20a5a8d6eae195f91eb29d68d",
+  "note": "Offline snapshot write timing is NOT real-time deployment latency."
+}

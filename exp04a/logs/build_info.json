@@ -1,0 +1,29 @@
+{
+  "build_command": "docker run --rm --network none -u <uid>:<gid> -w /ws -e HOME=/tmp -e ROS_HOME=/tmp/.ros -v <WORK_DIR>/prepared/catkin_ws:/ws:rw slam-exp02a:local bash -lc 'set -eo pipefail; source /opt/ros/noetic/setup.bash; catkin_make -j2'",
+  "container_workspace_mount": "/ws",
+  "docker_image": "slam-exp02a:local",
+  "docker_image_id": "sha256:052104b0d49a9dd8cca46b912530df2598b3821405ed8d71d54d88947aa526af",
+  "network_mode": "none",
+  "cmake_build_notes": [
+    "Current CPU archtecture: x86_64",
+    "Processer number:  4",
+    "core for MP: 2",
+    "[100%] Built target fastlio_mapping"
+  ],
+  "cxx_flags_from_cmakelists": "-std=c++14 -O3 -pthread -fexceptions + OpenMP (CMAKE_BUILD_TYPE Debug overridden by hardcoded CMAKE_CXX_FLAGS)",
+  "binary_path_rel": "prepared/catkin_ws/devel/lib/fast_lio/fastlio_mapping",
+  "binary_bytes": 78662896,
+  "binary_sha256": "a4cef9e7f4a9bb572fda966bdea969c55a0656a9496d1856a08e3f3ad01a5c90",
+  "belief_patch_sha256": "0649e43a74fba4ce6d08a480f63c24ae7891d8bf5625fd518df0fd04f0cd1375",
+  "hesai_telemetry_patch_sha256": "0a9e60da6a686c22ba8583407343e3f1fa5acc7a09728d3526efa6adf7045459",
+  "exp04a_snapshot_patch_sha256": "51f0723923b062bbce180f96b0a910954213c8e3c8c059c13b03a4668ee64d79",
+  "post_patch_sha256": {
+    "include/IKFoM_toolkit/esekfom/esekfom.hpp": "4f0920d42cc5dd619c5f173bda368c0b6959b75dd5b1f4b7b1be12ee8ce1dea8",
+    "src/laserMapping.cpp": "6e62aea0aaec29719fb813d1f2bcb45de3207b284d97dae8cb5c1480c985fa0b",
+    "src/preprocess.cpp": "1623c7bed8114a89fc170423ca4abd934ec824a4c5d1ffbf5f0dd719143f6681",
+    "src/preprocess.h": "14f6df9977f085d3436a112f5e77ea7bf76323267e5c2584880522b7b5bfd416",
+    "src/IMU_Processing.hpp": "f1b013a372b7af70343bb590f99a0ef0a59f38db1279f26674f467f6b57fc9e9"
+  },
+  "ldd_lines": 80,
+  "ldd_missing_count": 0
+}

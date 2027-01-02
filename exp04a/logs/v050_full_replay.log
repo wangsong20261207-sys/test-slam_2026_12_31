@@ -1,0 +1,10 @@
+[v050_snap] sent_scans=500 ack=497 belief=494 imu=19944 elapsed=21.6s
+[v050_snap] sent_scans=1000 ack=997 belief=994 imu=39907 elapsed=40.3s
+[v050_snap] sent_scans=1500 ack=1497 belief=1494 imu=59865 elapsed=59.0s
+[v050_snap] sent_scans=2000 ack=1997 belief=1994 imu=79824 elapsed=75.5s
+[v050_snap] sent_scans=2500 ack=2498 belief=2495 imu=99777 elapsed=90.4s
+[v050_snap] sent_scans=3000 ack=2997 belief=2994 imu=119731 elapsed=105.1s
+[v050_snap] finished streaming bag: sent_scans=3123 imu=124651; draining...
+[v050_snap] node exited rc=0 wall_replay_s=112.02 state={'belief': 3120, 'odom': 3120, 'ack': 3123, 'last_ack_seq': 3122, 'last_ack_wall': 20139.042335147}
+[v050_snap] DONE paired=3120 square=3120 wall=112.02s
+WARNING: Could not change permissions for folder [/tmp/ros_log], make sure that the parent folder has correct permissions.

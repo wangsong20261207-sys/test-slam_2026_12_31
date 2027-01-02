@@ -1,0 +1,14 @@
+{
+  "scans_sent": 150,
+  "published_frames": 147,
+  "square_sha256_equal": true,
+  "belief_odom_sha256_equal": true,
+  "non_timing_telemetry_diffs": {},
+  "snapshot_bin_bytes": 32095848,
+  "max_dx_abs": 2.32687133450149e-13,
+  "max_P_abs": 1.7291197654016127e-14,
+  "max_dx_tol_ratio": 1.2378947115202357e-05,
+  "max_P_tol_ratio": 0.001720035683464308,
+  "failed_frames": [],
+  "smoke_passed": true
+}

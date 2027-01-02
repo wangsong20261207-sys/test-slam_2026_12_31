@@ -1,0 +1,162 @@
+{
+  "created_utc": "2027-01-01T06:32:18.296587+00:00",
+  "note": "Pre-registered strictly from GT geometry and input audit BEFORE launching FAST-LIO2 replays.",
+  "locked_versions": {
+    "FAST_LIO": "7cc4175de6f8ba2edf34bab02a42195b141027e9",
+    "ikd_Tree": "e2e3f4e9d3b95a9e66b1ba83dc98d4a05ed8a3c4",
+    "livox_ros_driver": "3d240d5666129e1a3052e78ee8487a04b08fdda3",
+    "smfeval": "d9b3e037c18a2dc98e9bf934cb24f3f1f672249a"
+  },
+  "hashes_sha256": {
+    "baseline_yaml": "041a654cc979838f5eeffe839e9fec0a6c6ab041b30d096bfaeabf3d49fad97f",
+    "frames_json": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66",
+    "gt_tum_txt": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+    "sensor_yaml": "1aaa15c46d4171558e2632eaac399ce75e610787f9d65e895cbed071bea3048f",
+    "bag_inspection_json": "6bda7e26e7f11b4a3921af4e33a14c08b14f6a326f2f293e2cf2920ebebd9b58"
+  },
+  "input_selection": {
+    "sequence": "2024-03-18-christ-church-03",
+    "raw_scan_indices": [
+      0,
+      3122
+    ],
+    "raw_scan_count": 3123,
+    "t_lidar_first_header_s": 1710755132.960197,
+    "t_lidar_last_header_s": 1710755444.868622,
+    "range_blind_m": 0.5,
+    "range_det_m": 100.0
+  },
+  "primary_evaluation_spec": {
+    "body_frame": "base",
+    "pose_transform": "T_WB = T_WI @ T_IB",
+    "covariance_transform": "Ad(inv(T_IB)) @ P_SQUARE @ Ad(inv(T_IB)).T (full 6x6 including cross terms)",
+    "residual_definition": "pure 3D position residual in world/base frame (no SE(3) log translation mixing)",
+    "alignment_method": "proper rigid Kabsch (det=+1, no scale), fit once on frozen window and apply to eval window",
+    "common_timestamp_rule": "both independent restarts must be valid at the exact same scan timestamps",
+    "official_gt_accuracy_note": "~1-2 cm nominal accuracy per Oxford Spires docs; not treated as per-axis independent variance or used to tune k"
+  },
+  "windows": {
+    "warmup_init": {
+      "rel_s": [
+        0.0,
+        5.0
+      ],
+      "abs_s": [
+        1710755132.960197,
+        1710755137.960197
+      ],
+      "rationale": "Covers scan 0 anchor, IMU init, initial ikd-Tree build, and initial walking acceleration ramp (0.54->0.97 m/s).",
+      "geometry": {
+        "n_gt_rows": 149,
+        "t_start_s": 1710755132.960197,
+        "t_end_s": 1710755137.960197,
+        "duration_s": 5.0,
+        "path_length_m": 4.321034500950303,
+        "net_displacement_m": 4.1891841552878955,
+        "straightness_ratio": 0.96948639367878,
+        "singular_values_m": [
+          15.735851770909498,
+          0.48937856835796734,
+          0.12075030779893794
+        ],
+        "s2_over_s1": 0.031099591905324762,
+        "s3_over_s1": 0.007673579387813389,
+        "kappa_rot_kabsch": 975.5364732315334,
+        "max_gt_gap_ms": 82.25798606872559
+      }
+    },
+    "frozen_alignment": {
+      "rel_s": [
+        5.0,
+        65.0
+      ],
+      "abs_s": [
+        1710755137.960197,
+        1710755197.960197
+      ],
+      "rationale": "Includes turning excitation (path=61.8 m, net=11.0 m, s2/s1=0.314, kappa_rot_kabsch=11.14) while ending strictly before the largest GT gap (144.14 ms at +73.905 s).",
+      "geometry": {
+        "n_gt_rows": 1548,
+        "t_start_s": 1710755137.960197,
+        "t_end_s": 1710755197.960197,
+        "duration_s": 60.0,
+        "path_length_m": 61.83040359555003,
+        "net_displacement_m": 10.965976693148749,
+        "straightness_ratio": 0.17735573529295184,
+        "singular_values_m": [
+          349.27508211469086,
+          109.58139690870266,
+          4.203003693194704
+        ],
+        "s2_over_s1": 0.31373952085342177,
+        "s3_over_s1": 0.012033505704866089,
+        "kappa_rot_kabsch": 11.142855138101636,
+        "max_gt_gap_ms": 99.99847412109375
+      }
+    },
+    "out_of_sample_eval": {
+      "rel_s": [
+        65.0,
+        312.02266120910645
+      ],
+      "abs_s": [
+        1710755197.960197,
+        1710755444.9828582
+      ],
+      "boundary": "strictly t > align_end",
+      "geometry": {
+        "n_gt_rows": 6270,
+        "t_start_s": 1710755197.960197,
+        "t_end_s": 1710755444.9828582,
+        "duration_s": 247.02266120910645,
+        "path_length_m": 199.4638720406369,
+        "net_displacement_m": 18.794998713285985,
+        "straightness_ratio": 0.09422758377746156,
+        "singular_values_m": [
+          1371.2323582060562,
+          213.71459267880283,
+          79.10441668756566
+        ],
+        "s2_over_s1": 0.15585585579266775,
+        "s3_over_s1": 0.05768855746013439,
+        "kappa_rot_kabsch": 37.086440520982244,
+        "max_gt_gap_ms": 144.14119720458984
+      }
+    }
+  },
+  "gt_gap_audit": {
+    "gt_t0_s": 1710755132.8884747,
+    "gt_t1_s": 1710755444.9828582,
+    "dt_ms_quantiles": {
+      "min": 0.019073486328125,
+      "p50": 49.99899864196777,
+      "p95": 49.999237060546875,
+      "p99": 49.99947547912598,
+      "max": 144.14119720458984
+    },
+    "count_gt_60ms": 30,
+    "count_gt_100ms": 2,
+    "gaps_gt_100ms": [
+      {
+        "idx": 1958,
+        "t_left_s": 1710755206.793007,
+        "t_right_s": 1710755206.937148,
+        "t_rel_left_s": 73.83280992507935,
+        "gap_ms": 144.14119720458984
+      },
+      {
+        "idx": 5164,
+        "t_left_s": 1710755332.686646,
+        "t_right_s": 1710755332.786898,
+        "t_rel_left_s": 199.72644901275635,
+        "gap_ms": 100.25191307067871
+      }
+    ]
+  },
+  "time_protocols": {
+    "nn_10ms": "Nearest GT row with |t_gt - t_est| <= 10.0 ms (no interpolation).",
+    "interp_same_10ms": "Linear position + SO(3) SLERP at the exact timestamps matched by nn_10ms.",
+    "interp_reliable_bracket_60ms": "Linear position + SO(3) SLERP for all in-GT timestamps whose bracketing GT interval satisfies (t_right - t_left) <= 60.0 ms (no extrapolation, no bridging gaps > 60 ms).",
+    "interp_reliable_bracket_105ms_sensitivity": "Sensitivity check with bracketing GT interval <= 105.0 ms (excludes the 144.14 ms gap at +73.905 s; still reports exact count of frames inside (60, 105] ms intervals)."
+  }
+}

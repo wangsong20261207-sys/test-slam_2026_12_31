@@ -1,0 +1,87 @@
+{
+  "experiment": "exp04a",
+  "base_exp03_commit": "0230cf4175249b35fa9b784e893917e1874b2724",
+  "steps": [
+    {
+      "step": "verify_bundle_sha256",
+      "command": "env -C <EXP04A_WORK> sha256sum -c --quiet SHA256SUMS",
+      "exit_code": 0,
+      "note": "22/22 files PASS"
+    },
+    {
+      "step": "snapshot_core_self_test",
+      "command": "env -C <EXP04A_WORK> <VENV_PY> -B snapshot_core.py",
+      "exit_code": 0,
+      "log": "logs/snapshot_core_self_test.log",
+      "note": "PASS: synthetic MC ratio=0.99940"
+    },
+    {
+      "step": "prepare_exp03",
+      "command": "env -C <EXP04A_WORK> python3 -B prepare_exp03.py",
+      "exit_code": 0,
+      "log": "logs/prepare_exp03.log",
+      "note": "SOURCE_AND_CONFIG_CHECK_OK"
+    },
+    {
+      "step": "compare_self_test",
+      "command": "env -C <EXP04A_WORK> <VENV_PY> -B compare_exp03.py --self-test",
+      "exit_code": 0,
+      "log": "logs/compare_self_test.log",
+      "note": "SELF_TEST_OK"
+    },
+    {
+      "step": "verify_cached_bags",
+      "command": "stat & sha256sum on raw/derived bags + rosbag info inside slam-exp02a:local",
+      "exit_code": 0,
+      "log": "logs/cache_verify.log",
+      "note": "Raw (5.54 GB) & LZ4 derived (4.02 GB, 127774 msgs) match manifest"
+    },
+    {
+      "step": "apply_readonly_snapshot_patch",
+      "command": "Patch esekfom.hpp & laserMapping.cpp; generate patches/exp04a_first_lin_snapshot.patch",
+      "exit_code": 0,
+      "note": "1st script run caught 2 matches for dyn_share struct tail (assert cnt==1); restored & narrowed context -> PASS"
+    },
+    {
+      "step": "build_sh",
+      "command": "WORK_DIR=<EXP04A_WORK> bash <EXP04A_WORK>/build.sh",
+      "exit_code": 0,
+      "log": "logs/catkin_build.log",
+      "note": "1st attempt used env -C /ws (catkin_make saw /); switched to docker -w /ws -> exit 0, ldd_missing=0"
+    },
+    {
+      "step": "make_smoke_bag",
+      "command": "docker run --rm --network none ... python3 -B /work/make_smoke_bag.py --max-scans 150 --imu-tail-s 0.25",
+      "exit_code": 0,
+      "note": "150 LiDAR + 6036 IMU (187 MB LZ4)"
+    },
+    {
+      "step": "smoke_nosnap_replay",
+      "command": "WORK_DIR=<EXP04A_WORK> BAG_PATH=<EXP04A_WORK>/smoke/short_150scans.bag CONFIG_PATH=<EXP04A_WORK>/prepared/v050.yaml OUT_DIR=<EXP04A_WORK>/smoke/nosnap RUN_ID=smoke_nosnap SNAPSHOT_NAME='' bash <EXP04A_WORK>/replay.sh",
+      "exit_code": 0,
+      "log": "logs/smoke_nosnap_replay.log",
+      "note": "wall=7.81 s, ack=150, square=147"
+    },
+    {
+      "step": "smoke_snap_replay",
+      "command": "WORK_DIR=<EXP04A_WORK> BAG_PATH=<EXP04A_WORK>/smoke/short_150scans.bag CONFIG_PATH=<EXP04A_WORK>/prepared/v050.yaml OUT_DIR=<EXP04A_WORK>/smoke/snap RUN_ID=smoke_snap SNAPSHOT_NAME=first_lin_snapshots.bin bash <EXP04A_WORK>/replay.sh",
+      "exit_code": 0,
+      "log": "logs/smoke_snap_replay.log",
+      "note": "wall=7.56 s, ack=150, square=147, bitwise equal to nosnap, 147/147 reconstruction PASS"
+    },
+    {
+      "step": "full_v050_snap_replay",
+      "command": "WORK_DIR=<EXP04A_WORK> BAG_PATH=<DERIVED_DATA_DIR>/christ_church_03_imu_lidar_lz4.bag CONFIG_PATH=<EXP04A_WORK>/prepared/v050.yaml OUT_DIR=<EXP04A_WORK>/runs/v050_full RUN_ID=v050_snap SNAPSHOT_NAME=first_lin_snapshots.bin MAX_IN_FLIGHT=3 bash <EXP04A_WORK>/replay.sh",
+      "exit_code": 0,
+      "log": "logs/v050_full_replay.log",
+      "note": "ExitCode=0, OOMKilled=false, ack=3123, square=3120, wall=112.02 s, snapshot=470999064 B"
+    },
+    {
+      "step": "analyze_sh",
+      "command": "WORK_DIR=<EXP04A_WORK> VENV_PY=<VENV_PY> bash <EXP04A_WORK>/analyze.sh",
+      "exit_code": 0,
+      "log": "logs/analyze_exp04a.log",
+      "note": "Gate 1 PASS, Gate 2 PASS (3120/3120), Analysis A/B + synthetic real-H + 8-frame sample + 4 PNG/PDF figures"
+    }
+  ]
+}
