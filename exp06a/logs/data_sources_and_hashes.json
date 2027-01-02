@@ -1,0 +1,97 @@
+{
+  "base_github_commit": "429af6e962250fffd6b336243d802572d53e77c8",
+  "base_github_branch": "exp05b",
+  "exp03_source_commit": "0230cf4175249b35fa9b784e893917e1874b2724",
+  "repository": "https://github.com/wangsong20261207-sys/test-slam_2026_12_31",
+  "dataset": {
+    "name": "Oxford Spires Dataset (sequence 2024-03-18-christ-church-03)",
+    "hf_commit": "6dd5b6ec224e098b1dc1a795668392fc3d3e8d81",
+    "license": "CC BY-NC-SA 4.0",
+    "license_file": "DATA_LICENSE.md",
+    "citation": "Tao et al. (2025), IJRR, https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/"
+  },
+  "excluded_duplicate_inputs_verified_on_vm": {
+    "Gemini_Ubuntu_06A_calibration.zip": {
+      "bytes": 4972972,
+      "sha256": "8b4b4f1ac335a9e8c145e66df5df75c1fee9bb41cb63d2c1e754b7f3be69edb7",
+      "provenance": "User-provided exp06a bundle (excluded from Git/ZIP)"
+    },
+    "inputs/v100_belief_odom.csv.gz": {
+      "bytes": 1362784,
+      "sha256": "8778beed6d3f37d541890c8f5941275c627ecf917d72dfd74af8e5d3b9f9fd2a",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/v050_belief_odom.csv.gz": {
+      "bytes": 1369279,
+      "sha256": "6fc03da32d37a34b18e2f32282999f9e54fad6ad12e3eb20f58abf497579a23b",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/v025_belief_odom.csv.gz": {
+      "bytes": 1368861,
+      "sha256": "bc65fd5c9aafd3c94abd79f4cd23578f6b55ed0112ca012f88412917af4bb55a",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/paired.csv.gz": {
+      "bytes": 323553,
+      "sha256": "ae908cf021abc03abd9c13ad9e5111c1805802570f678226379e166b3b939d3d",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/frames.json": {
+      "bytes": 2239,
+      "sha256": "4bc0953c282b36f1691214aff1de974c1d2244eea176efef78920c32e8e14f66",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/pre_registration.json": {
+      "bytes": 6047,
+      "sha256": "7bf272ec33888674d17d4d500999250da3d19c358c61dabdc50ef5d83de59438",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    },
+    "inputs/gt-tum.txt": {
+      "bytes": 1236394,
+      "sha256": "1c3e1883702f158f103f5c4d8c713f2860c0567c6a40ff9d6757b6921c0bb8fe",
+      "provenance": "Verified via SHA256SUMS and INPUTS.md; excluded from exp06a/ to avoid duplicating exp03/public files"
+    }
+  },
+  "unmodified_bundled_script": {
+    "scripts/score06a.py": {
+      "bytes": 9441,
+      "sha256": "2ed8662ee7db0c97e8a23afde047450b968d4d0ea541d9af985a94b7a8ea2ae2"
+    }
+  },
+  "added_exp06a_scripts": {
+    "scripts/run06a.sh": {
+      "bytes": 308,
+      "sha256": "cb3c16d2b730e3e11e7e1b271a25c9c838ce63495581367ed11c2a36adac1b9a"
+    },
+    "scripts/verify_from_paired.py": {
+      "bytes": 12844,
+      "sha256": "771e1f12a6e2b913333f10b404d654d26e9ee3e3cf8afc0600f12ab3d1066fef"
+    },
+    "scripts/analyze_exp06a.py": {
+      "bytes": 19912,
+      "sha256": "a9196d46cf6177fe3d34b435140240a89e6a957cb9b4c388ed38ce4d6afda635"
+    },
+    "scripts/plot_exp06a.py": {
+      "bytes": 12020,
+      "sha256": "ad6b74d636cd7ed38de98e7ecfbab2d9536037450c954b1ee7b5da41aceac758"
+    }
+  },
+  "raw_score06a_outputs": {
+    "results/parameters.csv": {
+      "bytes": 2475,
+      "sha256": "2673f605b687c0b757b8081c2452b0df04fad1c97cf1452db89e003a19e8fd63"
+    },
+    "results/summary.csv": {
+      "bytes": 20528,
+      "sha256": "3a960c60e771df788a1666d8f8faffb1203fe9d645576a5354f6fa4c82736b97"
+    },
+    "results/blocks.csv": {
+      "bytes": 145173,
+      "sha256": "7c2a0e05c596a9e0b871b10decd1f5d9c40f5522dde731c20fdb896ca93ca5c2"
+    },
+    "results/contrasts.csv": {
+      "bytes": 6877,
+      "sha256": "8d78040d0a311c9606ef2f59826c6fdf84636cc1e4e4cafd4e20255f3801b965"
+    }
+  }
+}

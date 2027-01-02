@@ -1,0 +1,12 @@
+DATA_LICENSE.md: OK
+GITHUB.md: OK
+INPUTS.md: OK
+TASK_06A.md: OK
+inputs/frames.json: OK
+inputs/gt-tum.txt: OK
+inputs/paired.csv.gz: OK
+inputs/pre_registration.json: OK
+inputs/v025_belief_odom.csv.gz: OK
+inputs/v050_belief_odom.csv.gz: OK
+inputs/v100_belief_odom.csv.gz: OK
+score06a.py: OK

@@ -1,0 +1,8 @@
+INDEPENDENT_VERIFY_PASS overall_max_abs_diff=1.645e-09 (atol=1e-6)
+RMSE_SPREAD summary=0.000e+00 blocks=0.000e+00
+  raw   : max_diff=1.645e-09 (blocks_mean_NEES)
+  scalar: max_diff=3.296e-11 (blocks_rmse_mm)
+  fixed : max_diff=3.296e-11 (blocks_rmse_mm)
+  scale : max_diff=3.296e-11 (blocks_rmse_mm)
+  count : max_diff=1.642e-10 (blocks_pred_mm)
+  contrasts: max_diff=2.597e-11 (scalar_vs_count_max_block)

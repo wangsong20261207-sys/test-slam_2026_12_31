@@ -1,0 +1,48 @@
+{
+  "environment": "Ubuntu 24.04.5 LTS, Python 3.12.16 (venv), NumPy 2.6.0, SciPy 1.18.1, Matplotlib 3.11.2, OPENBLAS/OMP/MKL_NUM_THREADS=1, assertions enabled (-B, no -O)",
+  "commands": [
+    {
+      "step": 1,
+      "command": "sha256sum -c SHA256SUMS | tee work_logs/hashes.log",
+      "exit_code": 0,
+      "note": "All 12 bundled files verified OK (via scripts/run06a.sh)"
+    },
+    {
+      "step": 1,
+      "command": "PY=<VENV_PY> bash run06a.sh -> <VENV_PY> -B score06a.py --check | tee work_logs/check.log",
+      "exit_code": 0,
+      "note": "PASS selftest + INPUT_OK v100/v050/v025 (max_logS_delta 2.88e-10 / 3.60e-10 / 1.57e-9)"
+    },
+    {
+      "step": 1,
+      "command": "<VENV_PY> -B score06a.py --out results | tee work_logs/run.log",
+      "exit_code": 0,
+      "note": "SCORE_OK 48 144 1200 54; exact data row counts verified excluding header"
+    },
+    {
+      "step": 2,
+      "command": "<VENV_PY> -B verify_from_paired.py --paired <WORK>/inputs/paired.csv.gz --results-dir <WORK>/results --out <WORK>/work_eval/independent_paired_verification.json (attempt 1: Brent-only count solver)",
+      "exit_code": 1,
+      "note": "AssertionError: overall_max_abs_diff=1.247088e-06 > 1e-6 caused solely by v025 rev=1 count (delta beta_N=1.93e-7 vs BFGS); analytical raw/scalar/fixed/scale were all <1e-7"
+    },
+    {
+      "step": 2,
+      "command": "<VENV_PY> -B verify_from_paired.py --paired <WORK>/inputs/paired.csv.gz --results-dir <WORK>/results --out <WORK>/work_eval/independent_paired_verification.json | tee work_logs/verify_from_paired.log (with 1D Newton polish)",
+      "exit_code": 0,
+      "note": "INDEPENDENT_VERIFY_PASS overall_max_abs_diff=1.645e-09 (atol=1e-6), RMSE_SPREAD=0.0"
+    },
+    {
+      "step": 2,
+      "command": "<VENV_PY> -B analyze_exp06a.py --work-dir <WORK> --results-dir <WORK>/results --verify-json <WORK>/work_eval/independent_paired_verification.json --out-dir <WORK>/work_eval | tee work_logs/analyze_exp06a.log",
+      "exit_code": 0,
+      "note": "Generated exp06a_summary.json, models_eval_table.csv, contrasts_full.csv, large_error_blocks_audit.csv"
+    },
+    {
+      "step": 3,
+      "command": "<VENV_PY> -B plot_exp06a.py --results-dir <WORK>/results --out-dir <WORK>/work_figs | tee work_logs/plot_exp06a.log",
+      "exit_code": 0,
+      "note": "Generated fig01_calibrated_logs_and_coverage.{png,pdf} and fig02_both_vs_travel_blocks_and_tail.{png,pdf}; re-run once after visual check polish"
+    }
+  ],
+  "note": "All commands executed with OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 and assertions enabled (-B). No ROS or Docker executed. Host-specific absolute paths replaced with placeholders."
+}
